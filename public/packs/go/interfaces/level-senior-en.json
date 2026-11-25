@@ -1,0 +1,408 @@
+{
+  "stack": "go",
+  "topic": "interfaces",
+  "level": "senior",
+  "locale": "en",
+  "questions": [
+    {
+      "id": 2901,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"reflect\"\n)\n\nfunc main() {\n\tvar i any\n\tif reflect.TypeOf(i) == nil {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "3"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 2902,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"reflect\"\n)\n\nfunc main() {\n\tvar i any\n\tif reflect.ValueOf(i).IsValid() {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "3"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 2903,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"reflect\"\n)\n\ntype I interface{ N() int }\n\ntype T struct{}\n\nfunc (T) N() int { return 1 }\nfunc (T) M() int { return 2 }\n\nfunc main() {\n\tvar i I = T{}\n\tfmt.Println(reflect.TypeOf(i).NumMethod())\n}\n",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 2904,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype S struct{ xs []int }\n\nfunc main() {\n\tdefer func() {\n\t\tif recover() != nil {\n\t\t\tfmt.Println(0)\n\t\t}\n\t}()\n\tvar a any = S{}\n\tvar b any = S{}\n\tfmt.Println(a == b)\n}\n",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "0"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 2905,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"reflect\"\n)\n\nfunc main() {\n\tvar i any = []int{1}\n\tif reflect.TypeOf(i).Comparable() {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 2906,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"reflect\"\n)\n\ntype I interface{ N() int }\n\nfunc main() {\n\tface := reflect.TypeOf((*I)(nil)).Elem()\n\tfmt.Println(face.NumMethod())\n}\n",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 2907,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"reflect\"\n)\n\ntype I interface{ N() int }\n\ntype T struct{}\n\nfunc (T) N() int { return 1 }\n\nfunc main() {\n\tface := reflect.TypeOf((*I)(nil)).Elem()\n\tif reflect.TypeOf(T{}).Implements(face) {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "0",
+        "2",
+        "1",
+        "3"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 2908,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"io\"\n\t\"strings\"\n)\n\nfunc main() {\n\tvar r io.Reader = strings.NewReader(\"4\")\n\tb, err := io.ReadAll(r)\n\tif err != nil {\n\t\tfmt.Println(0)\n\t\treturn\n\t}\n\tfmt.Println(string(b))\n}\n",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "4"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 2909,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\ntype E struct{ n int }\n\nfunc (E) Error() string { return \"e\" }\n\nfunc main() {\n\terr := fmt.Errorf(\"wrap: %w\", E{n: 4})\n\tvar target E\n\tif errors.As(err, &target) {\n\t\tfmt.Println(target.n)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "4",
+        "0",
+        "1",
+        "2"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 2910,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nfunc main() {\n\tinner := errors.New(\"x\")\n\terr := fmt.Errorf(\"wrap: %w\", inner)\n\tif errors.Unwrap(err) == inner {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 2911,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\ntype E struct{}\n\nfunc (E) Error() string { return \"e\" }\nfunc (E) Is(error) bool { return true }\n\nfunc main() {\n\tif errors.Is(E{}, errors.New(\"other\")) {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "0",
+        "2",
+        "1",
+        "3"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 2912,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tc := make(chan int)\n\tvar a any = c\n\tvar b any = c\n\tif a == b {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "0",
+        "2",
+        "3",
+        "1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 2913,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"encoding/json\"\n\t\"fmt\"\n)\n\ntype T struct{}\n\nfunc (T) MarshalJSON() ([]byte, error) { return []byte(\"4\"), nil }\n\nfunc main() {\n\tb, err := json.Marshal(T{})\n\tif err != nil {\n\t\tfmt.Println(0)\n\t\treturn\n\t}\n\tfmt.Println(string(b))\n}\n",
+      "options": [
+        "4",
+        "0",
+        "1",
+        "2"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 2914,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc same[T comparable](a, b T) int {\n\tif a == b {\n\t\treturn 1\n\t}\n\treturn 0\n}\n\nfunc main() {\n\tvar a any = 4\n\tvar b any = 4\n\tfmt.Println(same(a, b))\n}\n",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 2915,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"bytes\"\n\t\"fmt\"\n\t\"io\"\n)\n\nfunc main() {\n\tb := &bytes.Buffer{}\n\tvar w io.Writer = b\n\tfmt.Fprint(w, \"4\")\n\tfmt.Println(b.String())\n}\n",
+      "options": [
+        "0",
+        "1",
+        "4",
+        "2"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 2916,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tvar i any\n\tif _, ok := i.(int); ok {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "0"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 2917,
+      "type": "text",
+      "text": "Where should code declare a one-method interface it depends on?",
+      "options": [
+        "In the package that uses the behavior",
+        "Only in the package that owns the concrete type",
+        "In a module-wide interfaces package",
+        "A one-method interface cannot be declared"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 2918,
+      "type": "text",
+      "text": "What is the itable of an interface value?",
+      "options": [
+        "A map from package paths to types",
+        "The runtime table that binds the interface methods to a concrete type",
+        "The queue of goroutines blocked on a channel",
+        "The export data of a package"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 2919,
+      "type": "text",
+      "text": "What must the target argument of errors.As be?",
+      "options": [
+        "A nil pointer",
+        "An error value, not a pointer",
+        "A non-nil pointer to a type that implements error, or to an interface",
+        "A string with the error text"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 2920,
+      "type": "text",
+      "text": "Why is a wide interface a weaker abstraction?",
+      "options": [
+        "Its methods are slower to call",
+        "The compiler allows at most three methods",
+        "A wide interface is erased at run time",
+        "Fewer types can implement it"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 2921,
+      "type": "text",
+      "text": "An interface type is used as a comparable type parameter. What risk does == still have?",
+      "options": [
+        "A panic if the dynamic type is not comparable",
+        "A compile error for every interface",
+        "comparable does not accept interface types",
+        "== always yields false"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 2922,
+      "type": "text",
+      "text": "What does Type.NumMethod leave out?",
+      "options": [
+        "Exported methods",
+        "Unexported methods",
+        "Methods promoted by embedding",
+        "Methods of the dynamic type"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 2923,
+      "type": "text",
+      "text": "Two channels are stored in interfaces. What does == compare?",
+      "options": [
+        "The number of buffered elements",
+        "Only the element type",
+        "Whether both are the same channel",
+        "The value last sent"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 2924,
+      "type": "text",
+      "text": "What should an exported function usually return when the caller needs the concrete type?",
+      "options": [
+        "The empty interface",
+        "A new one-method interface declared beside the function",
+        "error, even when there is no failure",
+        "The concrete type"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 2925,
+      "type": "boolean",
+      "text": "reflect.TypeOf of a nil interface returns nil.",
+      "correct": true
+    },
+    {
+      "id": 2926,
+      "type": "boolean",
+      "text": "reflect.ValueOf of a nil interface returns a valid Value.",
+      "correct": false
+    },
+    {
+      "id": 2927,
+      "type": "boolean",
+      "text": "A package should predeclare a wide interface for every concrete type it exports.",
+      "correct": false
+    },
+    {
+      "id": 2928,
+      "type": "boolean",
+      "text": "json.Marshal skips MarshalJSON even when the value has that method.",
+      "correct": false
+    },
+    {
+      "id": 2929,
+      "type": "boolean",
+      "text": "Type.NumMethod counts only exported methods.",
+      "correct": true
+    },
+    {
+      "id": 2930,
+      "type": "boolean",
+      "text": "errors.Is can match through an Is(error) bool method.",
+      "correct": true
+    },
+    {
+      "id": 2931,
+      "type": "boolean",
+      "text": "io.Reader needs only the Read method: there is no separate registration.",
+      "correct": true
+    },
+    {
+      "id": 2932,
+      "type": "boolean",
+      "text": "Storing an interface value in any changes the dynamic type to that interface type.",
+      "correct": false
+    },
+    {
+      "id": 2933,
+      "type": "recall",
+      "text": "What is the Go rule for function parameters and results?",
+      "answer": "Accept interfaces, return concrete types."
+    },
+    {
+      "id": 2934,
+      "type": "recall",
+      "text": "How many methods does the type any have?",
+      "answer": "None."
+    },
+    {
+      "id": 2935,
+      "type": "recall",
+      "text": "What does reflect.ValueOf return for a nil interface?",
+      "answer": "The zero Value: IsValid on it is false."
+    },
+    {
+      "id": 2936,
+      "type": "recall",
+      "text": "What method does json.Marshaler require?",
+      "answer": "MarshalJSON() ([]byte, error)."
+    },
+    {
+      "id": 2937,
+      "type": "recall",
+      "text": "What does Type.Implements check?",
+      "answer": "That the type method set contains the interface methods."
+    },
+    {
+      "id": 2938,
+      "type": "recall",
+      "text": "What does errors.Unwrap return for an error created with %w?",
+      "answer": "The wrapped error."
+    },
+    {
+      "id": 2939,
+      "type": "recall",
+      "text": "What does errors.As do when it finds a matching error in the chain?",
+      "answer": "It assigns that error to target and returns true."
+    },
+    {
+      "id": 2940,
+      "type": "recall",
+      "text": "What binds an interface's methods to a concrete type's methods on a call?",
+      "answer": "The itable."
+    }
+  ]
+}

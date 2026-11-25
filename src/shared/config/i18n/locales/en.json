@@ -95,7 +95,8 @@
       "channels": "Channels",
       "contexts": "Contexts",
       "pointers": "Pointers",
-      "maps": "Maps"
+      "maps": "Maps",
+      "interfaces": "Interfaces"
     },
     "levels": {
       "junior": "Junior",

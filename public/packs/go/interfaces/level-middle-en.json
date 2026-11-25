@@ -1,0 +1,408 @@
+{
+  "stack": "go",
+  "topic": "interfaces",
+  "level": "middle",
+  "locale": "en",
+  "questions": [
+    {
+      "id": 2861,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tvar i any = 4\n\tswitch i.(type) {\n\tcase string:\n\t\tfmt.Println(1)\n\tcase int:\n\t\tfmt.Println(4)\n\tdefault:\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "4",
+        "0",
+        "1",
+        "2"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 2862,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tvar i any = \"4\"\n\tswitch i.(type) {\n\tcase int:\n\t\tfmt.Println(1)\n\tdefault:\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "3"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 2863,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tvar i any = 7\n\tswitch v := i.(type) {\n\tcase int:\n\t\tfmt.Println(v)\n\tdefault:\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "0",
+        "1",
+        "7",
+        "2"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 2864,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tvar i any\n\tswitch i.(type) {\n\tcase nil:\n\t\tfmt.Println(1)\n\tdefault:\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "0",
+        "2",
+        "3",
+        "1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 2865,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tdefer func() {\n\t\tif recover() != nil {\n\t\t\tfmt.Println(0)\n\t\t}\n\t}()\n\tvar a any = []int{1}\n\tvar b any = []int{2}\n\tfmt.Println(a == b)\n}\n",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 2866,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype S struct{ n int }\n\nfunc main() {\n\tvar a any = S{n: 4}\n\tvar b any = S{n: 4}\n\tif a == b {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 2867,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype A interface{ A() int }\ntype B interface{ B() int }\ntype I interface {\n\tA\n\tB\n}\n\ntype T struct{}\n\nfunc (T) A() int { return 2 }\nfunc (T) B() int { return 5 }\n\nfunc main() {\n\tvar i I = T{}\n\tfmt.Println(i.A() + i.B())\n}\n",
+      "options": [
+        "0",
+        "1",
+        "7",
+        "2"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 2868,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tvar i any = 4\n\ti = nil\n\tif i == nil {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "0",
+        "2",
+        "3",
+        "1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 2869,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype T struct{ n int }\n\nfunc (t T) String() string { return fmt.Sprint(t.n) }\n\nfunc main() {\n\tvar i any = T{n: 6}\n\tfmt.Println(i)\n}\n",
+      "options": [
+        "6",
+        "0",
+        "1",
+        "2"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 2870,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype I interface{ N() int }\n\ntype T struct{}\n\nfunc (T) N() int { return 9 }\n\nfunc main() {\n\tvar i I = T{}\n\tvar a any = i\n\tswitch a.(type) {\n\tcase T:\n\t\tfmt.Println(1)\n\tdefault:\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 2871,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype I interface{ N() int }\n\ntype T struct{}\n\nfunc (T) N() int { return 9 }\n\nfunc main() {\n\tvar i I = T{}\n\tvar a any = i\n\tswitch a.(type) {\n\tcase I:\n\t\tfmt.Println(2)\n\tcase T:\n\t\tfmt.Println(1)\n\tdefault:\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 2872,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tvar i any = int32(4)\n\tswitch i.(type) {\n\tcase int, int32:\n\t\tfmt.Println(1)\n\tdefault:\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "0",
+        "2",
+        "3",
+        "1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 2873,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype ID int\n\nfunc main() {\n\tvar i any = ID(4)\n\tif _, ok := i.(int); ok {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 2874,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype E int\n\nfunc (E) Error() string { return \"e\" }\n\nfunc main() {\n\tvar err error = E(4)\n\tif err == nil {\n\t\tfmt.Println(0)\n\t\treturn\n\t}\n\tfmt.Println(int(err.(E)))\n}\n",
+      "options": [
+        "0",
+        "4",
+        "1",
+        "2"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 2875,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype I interface{ N() int }\n\ntype T struct{}\n\nfunc (T) N() int { return 4 }\n\nfunc main() {\n\tvar a any = T{}\n\tv, ok := a.(I)\n\tif ok {\n\t\tfmt.Println(v.N())\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "0",
+        "1",
+        "4",
+        "2"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 2876,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype Small interface{ N() int }\n\ntype Big interface {\n\tN() int\n\tM() int\n}\n\ntype T struct{}\n\nfunc (T) N() int { return 2 }\nfunc (T) M() int { return 5 }\n\nfunc main() {\n\tvar s Small = T{}\n\tfmt.Println(s.(Big).M())\n}\n",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "5"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 2877,
+      "type": "text",
+      "text": "What does a type switch choose a case by?",
+      "options": [
+        "By the dynamic type of the value",
+        "By the dynamic value, like an ordinary switch",
+        "By the type package name",
+        "By the method count of the static type"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 2878,
+      "type": "text",
+      "text": "Which type-switch case matches a nil interface?",
+      "options": [
+        "case any",
+        "case nil",
+        "case interface{}",
+        "The first case with a concrete type"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 2879,
+      "type": "text",
+      "text": "What does an interface gain by embedding other interfaces?",
+      "options": [
+        "Fields of embedded structs",
+        "Only the name of the first interface",
+        "The union of their method sets",
+        "A shared dynamic type"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 2880,
+      "type": "text",
+      "text": "When does == of two interface values panic?",
+      "options": [
+        "When the dynamic types differ",
+        "When both values are nil",
+        "When both static types are empty",
+        "When the dynamic types are identical and that type is not comparable"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 2881,
+      "type": "text",
+      "text": "What does assigning nil to an interface variable do?",
+      "options": [
+        "It clears both the dynamic type and the value",
+        "It stores the integer 0",
+        "It changes only the value; the type stays",
+        "The compiler rejects it"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 2882,
+      "type": "text",
+      "text": "What does fmt do with a value whose dynamic type has String() string?",
+      "options": [
+        "Prints the type name",
+        "Calls that method for the default format",
+        "Ignores the method when the value is stored in any",
+        "Requires the static type to be fmt.Stringer"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 2883,
+      "type": "text",
+      "text": "What matches a type-switch case whose type is itself an interface?",
+      "options": [
+        "Only a value whose dynamic type is that exact interface",
+        "Only nil",
+        "Any dynamic type that implements it",
+        "Any type with the same number of fields"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 2884,
+      "type": "text",
+      "text": "Does a type assert from a defined type to its underlying type succeed?",
+      "options": [
+        "Yes, the underlying type always matches",
+        "Yes, when the underlying type is int",
+        "Yes, after a conversion through any",
+        "No. A defined type and its underlying type are different types"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 2885,
+      "type": "boolean",
+      "text": "fallthrough is allowed in a type switch.",
+      "correct": false
+    },
+    {
+      "id": 2886,
+      "type": "boolean",
+      "text": "One type-switch case can list several types.",
+      "correct": true
+    },
+    {
+      "id": 2887,
+      "type": "boolean",
+      "text": "In the default branch, the variable from switch v := x.(type) has the type of x.",
+      "correct": true
+    },
+    {
+      "id": 2888,
+      "type": "boolean",
+      "text": "Identical structs made of comparable fields compare equal through an interface.",
+      "correct": true
+    },
+    {
+      "id": 2889,
+      "type": "boolean",
+      "text": "Assigning an interface to any sets the dynamic type to that interface type.",
+      "correct": false
+    },
+    {
+      "id": 2890,
+      "type": "boolean",
+      "text": "A type with Error() string can be stored in an error variable.",
+      "correct": true
+    },
+    {
+      "id": 2891,
+      "type": "boolean",
+      "text": "With no case nil, a nil interface in a type switch hits default.",
+      "correct": true
+    },
+    {
+      "id": 2892,
+      "type": "boolean",
+      "text": "In a single-type case, the type-switch short variable has that case type.",
+      "correct": true
+    },
+    {
+      "id": 2893,
+      "type": "recall",
+      "text": "What form does a type-switch expression use?",
+      "answer": "x.(type)."
+    },
+    {
+      "id": 2894,
+      "type": "recall",
+      "text": "What type does the short variable have in a case that lists several types?",
+      "answer": "The type of the switch expression, not one of the listed types."
+    },
+    {
+      "id": 2895,
+      "type": "recall",
+      "text": "What method does the error interface require?",
+      "answer": "Error() string."
+    },
+    {
+      "id": 2896,
+      "type": "recall",
+      "text": "When does s.(Big) succeed if the static type of s has fewer methods than Big?",
+      "answer": "When the dynamic type implements Big."
+    },
+    {
+      "id": 2897,
+      "type": "recall",
+      "text": "What besides methods does embedding an interface add to the outer interface?",
+      "answer": "Nothing. An interface has no fields."
+    },
+    {
+      "id": 2898,
+      "type": "recall",
+      "text": "If the dynamic type matches several type-switch cases, which one runs?",
+      "answer": "The first match."
+    },
+    {
+      "id": 2899,
+      "type": "recall",
+      "text": "Can you assign one interface to another with the same method set without a type assert?",
+      "answer": "Yes. The method set decides, not the type name."
+    },
+    {
+      "id": 2900,
+      "type": "recall",
+      "text": "Does == of interfaces panic for different dynamic types when both types are incomparable?",
+      "answer": "No. It panics only when both have the same incomparable dynamic type."
+    }
+  ]
+}
