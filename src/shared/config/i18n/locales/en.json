@@ -96,7 +96,8 @@
       "contexts": "Contexts",
       "pointers": "Pointers",
       "maps": "Maps",
-      "interfaces": "Interfaces"
+      "interfaces": "Interfaces",
+      "defer": "defer"
     },
     "levels": {
       "junior": "Junior",

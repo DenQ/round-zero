@@ -1,0 +1,408 @@
+{
+  "stack": "go",
+  "topic": "defer",
+  "level": "middle",
+  "locale": "en",
+  "questions": [
+    {
+      "id": 2981,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfor i := 0; i < 3; i++ {\n\t\tdefer func() { fmt.Println(i) }()\n\t}\n}\n",
+      "options": [
+        "2, 1, 0",
+        "0, 1, 2",
+        "3, 3, 3",
+        "3"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 2982,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ti := 0\n\tfor i < 3 {\n\t\tdefer func() { fmt.Println(i) }()\n\t\ti++\n\t}\n}\n",
+      "options": [
+        "2, 1, 0",
+        "3, 3, 3",
+        "0, 1, 2",
+        "3"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 2983,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype T struct{ n int }\n\nfunc (t *T) m() { fmt.Println(t.n) }\n\nfunc main() {\n\tt := &T{n: 1}\n\tdefer t.m()\n\tt.n = 4\n}\n",
+      "options": [
+        "1",
+        "0",
+        "4",
+        "5"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 2984,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype T struct{ n int }\n\nfunc (t *T) m() { fmt.Println(t.n) }\n\nfunc main() {\n\tt := &T{n: 1}\n\tdefer t.m()\n\tt = &T{n: 4}\n}\n",
+      "options": [
+        "4",
+        "0",
+        "5",
+        "1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 2985,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc inc(n *int) int {\n\t*n = 2\n\treturn 9\n}\n\nfunc f() int {\n\tn := 1\n\tdefer func() { fmt.Println(n) }()\n\treturn inc(&n)\n}\n\nfunc main() {\n\tfmt.Println(f())\n}\n",
+      "options": [
+        "2, 9",
+        "9, 2",
+        "1, 9",
+        "9, 1"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 2986,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tdefer func() {\n\t\tif recover() != nil {\n\t\t\tfmt.Println(0)\n\t\t}\n\t}()\n\ta := []int{1}\n\tdefer fmt.Println(a[3])\n\tfmt.Println(2)\n}\n",
+      "options": [
+        "2, 0",
+        "0",
+        "2",
+        "0, 2"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 2987,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc f() int {\n\tdefer func() { return }()\n\treturn 4\n}\n\nfunc main() {\n\tfmt.Println(f())\n}\n",
+      "options": [
+        "0",
+        "1",
+        "4",
+        "2"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 2988,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tdefer func() {\n\t\tif recover() != nil {\n\t\t\tfmt.Println(2)\n\t\t}\n\t}()\n\tdefer func() { fmt.Println(1) }()\n\tdefer func() { panic(9) }()\n}\n",
+      "options": [
+        "2, 1",
+        "1",
+        "9, 1",
+        "1, 2"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 2989,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc f() (n int) {\n\tdefer func() { n *= 2 }()\n\tdefer func() { n += 3 }()\n\treturn 1\n}\n\nfunc main() {\n\tfmt.Println(f())\n}\n",
+      "options": [
+        "8",
+        "5",
+        "4",
+        "6"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 2990,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc init() {\n\tdefer fmt.Println(1)\n\tfmt.Println(2)\n}\n\nfunc main() {\n\tfmt.Println(3)\n}\n",
+      "options": [
+        "1, 2, 3",
+        "2, 1, 3",
+        "3, 2, 1",
+        "2, 3, 1"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 2991,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tdefer func() { fmt.Println(recover()) }()\n\tdefer func() { fmt.Println(1) }()\n\tpanic(4)\n}\n",
+      "options": [
+        "4, 1",
+        "1",
+        "1, 4",
+        "4"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 2992,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc g() {\n\tdefer fmt.Println(1)\n}\n\nfunc main() {\n\tfor i := 0; i < 2; i++ {\n\t\tg()\n\t}\n\tfmt.Println(2)\n}\n",
+      "options": [
+        "2, 1, 1",
+        "1, 2, 1",
+        "1, 2",
+        "1, 1, 2"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 2993,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tf := func() { fmt.Println(1) }\n\tfor i := 0; i < 2; i++ {\n\t\tdefer f()\n\t\tf = func() { fmt.Println(2) }\n\t}\n}\n",
+      "options": [
+        "2, 1",
+        "1, 1",
+        "2, 2",
+        "1, 2"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 2994,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc f() (n int) {\n\tn = 1\n\tdefer func() { n += 10 }()\n\treturn 4\n}\n\nfunc main() {\n\tfmt.Println(f())\n}\n",
+      "options": [
+        "11",
+        "14",
+        "4",
+        "1"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 2995,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ts := []int{1}\n\tdefer func(s []int) { fmt.Println(s[0]) }(s)\n\ts[0] = 4\n}\n",
+      "options": [
+        "1",
+        "0",
+        "4",
+        "5"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 2996,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ta := [1]int{1}\n\tdefer func(a [1]int) { fmt.Println(a[0]) }(a)\n\ta[0] = 4\n}\n",
+      "options": [
+        "4",
+        "0",
+        "5",
+        "1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 2997,
+      "type": "text",
+      "text": "What does a deferred closure see in for i := 0; i < n; i++ on Go 1.22?",
+      "options": [
+        "That iteration’s variable",
+        "Always the final value after the loop",
+        "Always 0",
+        "The value of i at compile time"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 2998,
+      "type": "text",
+      "text": "A variable is declared before the loop, and deferred closures read it. Which value do they see?",
+      "options": [
+        "The value from their own iteration",
+        "The value at the time the call runs",
+        "Zero",
+        "The first iteration’s value"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 2999,
+      "type": "text",
+      "text": "A pointer-receiver method is deferred, then the variable is assigned another pointer. Which object does the call use?",
+      "options": [
+        "The new object",
+        "A nil pointer",
+        "The one the pointer referred to at the defer statement",
+        "Both, one after the other"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3000,
+      "type": "text",
+      "text": "What runs first: the return expression or the deferred calls?",
+      "options": [
+        "The deferred calls",
+        "They run in parallel",
+        "It depends on a named result",
+        "The return expression"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3001,
+      "type": "text",
+      "text": "An index in the argument of defer f(a[i]) panics. When?",
+      "options": [
+        "While the defer statement runs, before f is called",
+        "When f finally runs",
+        "Only at the return",
+        "That defer does not compile"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3002,
+      "type": "text",
+      "text": "What does return inside a deferred function return from?",
+      "options": [
+        "From the outer function",
+        "Only from that deferred function",
+        "From main",
+        "From the package"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3003,
+      "type": "text",
+      "text": "What is saved anew each time a defer statement runs?",
+      "options": [
+        "Only the function name from the source",
+        "Nothing. A repeated defer replaces the previous one",
+        "The function value and the arguments",
+        "Only the line number"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3004,
+      "type": "text",
+      "text": "A deferred function receives a slice. An element is changed afterward. Does the call see it?",
+      "options": [
+        "No. The whole array is copied",
+        "No. Arguments are frozen, elements included",
+        "Only when the slice is declared with var",
+        "Yes. The header is copied, not the elements"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3005,
+      "type": "boolean",
+      "text": "Since Go 1.22, a variable declared by for is per iteration.",
+      "correct": true
+    },
+    {
+      "id": 3006,
+      "type": "boolean",
+      "text": "A variable declared before the loop is also per iteration.",
+      "correct": false
+    },
+    {
+      "id": 3007,
+      "type": "boolean",
+      "text": "A field change through the same pointer is visible to a deferred pointer-receiver method.",
+      "correct": true
+    },
+    {
+      "id": 3008,
+      "type": "boolean",
+      "text": "Assigning a new pointer to the variable changes a deferred call that already took the old pointer.",
+      "correct": false
+    },
+    {
+      "id": 3009,
+      "type": "boolean",
+      "text": "A call to g inside a loop waits for g’s defers before the next iteration.",
+      "correct": true
+    },
+    {
+      "id": 3010,
+      "type": "boolean",
+      "text": "Deferred calls of init wait until main returns.",
+      "correct": false
+    },
+    {
+      "id": 3011,
+      "type": "boolean",
+      "text": "An array argument of a deferred call sees a later write to an element.",
+      "correct": false
+    },
+    {
+      "id": 3012,
+      "type": "boolean",
+      "text": "A slice argument of a deferred call sees a later write to an element.",
+      "correct": true
+    },
+    {
+      "id": 3013,
+      "type": "recall",
+      "text": "Since which Go version is the for loop variable per iteration?",
+      "answer": "Go 1.22."
+    },
+    {
+      "id": 3014,
+      "type": "recall",
+      "text": "What does a deferred closure over a variable declared outside the loop print?",
+      "answer": "The value at the time the call runs."
+    },
+    {
+      "id": 3015,
+      "type": "recall",
+      "text": "When are return expressions evaluated relative to defer?",
+      "answer": "Before the deferred calls."
+    },
+    {
+      "id": 3016,
+      "type": "recall",
+      "text": "What does return inside a deferred function affect?",
+      "answer": "Only that function, not the outer return."
+    },
+    {
+      "id": 3017,
+      "type": "recall",
+      "text": "When does a panic in a defer statement’s argument happen?",
+      "answer": "Immediately, while the statement runs, before the deferred call."
+    },
+    {
+      "id": 3018,
+      "type": "recall",
+      "text": "When does init run its deferred calls?",
+      "answer": "At the end of init, before main."
+    },
+    {
+      "id": 3019,
+      "type": "recall",
+      "text": "What is evaluated again each time a defer statement is reached?",
+      "answer": "The function value and the arguments."
+    },
+    {
+      "id": 3020,
+      "type": "recall",
+      "text": "Does a deferred call with an array argument see a later write to an element?",
+      "answer": "No. The array is copied in full."
+    }
+  ]
+}

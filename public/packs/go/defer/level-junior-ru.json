@@ -1,0 +1,408 @@
+{
+  "stack": "go",
+  "topic": "defer",
+  "level": "junior",
+  "locale": "ru",
+  "questions": [
+    {
+      "id": 2941,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Println(1)\n\tdefer fmt.Println(2)\n}\n",
+      "options": [
+        "1, 2",
+        "2, 1",
+        "1",
+        "2"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 2942,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Println(1)\n\tdefer fmt.Println(2)\n\tfmt.Println(3)\n\tdefer fmt.Println(4)\n\tfmt.Println(5)\n}\n",
+      "options": [
+        "1, 2, 3, 4, 5",
+        "1, 3, 5, 4, 2",
+        "5, 4, 2, 3, 1",
+        "1, 3, 5, 2, 4"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 2943,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tn := 1\n\tdefer fmt.Println(n)\n\tn = 4\n}\n",
+      "options": [
+        "4",
+        "0",
+        "1",
+        "2"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 2944,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tn := 1\n\tdefer func() { fmt.Println(n) }()\n\tn = 4\n}\n",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "4"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 2945,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\t{\n\t\tdefer fmt.Println(1)\n\t}\n\tfmt.Println(2)\n}\n",
+      "options": [
+        "2, 1",
+        "1, 2",
+        "1",
+        "2"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 2946,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tok := false\n\tif ok {\n\t\tdefer fmt.Println(1)\n\t}\n\tfmt.Println(2)\n}\n",
+      "options": [
+        "1, 2",
+        "2",
+        "1",
+        "0"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 2947,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc inner() {\n\tdefer fmt.Println(2)\n\tfmt.Println(1)\n}\n\nfunc main() {\n\tinner()\n\tfmt.Println(3)\n}\n",
+      "options": [
+        "1, 3, 2",
+        "3, 1, 2",
+        "1, 2, 3",
+        "2, 1, 3"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 2948,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tdefer func() {\n\t\tfmt.Println(1)\n\t\tfmt.Println(2)\n\t}()\n}\n",
+      "options": [
+        "2, 1",
+        "1",
+        "2",
+        "1, 2"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 2949,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tf := func() { fmt.Println(1) }\n\tdefer f()\n\tf = func() { fmt.Println(2) }\n}\n",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 2950,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc f() int {\n\tn := 1\n\tdefer func() { n = 4 }()\n\treturn n\n}\n\nfunc main() {\n\tfmt.Println(f())\n}\n",
+      "options": [
+        "4",
+        "1",
+        "0",
+        "5"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 2951,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc tick() int {\n\tfmt.Println(1)\n\treturn 2\n}\n\nfunc main() {\n\tdefer fmt.Println(tick())\n\tfmt.Println(3)\n}\n",
+      "options": [
+        "3, 1, 2",
+        "1, 2, 3",
+        "1, 3, 2",
+        "3, 2, 1"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 2952,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfor i := 0; i < 2; i++ {\n\t\tdefer fmt.Println(i)\n\t\tfmt.Println(9)\n\t}\n}\n",
+      "options": [
+        "9, 9, 0, 1",
+        "1, 0, 9, 9",
+        "0, 1, 9, 9",
+        "9, 9, 1, 0"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 2953,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype T struct{ n int }\n\nfunc (t T) m() { fmt.Println(t.n) }\n\nfunc main() {\n\tt := T{n: 1}\n\tdefer t.m()\n\tt.n = 4\n}\n",
+      "options": [
+        "1",
+        "4",
+        "0",
+        "5"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 2954,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc f() (n int) {\n\tdefer func() { n++ }()\n\treturn 3\n}\n\nfunc main() {\n\tfmt.Println(f())\n}\n",
+      "options": [
+        "3",
+        "4",
+        "1",
+        "0"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 2955,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc f(ok bool) {\n\tdefer fmt.Println(2)\n\tif ok {\n\t\tfmt.Println(1)\n\t\treturn\n\t}\n\tfmt.Println(3)\n}\n\nfunc main() {\n\tf(true)\n}\n",
+      "options": [
+        "1",
+        "1, 2, 3",
+        "1, 2",
+        "2, 1"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 2956,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc f(n int) {\n\tif n == 0 {\n\t\treturn\n\t}\n\tdefer fmt.Println(n)\n\tf(n - 1)\n}\n\nfunc main() {\n\tf(3)\n}\n",
+      "options": [
+        "3, 2, 1",
+        "1, 3, 2",
+        "3, 1, 2",
+        "1, 2, 3"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 2957,
+      "type": "text",
+      "text": "Когда выполняются отложенные вызовы функции?",
+      "options": [
+        "Когда эта функция возвращается, до продолжения вызывающего",
+        "В конце блока, где написан defer",
+        "Сразу в строке defer",
+        "Только если функция завершилась через panic"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 2958,
+      "type": "text",
+      "text": "В каком порядке выполняются несколько отложенных вызовов?",
+      "options": [
+        "В порядке записи",
+        "Последний записанный выполняется первым",
+        "По алфавиту имён функций",
+        "Параллельно"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 2959,
+      "type": "text",
+      "text": "Когда вычисляются аргументы в defer f(x)?",
+      "options": [
+        "Когда отложенный вызов наконец выполняется",
+        "После return",
+        "В момент оператора defer",
+        "При компиляции"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 2960,
+      "type": "text",
+      "text": "Когда замыкание в defer читает переменную, которую захватило?",
+      "options": [
+        "В момент оператора defer",
+        "Когда переменную объявили",
+        "Только если переменная — параметр",
+        "Когда отложенный вызов выполняется"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 2961,
+      "type": "text",
+      "text": "К чему привязан defer: к блоку или к функции?",
+      "options": [
+        "К функции. Блок сам по себе вызов не запускает",
+        "К блоку, как в Zig",
+        "К пакету",
+        "К горутине целиком, включая вызывающего"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 2962,
+      "type": "text",
+      "text": "Что происходит со строками внутри одной отложенной функции?",
+      "options": [
+        "Они тоже идут в обратном порядке",
+        "Они идут в порядке исходника",
+        "Выполняется только последняя",
+        "Они выполняются в момент defer"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 2963,
+      "type": "text",
+      "text": "Что запоминает defer f(), если потом присвоить f другую функцию?",
+      "options": [
+        "Функцию, которая лежит в f в конце",
+        "Обе функции",
+        "Значение f в момент оператора defer",
+        "nil, присваивание отменяет defer"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 2964,
+      "type": "text",
+      "text": "defer меняет локальную переменную после безымянного return. Что увидит вызывающий?",
+      "options": [
+        "Новое значение из defer",
+        "Ноль",
+        "Панику",
+        "Значение, которое уже забрал return"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 2965,
+      "type": "boolean",
+      "text": "defer выполняется в конце блока, а не функции.",
+      "correct": false
+    },
+    {
+      "id": 2966,
+      "type": "boolean",
+      "text": "Несколько отложенных вызовов выполняются в порядке, обратном записи.",
+      "correct": true
+    },
+    {
+      "id": 2967,
+      "type": "boolean",
+      "text": "Аргументы отложенного вызова вычисляются сразу.",
+      "correct": true
+    },
+    {
+      "id": 2968,
+      "type": "boolean",
+      "text": "Замыкание в defer читает захваченные переменные в момент оператора defer.",
+      "correct": false
+    },
+    {
+      "id": 2969,
+      "type": "boolean",
+      "text": "defer в ветке, которая не выполнилась, всё равно регистрируется.",
+      "correct": false
+    },
+    {
+      "id": 2970,
+      "type": "boolean",
+      "text": "return всё равно выполняет отложенные вызовы этой функции.",
+      "correct": true
+    },
+    {
+      "id": 2971,
+      "type": "boolean",
+      "text": "Строки внутри одной отложенной функции идут в обратном порядке.",
+      "correct": false
+    },
+    {
+      "id": 2972,
+      "type": "boolean",
+      "text": "У каждого вызова функции свой список defer.",
+      "correct": true
+    },
+    {
+      "id": 2973,
+      "type": "recall",
+      "text": "Когда выполняется отложенный вызов?",
+      "answer": "Когда окружающая функция возвращается, до продолжения вызывающего."
+    },
+    {
+      "id": 2974,
+      "type": "recall",
+      "text": "Какой из нескольких отложенных вызовов выполняется первым?",
+      "answer": "Зарегистрированный последним."
+    },
+    {
+      "id": 2975,
+      "type": "recall",
+      "text": "Когда вычисляется x в defer f(x)?",
+      "answer": "В момент оператора defer."
+    },
+    {
+      "id": 2976,
+      "type": "recall",
+      "text": "Когда замыкание в defer видит переменную?",
+      "answer": "Когда отложенный вызов выполняется."
+    },
+    {
+      "id": 2977,
+      "type": "recall",
+      "text": "defer привязан к блоку или к функции?",
+      "answer": "К функции."
+    },
+    {
+      "id": 2978,
+      "type": "recall",
+      "text": "Вызывающий продолжается до defer-ов вызванной функции?",
+      "answer": "Нет. Сначала вызванная функция завершает свои defer."
+    },
+    {
+      "id": 2979,
+      "type": "recall",
+      "text": "Может ли defer изменить безымянный результат, записав в локальную переменную после return?",
+      "answer": "Нет. return уже забрал значение."
+    },
+    {
+      "id": 2980,
+      "type": "recall",
+      "text": "Что запоминает отложенный метод с получателем-значением?",
+      "answer": "Копию получателя на момент defer."
+    }
+  ]
+}

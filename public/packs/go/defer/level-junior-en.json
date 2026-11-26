@@ -1,0 +1,408 @@
+{
+  "stack": "go",
+  "topic": "defer",
+  "level": "junior",
+  "locale": "en",
+  "questions": [
+    {
+      "id": 2941,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Println(1)\n\tdefer fmt.Println(2)\n}\n",
+      "options": [
+        "1, 2",
+        "2, 1",
+        "1",
+        "2"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 2942,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Println(1)\n\tdefer fmt.Println(2)\n\tfmt.Println(3)\n\tdefer fmt.Println(4)\n\tfmt.Println(5)\n}\n",
+      "options": [
+        "1, 2, 3, 4, 5",
+        "1, 3, 5, 4, 2",
+        "5, 4, 2, 3, 1",
+        "1, 3, 5, 2, 4"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 2943,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tn := 1\n\tdefer fmt.Println(n)\n\tn = 4\n}\n",
+      "options": [
+        "4",
+        "0",
+        "1",
+        "2"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 2944,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tn := 1\n\tdefer func() { fmt.Println(n) }()\n\tn = 4\n}\n",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "4"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 2945,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\t{\n\t\tdefer fmt.Println(1)\n\t}\n\tfmt.Println(2)\n}\n",
+      "options": [
+        "2, 1",
+        "1, 2",
+        "1",
+        "2"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 2946,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tok := false\n\tif ok {\n\t\tdefer fmt.Println(1)\n\t}\n\tfmt.Println(2)\n}\n",
+      "options": [
+        "1, 2",
+        "2",
+        "1",
+        "0"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 2947,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc inner() {\n\tdefer fmt.Println(2)\n\tfmt.Println(1)\n}\n\nfunc main() {\n\tinner()\n\tfmt.Println(3)\n}\n",
+      "options": [
+        "1, 3, 2",
+        "3, 1, 2",
+        "1, 2, 3",
+        "2, 1, 3"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 2948,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tdefer func() {\n\t\tfmt.Println(1)\n\t\tfmt.Println(2)\n\t}()\n}\n",
+      "options": [
+        "2, 1",
+        "1",
+        "2",
+        "1, 2"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 2949,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tf := func() { fmt.Println(1) }\n\tdefer f()\n\tf = func() { fmt.Println(2) }\n}\n",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 2950,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc f() int {\n\tn := 1\n\tdefer func() { n = 4 }()\n\treturn n\n}\n\nfunc main() {\n\tfmt.Println(f())\n}\n",
+      "options": [
+        "4",
+        "1",
+        "0",
+        "5"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 2951,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc tick() int {\n\tfmt.Println(1)\n\treturn 2\n}\n\nfunc main() {\n\tdefer fmt.Println(tick())\n\tfmt.Println(3)\n}\n",
+      "options": [
+        "3, 1, 2",
+        "1, 2, 3",
+        "1, 3, 2",
+        "3, 2, 1"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 2952,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfor i := 0; i < 2; i++ {\n\t\tdefer fmt.Println(i)\n\t\tfmt.Println(9)\n\t}\n}\n",
+      "options": [
+        "9, 9, 0, 1",
+        "1, 0, 9, 9",
+        "0, 1, 9, 9",
+        "9, 9, 1, 0"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 2953,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype T struct{ n int }\n\nfunc (t T) m() { fmt.Println(t.n) }\n\nfunc main() {\n\tt := T{n: 1}\n\tdefer t.m()\n\tt.n = 4\n}\n",
+      "options": [
+        "1",
+        "4",
+        "0",
+        "5"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 2954,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc f() (n int) {\n\tdefer func() { n++ }()\n\treturn 3\n}\n\nfunc main() {\n\tfmt.Println(f())\n}\n",
+      "options": [
+        "3",
+        "4",
+        "1",
+        "0"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 2955,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc f(ok bool) {\n\tdefer fmt.Println(2)\n\tif ok {\n\t\tfmt.Println(1)\n\t\treturn\n\t}\n\tfmt.Println(3)\n}\n\nfunc main() {\n\tf(true)\n}\n",
+      "options": [
+        "1",
+        "1, 2, 3",
+        "1, 2",
+        "2, 1"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 2956,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc f(n int) {\n\tif n == 0 {\n\t\treturn\n\t}\n\tdefer fmt.Println(n)\n\tf(n - 1)\n}\n\nfunc main() {\n\tf(3)\n}\n",
+      "options": [
+        "3, 2, 1",
+        "1, 3, 2",
+        "3, 1, 2",
+        "1, 2, 3"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 2957,
+      "type": "text",
+      "text": "When do a function’s deferred calls run?",
+      "options": [
+        "When that function returns, before the caller continues",
+        "At the end of the block that contains defer",
+        "Immediately at the defer line",
+        "Only when the function ends by panic"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 2958,
+      "type": "text",
+      "text": "In what order do several deferred calls run?",
+      "options": [
+        "In source order",
+        "The last one registered runs first",
+        "By function name",
+        "In parallel"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 2959,
+      "type": "text",
+      "text": "When are the arguments in defer f(x) evaluated?",
+      "options": [
+        "When the deferred call finally runs",
+        "After return",
+        "When the defer statement runs",
+        "At compile time"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 2960,
+      "type": "text",
+      "text": "When does a closure in defer read a variable it captured?",
+      "options": [
+        "When the defer statement runs",
+        "When the variable is declared",
+        "Only when the variable is a parameter",
+        "When the deferred call runs"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 2961,
+      "type": "text",
+      "text": "What is defer tied to: the block or the function?",
+      "options": [
+        "The function. The block alone does not run the call",
+        "The block, as in Zig",
+        "The package",
+        "The whole goroutine, including the caller"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 2962,
+      "type": "text",
+      "text": "What happens to the lines inside one deferred function?",
+      "options": [
+        "They run in reverse too",
+        "They run in source order",
+        "Only the last line runs",
+        "They run at the defer statement"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 2963,
+      "type": "text",
+      "text": "What does defer f() keep if f is later assigned another function?",
+      "options": [
+        "The function stored in f at the end",
+        "Both functions",
+        "The value of f at the defer statement",
+        "nil. The assignment cancels the defer"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 2964,
+      "type": "text",
+      "text": "A defer changes a local after an unnamed return. What does the caller see?",
+      "options": [
+        "The new value from the defer",
+        "Zero",
+        "A panic",
+        "The value the return already took"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 2965,
+      "type": "boolean",
+      "text": "defer runs at the end of the block rather than the function.",
+      "correct": false
+    },
+    {
+      "id": 2966,
+      "type": "boolean",
+      "text": "Several deferred calls run in reverse order of registration.",
+      "correct": true
+    },
+    {
+      "id": 2967,
+      "type": "boolean",
+      "text": "Arguments of a deferred call are evaluated immediately.",
+      "correct": true
+    },
+    {
+      "id": 2968,
+      "type": "boolean",
+      "text": "A closure in defer reads captured variables at the defer statement.",
+      "correct": false
+    },
+    {
+      "id": 2969,
+      "type": "boolean",
+      "text": "A defer in a branch that did not run is still registered.",
+      "correct": false
+    },
+    {
+      "id": 2970,
+      "type": "boolean",
+      "text": "return still runs that function’s deferred calls.",
+      "correct": true
+    },
+    {
+      "id": 2971,
+      "type": "boolean",
+      "text": "Lines inside one deferred function run in reverse.",
+      "correct": false
+    },
+    {
+      "id": 2972,
+      "type": "boolean",
+      "text": "Each function call has its own defer list.",
+      "correct": true
+    },
+    {
+      "id": 2973,
+      "type": "recall",
+      "text": "When does a deferred call run?",
+      "answer": "When the surrounding function returns, before the caller continues."
+    },
+    {
+      "id": 2974,
+      "type": "recall",
+      "text": "Which of several deferred calls runs first?",
+      "answer": "The one registered last."
+    },
+    {
+      "id": 2975,
+      "type": "recall",
+      "text": "When is x evaluated in defer f(x)?",
+      "answer": "When the defer statement runs."
+    },
+    {
+      "id": 2976,
+      "type": "recall",
+      "text": "When does a closure in defer see the variable?",
+      "answer": "When the deferred call runs."
+    },
+    {
+      "id": 2977,
+      "type": "recall",
+      "text": "Is defer tied to the block or to the function?",
+      "answer": "To the function."
+    },
+    {
+      "id": 2978,
+      "type": "recall",
+      "text": "Does the caller continue before the callee’s deferred calls?",
+      "answer": "No. The callee finishes its defers first."
+    },
+    {
+      "id": 2979,
+      "type": "recall",
+      "text": "Can a defer change an unnamed result by writing the local after return?",
+      "answer": "No. The return already took the value."
+    },
+    {
+      "id": 2980,
+      "type": "recall",
+      "text": "What does a deferred value-receiver method keep?",
+      "answer": "A copy of the receiver at the defer statement."
+    }
+  ]
+}

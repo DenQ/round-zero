@@ -1,0 +1,208 @@
+{
+  "stack": "go",
+  "topic": "defer",
+  "level": "senior",
+  "locale": "en",
+  "questions": [
+    {
+      "id": 3021,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"os\"\n)\n\nfunc main() {\n\tdefer fmt.Println(1)\n\tdefer func() { os.Exit(0) }()\n\tfmt.Println(2)\n}\n",
+      "options": [
+        "2",
+        "2, 1",
+        "1, 2",
+        "1"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3022,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc wrap() { recover() }\n\nfunc main() {\n\tdefer func() { fmt.Println(recover()) }()\n\tdefer func() { wrap() }()\n\tpanic(4)\n}\n",
+      "options": [
+        "0",
+        "4",
+        "1",
+        "2"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3023,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tdefer func() { fmt.Println(recover()) }()\n\tdefer func() {\n\t\tif recover() != nil {\n\t\t\tpanic(4)\n\t\t}\n\t}()\n\tdefer func() { fmt.Println(1) }()\n\tpanic(9)\n}\n",
+      "options": [
+        "9, 4",
+        "1, 9",
+        "1, 4",
+        "4, 1"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3024,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc f() (n int) {\n\tdefer func() {\n\t\trecover()\n\t\tn = 4\n\t}()\n\tpanic(1)\n}\n\nfunc main() {\n\tfmt.Println(f())\n}\n",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "4"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3025,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tdefer func() {\n\t\tif recover() == nil {\n\t\t\tfmt.Println(1)\n\t\t} else {\n\t\t\tfmt.Println(0)\n\t\t}\n\t}()\n\tpanic(nil)\n}\n",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "4"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3026,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc tick() int {\n\tfmt.Println(1)\n\treturn 2\n}\n\nfunc boom() int { panic(9) }\n\nfunc main() {\n\tdefer func() {\n\t\tif recover() != nil {\n\t\t\tfmt.Println(0)\n\t\t}\n\t}()\n\tdefer fmt.Println(tick(), boom())\n\tfmt.Println(3)\n}\n",
+      "options": [
+        "3, 1, 2",
+        "1, 0",
+        "1, 3, 0",
+        "1, 2, 0"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3027,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc f() {\n\tdefer func() { recover() }()\n\tpanic(1)\n}\n\nfunc main() {\n\tf()\n\tfmt.Println(1)\n}\n",
+      "options": [
+        "0",
+        "2",
+        "1",
+        "4"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3028,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc f() {\n\tdefer fmt.Println(1)\n\tpanic(9)\n}\n\nfunc main() {\n\tdefer func() { fmt.Println(recover()) }()\n\tf()\n\tfmt.Println(2)\n}\n",
+      "options": [
+        "1, 9, 2",
+        "1, 2, 9",
+        "9, 1",
+        "1, 9"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3029,
+      "type": "text",
+      "text": "What does os.Exit do to deferred calls that have not run yet?",
+      "options": [
+        "It does not run them",
+        "It runs them and only then exits",
+        "It runs only defers from main",
+        "It turns them into a panic"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3030,
+      "type": "text",
+      "text": "When does recover stop a panic?",
+      "options": [
+        "When any function on the same goroutine calls it",
+        "When a deferred function calls it directly",
+        "When the panic argument was nil",
+        "Always, when the package is main"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3031,
+      "type": "text",
+      "text": "A deferred function recovers and then panics again. What does recover in an earlier defer see?",
+      "options": [
+        "nil",
+        "The original panic value",
+        "The new panic value",
+        "The line number of the first panic"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3032,
+      "type": "text",
+      "text": "What does recover get from panic(nil) since Go 1.21?",
+      "options": [
+        "nil",
+        "The number 0",
+        "An empty string",
+        "A non-nil value"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3033,
+      "type": "boolean",
+      "text": "os.Exit runs the deferred calls that have not run yet.",
+      "correct": false
+    },
+    {
+      "id": 3034,
+      "type": "boolean",
+      "text": "recover in a helper that a deferred function calls does not stop the panic.",
+      "correct": true
+    },
+    {
+      "id": 3035,
+      "type": "boolean",
+      "text": "After recover, the function can return its named results.",
+      "correct": true
+    },
+    {
+      "id": 3036,
+      "type": "boolean",
+      "text": "In Go 1.22, panic(nil) makes recover return nil.",
+      "correct": false
+    },
+    {
+      "id": 3037,
+      "type": "recall",
+      "text": "What does os.Exit do to deferred calls that have not run?",
+      "answer": "It does not run them."
+    },
+    {
+      "id": 3038,
+      "type": "recall",
+      "text": "Who must call recover for it to stop a panic?",
+      "answer": "The deferred function itself, directly."
+    },
+    {
+      "id": 3039,
+      "type": "recall",
+      "text": "What does the caller get if, after recover, a deferred function sets a named result?",
+      "answer": "That named result."
+    },
+    {
+      "id": 3040,
+      "type": "recall",
+      "text": "What is different about panic(nil) since Go 1.21?",
+      "answer": "recover does not return nil."
+    }
+  ]
+}

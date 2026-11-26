@@ -96,7 +96,8 @@
       "contexts": "Контексты",
       "pointers": "Указатели",
       "maps": "Maps",
-      "interfaces": "Интерфейсы"
+      "interfaces": "Интерфейсы",
+      "defer": "defer"
     },
     "levels": {
       "junior": "Junior",
