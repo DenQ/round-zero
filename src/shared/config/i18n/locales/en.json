@@ -97,7 +97,8 @@
       "pointers": "Pointers",
       "maps": "Maps",
       "interfaces": "Interfaces",
-      "defer": "defer"
+      "defer": "defer",
+      "generics": "Generics"
     },
     "levels": {
       "junior": "Junior",

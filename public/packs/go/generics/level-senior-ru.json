@@ -1,0 +1,408 @@
+{
+  "stack": "go",
+  "topic": "generics",
+  "level": "senior",
+  "locale": "ru",
+  "questions": [
+    {
+      "id": 3121,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype Setter[T any] interface {\n\tSet(int)\n\t*T\n}\n\nfunc set[T any, PT Setter[T]](v *T, n int) {\n\tPT(v).Set(n)\n}\n\ntype box struct{ n int }\n\nfunc (b *box) Set(n int) { b.n = n }\n\nfunc main() {\n\tvar b box\n\tset(&b, 4)\n\tfmt.Println(b.n)\n}\n",
+      "options": [
+        "4",
+        "0",
+        "1",
+        "nil"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3122,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype ID int\n\nfunc (id ID) N() int { return int(id) }\n\nfunc f[T interface {\n\t~int\n\tN() int\n}](v T) int {\n\treturn int(v) + v.N()\n}\n\nfunc main() {\n\tfmt.Println(f(ID(3)))\n}\n",
+      "options": [
+        "3",
+        "6",
+        "0",
+        "1"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3123,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype S struct{ n int }\n\nfunc same[T comparable](a, b T) int {\n\tif a == b {\n\t\treturn 1\n\t}\n\treturn 0\n}\n\nfunc main() {\n\tfmt.Println(same(S{4}, S{4}))\n}\n",
+      "options": [
+        "0",
+        "4",
+        "1",
+        "8"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3124,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype Node[T any] struct {\n\tv    T\n\tnext *Node[T]\n}\n\nfunc main() {\n\ta := &Node[int]{v: 1, next: &Node[int]{v: 4}}\n\tfmt.Println(a.next.v)\n}\n",
+      "options": [
+        "1",
+        "0",
+        "nil",
+        "4"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3125,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype Eq[T any] interface{ Equal(T) bool }\n\ntype num int\n\nfunc (a num) Equal(b num) bool { return a == b }\n\nfunc same[T Eq[T]](a, b T) int {\n\tif a.Equal(b) {\n\t\treturn 1\n\t}\n\treturn 0\n}\n\nfunc main() {\n\tfmt.Println(same(num(4), num(4)))\n}\n",
+      "options": [
+        "1",
+        "0",
+        "4",
+        "8"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3126,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc mask[T ~int](v T) T { return v & 1 }\n\nfunc main() {\n\tfmt.Println(mask(5))\n}\n",
+      "options": [
+        "5",
+        "1",
+        "0",
+        "4"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3127,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc asAny[T any](v T) any { return v }\n\nfunc main() {\n\tfmt.Println(asAny(4).(int))\n}\n",
+      "options": [
+        "0",
+        "1",
+        "4",
+        "any"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3128,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc n[T ~[]byte | ~string](v T) int { return len(v) }\n\nfunc main() {\n\tfmt.Println(n(\"abcd\"))\n}\n",
+      "options": [
+        "1",
+        "0",
+        "abcd",
+        "4"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3129,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"cmp\"\n\t\"fmt\"\n)\n\nfunc main() {\n\tfmt.Println(cmp.Compare(1, 4))\n}\n",
+      "options": [
+        "-1",
+        "1",
+        "0",
+        "4"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3130,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype ID int\n\nfunc main() {\n\tfmt.Println(min(ID(4), ID(1)))\n}\n",
+      "options": [
+        "4",
+        "1",
+        "0",
+        "ID"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3131,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc n[T ~*int](p T) int { return *p }\n\nfunc main() {\n\tx := 4\n\tfmt.Println(n(&x))\n}\n",
+      "options": [
+        "0",
+        "1",
+        "4",
+        "nil"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3132,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc count[T any, S ~[]T](s S) int { return len(s) }\n\nfunc main() {\n\tfmt.Println(count([]int{1, 2, 3}))\n}\n",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3133,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc fact[T ~int](n T) T {\n\tif n < 2 {\n\t\treturn 1\n\t}\n\treturn n * fact(n-1)\n}\n\nfunc main() {\n\tfmt.Println(fact(4))\n}\n",
+      "options": [
+        "24",
+        "4",
+        "12",
+        "16"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3134,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc zero[T any]() T {\n\tvar v T\n\treturn v\n}\n\nfunc main() {\n\tif zero[*int]() == nil {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "0",
+        "1",
+        "nil",
+        "4"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3135,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc applyN[T any](v T, n int, f func(T) T) T {\n\tfor i := 0; i < n; i++ {\n\t\tv = f(v)\n\t}\n\treturn v\n}\n\nfunc main() {\n\tfmt.Println(applyN(1, 3, func(n int) int { return n + 1 }))\n}\n",
+      "options": [
+        "1",
+        "3",
+        "4",
+        "0"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3136,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc sum[T ~int](xs []T) T {\n\tvar n T\n\tfor _, v := range xs {\n\t\tn += v\n\t}\n\treturn n\n}\n\nfunc main() {\n\tfmt.Println(sum([]int{1, 2, 3}))\n}\n",
+      "options": [
+        "3",
+        "1",
+        "0",
+        "6"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3137,
+      "type": "text",
+      "text": "Зачем в ограничении писать и *T, и метод с получателем-указателем?",
+      "options": [
+        "Чтобы значение T можно было превратить в *T и вызвать метод",
+        "Чтобы запретить указатели",
+        "Это синоним any",
+        "Так объявляется наследование"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3138,
+      "type": "text",
+      "text": "Можно ли у метода объявить собственный параметр типа?",
+      "options": [
+        "Да, в квадратных скобках после имени",
+        "Нет. Параметры типа есть у типа или у функции, не у метода",
+        "Только если получатель — указатель",
+        "Только для comparable"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3139,
+      "type": "text",
+      "text": "Когда структура удовлетворяет comparable?",
+      "options": [
+        "Никогда",
+        "Всегда",
+        "Когда сравнимы все её поля",
+        "Когда у неё нет полей"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3140,
+      "type": "text",
+      "text": "Что означает ограничение T Eq[T]?",
+      "options": [
+        "У T есть метод, который принимает и использует тот же T",
+        "T равен любому типу",
+        "T встроен в Eq",
+        "T можно сложить"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3141,
+      "type": "text",
+      "text": "Можно ли выбрать поле структуры через параметр типа?",
+      "options": [
+        "Нет. Данные структуры читают методом из ограничения",
+        "Да, если написать ~struct{ n int }",
+        "Да, у любого any",
+        "Да, после type assert к any"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3142,
+      "type": "text",
+      "text": "Что оказывается динамическим типом any, если в неё положили значение T?",
+      "options": [
+        "any",
+        "Имя ограничения",
+        "Конкретный тип, которым подставили T",
+        "interface{}"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3143,
+      "type": "text",
+      "text": "Что возвращает cmp.Compare(1, 4)?",
+      "options": [
+        "4",
+        "true",
+        "-1: первый аргумент меньше",
+        "0"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3144,
+      "type": "text",
+      "text": "Подходит ли слайс под comparable?",
+      "options": [
+        "Да",
+        "Только пустой слайс",
+        "Только именованный слайс",
+        "Нет"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3145,
+      "type": "boolean",
+      "text": "Метод может объявить собственный параметр типа.",
+      "correct": false
+    },
+    {
+      "id": 3146,
+      "type": "boolean",
+      "text": "Ограничение может одновременно требовать базовый тип и метод.",
+      "correct": true
+    },
+    {
+      "id": 3147,
+      "type": "boolean",
+      "text": "Структура из сравнимых полей удовлетворяет comparable.",
+      "correct": true
+    },
+    {
+      "id": 3148,
+      "type": "boolean",
+      "text": "Слайс удовлетворяет comparable.",
+      "correct": false
+    },
+    {
+      "id": 3149,
+      "type": "boolean",
+      "text": "Поле структуры можно выбрать через параметр типа.",
+      "correct": false
+    },
+    {
+      "id": 3150,
+      "type": "boolean",
+      "text": "Значение T, положенное в any, сохраняет конкретный тип подстановки.",
+      "correct": true
+    },
+    {
+      "id": 3151,
+      "type": "boolean",
+      "text": "В Go есть перегрузка функций по ограничениям типа.",
+      "correct": false
+    },
+    {
+      "id": 3152,
+      "type": "boolean",
+      "text": "Обобщённая функция может вызывать саму себя.",
+      "correct": true
+    },
+    {
+      "id": 3153,
+      "type": "recall",
+      "text": "Зачем ограничению *T рядом с методом указателя?",
+      "answer": "Чтобы из значения T получить *T и вызвать метод."
+    },
+    {
+      "id": 3154,
+      "type": "recall",
+      "text": "Может ли метод объявить свой параметр типа?",
+      "answer": "Нет."
+    },
+    {
+      "id": 3155,
+      "type": "recall",
+      "text": "Когда структура удовлетворяет comparable?",
+      "answer": "Когда сравнимо каждое поле."
+    },
+    {
+      "id": 3156,
+      "type": "recall",
+      "text": "Удовлетворяет ли слайс comparable?",
+      "answer": "Нет."
+    },
+    {
+      "id": 3157,
+      "type": "recall",
+      "text": "Как прочитать данные структуры, если в руках только параметр типа?",
+      "answer": "Через метод, записанный в ограничении. Селектор поля недоступен."
+    },
+    {
+      "id": 3158,
+      "type": "recall",
+      "text": "Какой динамический тип у any, в которую положили T?",
+      "answer": "Конкретный тип, которым подставили T."
+    },
+    {
+      "id": 3159,
+      "type": "recall",
+      "text": "Что означает отрицательный результат cmp.Compare?",
+      "answer": "Первый аргумент меньше второго."
+    },
+    {
+      "id": 3160,
+      "type": "recall",
+      "text": "Есть ли в Go перегрузка одной функции разными ограничениями?",
+      "answer": "Нет."
+    }
+  ]
+}

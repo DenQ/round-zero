@@ -97,7 +97,8 @@
       "pointers": "Указатели",
       "maps": "Maps",
       "interfaces": "Интерфейсы",
-      "defer": "defer"
+      "defer": "defer",
+      "generics": "Дженерики"
     },
     "levels": {
       "junior": "Junior",

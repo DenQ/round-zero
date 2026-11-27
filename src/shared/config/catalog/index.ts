@@ -105,6 +105,11 @@ export const catalog = [
         labelKey: 'catalog.topics.defer',
         levels: PACK_LEVELS,
       },
+      {
+        slug: 'generics',
+        labelKey: 'catalog.topics.generics',
+        levels: PACK_LEVELS,
+      },
     ],
   },
   { slug: 'sql', labelKey: 'catalog.stacks.sql', topics: [] },

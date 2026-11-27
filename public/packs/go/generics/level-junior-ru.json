@@ -1,0 +1,408 @@
+{
+  "stack": "go",
+  "topic": "generics",
+  "level": "junior",
+  "locale": "ru",
+  "questions": [
+    {
+      "id": 3041,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc id[T any](v T) T { return v }\n\nfunc main() {\n\tfmt.Println(id(4))\n}\n",
+      "options": [
+        "4",
+        "0",
+        "1",
+        "2"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3042,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc zero[T any]() T {\n\tvar v T\n\treturn v\n}\n\nfunc main() {\n\tfmt.Println(zero[int]())\n}\n",
+      "options": [
+        "1",
+        "0",
+        "4",
+        "nil"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3043,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc second[T any](a, b T) T { return b }\n\nfunc main() {\n\tfmt.Println(second(1, 4))\n}\n",
+      "options": [
+        "1",
+        "0",
+        "4",
+        "5"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3044,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc pair[A, B any](a A, b B) B { return b }\n\nfunc main() {\n\tfmt.Println(pair(1, 4))\n}\n",
+      "options": [
+        "1",
+        "0",
+        "14",
+        "4"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3045,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype caller interface{ N() int }\n\ntype box struct{}\n\nfunc (box) N() int { return 4 }\n\nfunc call[T caller](v T) int { return v.N() }\n\nfunc main() {\n\tfmt.Println(call(box{}))\n}\n",
+      "options": [
+        "4",
+        "0",
+        "1",
+        "8"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3046,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc same[T comparable](a, b T) int {\n\tif a == b {\n\t\treturn 1\n\t}\n\treturn 0\n}\n\nfunc main() {\n\tfmt.Println(same(4, 4))\n}\n",
+      "options": [
+        "0",
+        "1",
+        "4",
+        "8"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3047,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc add[T int | int64](a, b T) T { return a + b }\n\nfunc main() {\n\tfmt.Println(add(1, 3))\n}\n",
+      "options": [
+        "1",
+        "3",
+        "4",
+        "13"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3048,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype ID int\n\nfunc add[T ~int](a, b T) T { return a + b }\n\nfunc main() {\n\tfmt.Println(add(ID(1), ID(3)))\n}\n",
+      "options": [
+        "1",
+        "3",
+        "0",
+        "4"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3049,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype Box[T any] struct{ v T }\n\nfunc (b Box[T]) V() T { return b.v }\n\nfunc main() {\n\tfmt.Println(Box[int]{v: 4}.V())\n}\n",
+      "options": [
+        "4",
+        "0",
+        "1",
+        "{4}"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3050,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc first[T any](s []T) T { return s[0] }\n\nfunc main() {\n\tfmt.Println(first([]int{4, 9}))\n}\n",
+      "options": [
+        "9",
+        "4",
+        "0",
+        "2"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3051,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc get[K comparable, V any](m map[K]V, k K) V { return m[k] }\n\nfunc main() {\n\tfmt.Println(get(map[int]int{1: 4}, 1))\n}\n",
+      "options": [
+        "1",
+        "0",
+        "4",
+        "5"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3052,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc count[T any](s []T) int { return len(s) }\n\nfunc main() {\n\tfmt.Println(count([]int{1, 2, 3}))\n}\n",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3053,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc set[T any](p *T, v T) { *p = v }\n\nfunc main() {\n\tn := 1\n\tset(&n, 4)\n\tfmt.Println(n)\n}\n",
+      "options": [
+        "4",
+        "1",
+        "0",
+        "5"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3054,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc id[T any](v T) T { return v }\n\nfunc main() {\n\tf := id[int]\n\tfmt.Println(f(4))\n}\n",
+      "options": [
+        "0",
+        "4",
+        "1",
+        "int"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3055,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Println(min(4, 1))\n}\n",
+      "options": [
+        "4",
+        "0",
+        "1",
+        "5"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3056,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc sum[T ~int](xs ...T) T {\n\tvar n T\n\tfor _, v := range xs {\n\t\tn += v\n\t}\n\treturn n\n}\n\nfunc main() {\n\tfmt.Println(sum(1, 2, 3))\n}\n",
+      "options": [
+        "3",
+        "1",
+        "0",
+        "6"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3057,
+      "type": "text",
+      "text": "Откуда берётся тип T в id(4), если его не написали в квадратных скобках?",
+      "options": [
+        "Выводится из аргумента",
+        "Всегда int",
+        "Из типа результата в вызывающем",
+        "Из ограничения any"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3058,
+      "type": "text",
+      "text": "Зачем у zero[int]() квадратные скобки?",
+      "options": [
+        "Иначе T станет any",
+        "Аргументов нет, выводить T не из чего",
+        "int не удовлетворяет any",
+        "Так вызывается метод типа"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3059,
+      "type": "text",
+      "text": "Что даёт ограничение comparable?",
+      "options": [
+        "Сложение +",
+        "Вызов любого метода",
+        "Сравнение через == и !=",
+        "Индексацию"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3060,
+      "type": "text",
+      "text": "Чем ограничение ~int отличается от int?",
+      "options": [
+        "~int запрещает сам int",
+        "~int — это только int64",
+        "Разницы нет",
+        "~int принимает типы, у которых базовый тип int"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3061,
+      "type": "text",
+      "text": "Можно ли объявить метод у обобщённого типа Box[T]?",
+      "options": [
+        "Да. У метода те же параметры типа, что у Box",
+        "Нет. Методы не видят T",
+        "Только если T — comparable",
+        "Только в другом пакете"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3062,
+      "type": "text",
+      "text": "Почему ключ обобщённой map должен быть comparable?",
+      "options": [
+        "Иначе нельзя взять len",
+        "Ключи map сравниваются",
+        "Иначе нельзя сделать make",
+        "comparable нужен только значениям"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3063,
+      "type": "text",
+      "text": "Что такое обобщённая функция до подстановки типа?",
+      "options": [
+        "Обычное значение func",
+        "Интерфейс",
+        "Её нельзя записать в переменную без подстановки",
+        "nil"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3064,
+      "type": "text",
+      "text": "Какое ограничение нужно, чтобы сложить два значения типа T?",
+      "options": [
+        "any",
+        "comparable",
+        "Интерфейс с методом Add",
+        "Набор типов, для которых + определён, например int | int64"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3065,
+      "type": "boolean",
+      "text": "Тип параметра можно вывести из аргумента.",
+      "correct": true
+    },
+    {
+      "id": 3066,
+      "type": "boolean",
+      "text": "Ограничение any разрешает оператор +.",
+      "correct": false
+    },
+    {
+      "id": 3067,
+      "type": "boolean",
+      "text": "comparable разрешает ==.",
+      "correct": true
+    },
+    {
+      "id": 3068,
+      "type": "boolean",
+      "text": "Ограничение int принимает type ID int.",
+      "correct": false
+    },
+    {
+      "id": 3069,
+      "type": "boolean",
+      "text": "У обобщённого типа можно объявить метод.",
+      "correct": true
+    },
+    {
+      "id": 3070,
+      "type": "boolean",
+      "text": "Обобщённую функцию можно записать в переменную, не подставив тип.",
+      "correct": false
+    },
+    {
+      "id": 3071,
+      "type": "boolean",
+      "text": "len слайса с элементом T не требует ограничения на T.",
+      "correct": true
+    },
+    {
+      "id": 3072,
+      "type": "boolean",
+      "text": "У функции может быть только один параметр типа.",
+      "correct": false
+    },
+    {
+      "id": 3073,
+      "type": "recall",
+      "text": "Откуда выводится T в вызове id(4)?",
+      "answer": "Из аргумента."
+    },
+    {
+      "id": 3074,
+      "type": "recall",
+      "text": "Как вызвать обобщённую функцию, если аргументов нет?",
+      "answer": "Подставить тип в квадратных скобках: zero[int]()."
+    },
+    {
+      "id": 3075,
+      "type": "recall",
+      "text": "Что разрешает comparable?",
+      "answer": "== и !=."
+    },
+    {
+      "id": 3076,
+      "type": "recall",
+      "text": "Какие типы принимает ~int?",
+      "answer": "Типы с базовым типом int, включая сам int."
+    },
+    {
+      "id": 3077,
+      "type": "recall",
+      "text": "Можно ли написать метод для Box[T]?",
+      "answer": "Да, с тем же параметром типа."
+    },
+    {
+      "id": 3078,
+      "type": "recall",
+      "text": "Почему ключ map в обобщённой функции comparable?",
+      "answer": "Ключи map сравниваются."
+    },
+    {
+      "id": 3079,
+      "type": "recall",
+      "text": "Можно ли записать обобщённую функцию в переменную без подстановки?",
+      "answer": "Нет."
+    },
+    {
+      "id": 3080,
+      "type": "recall",
+      "text": "Что нужно, чтобы складывать значения T?",
+      "answer": "Ограничение из типов, для которых есть +."
+    }
+  ]
+}

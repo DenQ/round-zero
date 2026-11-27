@@ -1,0 +1,408 @@
+{
+  "stack": "go",
+  "topic": "generics",
+  "level": "middle",
+  "locale": "en",
+  "questions": [
+    {
+      "id": 3081,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype IDs []int\n\nfunc first[S ~[]E, E any](s S) E { return s[0] }\n\nfunc main() {\n\tfmt.Println(first(IDs{4, 9}))\n}\n",
+      "options": [
+        "4",
+        "9",
+        "0",
+        "IDs"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3082,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype ID int\n\nfunc toInt[T ~int](v T) int { return int(v) }\n\nfunc main() {\n\tfmt.Println(toInt(ID(4)))\n}\n",
+      "options": [
+        "0",
+        "4",
+        "1",
+        "ID"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3083,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"cmp\"\n\t\"fmt\"\n)\n\nfunc smaller[T cmp.Ordered](a, b T) T {\n\tif a < b {\n\t\treturn a\n\t}\n\treturn b\n}\n\nfunc main() {\n\tfmt.Println(smaller(4, 1))\n}\n",
+      "options": [
+        "4",
+        "0",
+        "1",
+        "5"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3084,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc send[T any](c chan<- T, v T) { c <- v }\n\nfunc main() {\n\tc := make(chan int, 1)\n\tsend(c, 4)\n\tfmt.Println(<-c)\n}\n",
+      "options": [
+        "0",
+        "1",
+        "nil",
+        "4"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3085,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype Getter[T any] interface{ Get() T }\n\ntype box struct{ n int }\n\nfunc (b box) Get() int { return b.n }\n\nfunc pull[T any](g Getter[T]) T { return g.Get() }\n\nfunc main() {\n\tfmt.Println(pull(box{n: 4}))\n}\n",
+      "options": [
+        "4",
+        "0",
+        "1",
+        "box"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3086,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc kind[T int | string](v T) int {\n\tswitch any(v).(type) {\n\tcase int:\n\t\treturn 1\n\tdefault:\n\t\treturn 2\n\t}\n}\n\nfunc main() {\n\tfmt.Println(kind(4))\n}\n",
+      "options": [
+        "2",
+        "1",
+        "4",
+        "0"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3087,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype S string\n\nfunc n[T ~string](v T) int { return len(v) }\n\nfunc main() {\n\tfmt.Println(n(S(\"abcd\")))\n}\n",
+      "options": [
+        "1",
+        "0",
+        "4",
+        "abcd"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3088,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc id[T any](v T) T { return v }\n\nfunc double[T ~int](v T) T { return v + v }\n\nfunc main() {\n\tfmt.Println(double(id(2)))\n}\n",
+      "options": [
+        "2",
+        "0",
+        "1",
+        "4"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3089,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc put[T any](s []T, i int, v T) { s[i] = v }\n\nfunc main() {\n\ts := []int{1, 2}\n\tput(s, 1, 4)\n\tfmt.Println(s[1])\n}\n",
+      "options": [
+        "4",
+        "1",
+        "2",
+        "0"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3090,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc makeN[T any](n int) []T { return make([]T, n) }\n\nfunc main() {\n\tfmt.Println(len(makeN[int](4)))\n}\n",
+      "options": [
+        "0",
+        "4",
+        "1",
+        "nil"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3091,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc apply[T any](f func(T) T, v T) T { return f(v) }\n\nfunc main() {\n\tfmt.Println(apply(func(n int) int { return n + 3 }, 1))\n}\n",
+      "options": [
+        "1",
+        "3",
+        "4",
+        "0"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3092,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype Box[T any] struct{ v T }\n\nfunc box[T any](v T) Box[T] { return Box[T]{v: v} }\n\nfunc main() {\n\tfmt.Println(box(4).v)\n}\n",
+      "options": [
+        "0",
+        "1",
+        "Box",
+        "4"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3093,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype Pair[A, B any] struct {\n\ta A\n\tb B\n}\n\nfunc main() {\n\tfmt.Println(Pair[int, string]{a: 4, b: \"x\"}.a)\n}\n",
+      "options": [
+        "4",
+        "x",
+        "0",
+        "1"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3094,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc n[T int | int32](v T) int { return int(v) }\n\nfunc main() {\n\tfmt.Println(n(int32(4)))\n}\n",
+      "options": [
+        "32",
+        "4",
+        "0",
+        "1"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3095,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc head[T any](s []T) T {\n\td := make([]T, 1)\n\tcopy(d, s)\n\treturn d[0]\n}\n\nfunc main() {\n\tfmt.Println(head([]int{4, 9}))\n}\n",
+      "options": [
+        "9",
+        "0",
+        "4",
+        "1"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3096,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype Num interface{ ~int }\n\ntype Named interface{ N() int }\n\ntype Both interface {\n\tNum\n\tNamed\n}\n\ntype ID int\n\nfunc (id ID) N() int { return int(id) }\n\nfunc f[T Both](v T) int { return int(v) + v.N() }\n\nfunc main() {\n\tfmt.Println(f(ID(2)))\n}\n",
+      "options": [
+        "2",
+        "0",
+        "1",
+        "4"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3097,
+      "type": "text",
+      "text": "Does a defined slice type IDs []int match a type parameter []T?",
+      "options": [
+        "No. []T is that slice type, not its underlying type",
+        "Yes. T becomes IDs",
+        "Yes, when the slice is not nil",
+        "Only after a type assert"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3098,
+      "type": "text",
+      "text": "Which form accepts both []int and type IDs []int?",
+      "options": [
+        "[]T",
+        "S ~[]E with a separate element parameter",
+        "comparable",
+        "any"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3099,
+      "type": "text",
+      "text": "What does cmp.Ordered allow that comparable does not?",
+      "options": [
+        "==",
+        "make",
+        "Ordering: <, <=, >, >=",
+        "Calling String"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3100,
+      "type": "text",
+      "text": "How do you type-switch a value whose constraint is int | string?",
+      "options": [
+        "switch v.(type) directly on the type parameter",
+        "It does not compile in any form",
+        "Only through reflect",
+        "Convert to any first, then switch on the dynamic type"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3101,
+      "type": "text",
+      "text": "What does embedding one constraint in another do?",
+      "options": [
+        "It intersects their type sets",
+        "It unions them with |",
+        "It erases the methods",
+        "It makes the type comparable"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3102,
+      "type": "text",
+      "text": "Where is T inferred in box(4) when box returns Box[T]?",
+      "options": [
+        "From the name Box",
+        "From the argument 4",
+        "T is always int",
+        "From the zero Box"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3103,
+      "type": "text",
+      "text": "Can a generic interface Getter[T] expose Get that returns T?",
+      "options": [
+        "No. An interface cannot be generic",
+        "Only when T is comparable",
+        "Yes",
+        "Only inside a method body"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3104,
+      "type": "text",
+      "text": "What does copy transfer between slices whose element is T?",
+      "options": [
+        "The elements. The element type is inferred",
+        "Only the header. Elements are not read",
+        "Nothing. copy is forbidden for type parameters",
+        "Only the first byte"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3105,
+      "type": "boolean",
+      "text": "type IDs []int matches a []T parameter.",
+      "correct": false
+    },
+    {
+      "id": 3106,
+      "type": "boolean",
+      "text": "S ~[]E accepts a defined slice whose underlying type is []E.",
+      "correct": true
+    },
+    {
+      "id": 3107,
+      "type": "boolean",
+      "text": "cmp.Ordered allows <.",
+      "correct": true
+    },
+    {
+      "id": 3108,
+      "type": "boolean",
+      "text": "A type parameter constrained by int | string can be used in switch v.(type) without converting to any.",
+      "correct": false
+    },
+    {
+      "id": 3109,
+      "type": "boolean",
+      "text": "Embedding constraints intersects their type sets.",
+      "correct": true
+    },
+    {
+      "id": 3110,
+      "type": "boolean",
+      "text": "An interface can be generic: Getter[T].",
+      "correct": true
+    },
+    {
+      "id": 3111,
+      "type": "boolean",
+      "text": "copy is forbidden when the slice element is a type parameter.",
+      "correct": false
+    },
+    {
+      "id": 3112,
+      "type": "boolean",
+      "text": "make([]T, n) creates a slice of element T.",
+      "correct": true
+    },
+    {
+      "id": 3113,
+      "type": "recall",
+      "text": "Does a defined slice type match []T?",
+      "answer": "No."
+    },
+    {
+      "id": 3114,
+      "type": "recall",
+      "text": "Which type-parameter form accepts a defined slice?",
+      "answer": "An underlying-type approximation: S ~[]E."
+    },
+    {
+      "id": 3115,
+      "type": "recall",
+      "text": "What does cmp.Ordered add beyond equality?",
+      "answer": "The ordering operators."
+    },
+    {
+      "id": 3116,
+      "type": "recall",
+      "text": "How do you tell the types in an int | string constraint apart?",
+      "answer": "Convert the value to any and type-switch."
+    },
+    {
+      "id": 3117,
+      "type": "recall",
+      "text": "What does embedding constraints do?",
+      "answer": "It intersects the type sets."
+    },
+    {
+      "id": 3118,
+      "type": "recall",
+      "text": "Can an interface have a type parameter?",
+      "answer": "Yes."
+    },
+    {
+      "id": 3119,
+      "type": "recall",
+      "text": "Does make([]T, n) work?",
+      "answer": "Yes. It returns a slice of length n."
+    },
+    {
+      "id": 3120,
+      "type": "recall",
+      "text": "Where does T come from when a function returns Box[T] and the argument is 4?",
+      "answer": "From the argument."
+    }
+  ]
+}
