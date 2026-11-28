@@ -1,0 +1,408 @@
+{
+  "stack": "go",
+  "topic": "errors",
+  "level": "middle",
+  "locale": "ru",
+  "questions": [
+    {
+      "id": 3201,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nfunc main() {\n\tinner := errors.New(\"x\")\n\terr := fmt.Errorf(\"o: %w\", fmt.Errorf(\"m: %w\", inner))\n\tif errors.Is(err, inner) {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "x"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3202,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nfunc main() {\n\tinner := errors.New(\"x\")\n\tmid := fmt.Errorf(\"m: %w\", inner)\n\touter := fmt.Errorf(\"o: %w\", mid)\n\tn := 0\n\tif errors.Unwrap(outer) == mid {\n\t\tn += 1\n\t}\n\tif errors.Unwrap(outer) == inner {\n\t\tn += 2\n\t}\n\tfmt.Println(n)\n}\n",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3203,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nfunc main() {\n\ta := errors.New(\"a\")\n\tb := errors.New(\"b\")\n\tj := errors.Join(a, b)\n\tn := 0\n\tif errors.Is(j, a) {\n\t\tn += 1\n\t}\n\tif errors.Is(j, b) {\n\t\tn += 2\n\t}\n\tfmt.Println(n)\n}\n",
+      "options": [
+        "0",
+        "1",
+        "3",
+        "2"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3204,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n\t\"strings\"\n)\n\nfunc main() {\n\tj := errors.Join(errors.New(\"a\"), errors.New(\"b\"))\n\tfmt.Println(strings.Count(j.Error(), \"\\n\"))\n}\n",
+      "options": [
+        "0",
+        "2",
+        "a",
+        "1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3205,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nfunc main() {\n\ta := errors.New(\"a\")\n\tj := errors.Join(a, nil)\n\tn := 0\n\tif j == a {\n\t\tn += 1\n\t}\n\tif errors.Is(j, a) {\n\t\tn += 2\n\t}\n\tfmt.Println(n)\n}\n",
+      "options": [
+        "2",
+        "0",
+        "1",
+        "3"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3206,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nfunc main() {\n\tj := errors.Join(errors.New(\"a\"), errors.New(\"b\"))\n\tif errors.Unwrap(j) == nil {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "a"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3207,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nfunc main() {\n\tsentinel := errors.New(\"x\")\n\terr := fmt.Errorf(\"wrap: %v\", sentinel)\n\tif errors.Is(err, sentinel) {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "1",
+        "x",
+        "0",
+        "2"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3208,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nfunc main() {\n\tsentinel := errors.New(\"x\")\n\terr := fmt.Errorf(\"wrap: %w\", sentinel)\n\tif errors.Is(err, sentinel) {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "0",
+        "x",
+        "2",
+        "1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3209,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nfunc main() {\n\tinner := errors.New(\"x\")\n\terr := fmt.Errorf(\"pre: %w\", inner)\n\tif err.Error() == inner.Error() {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "0",
+        "1",
+        "x",
+        "pre"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3210,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n\t\"strings\"\n)\n\nfunc main() {\n\terr := fmt.Errorf(\"pre: %w\", errors.New(\"xy\"))\n\tif strings.HasPrefix(err.Error(), \"pre:\") {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "0",
+        "1",
+        "xy",
+        "pre"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3211,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nfunc main() {\n\terr := errors.New(\"ab\")\n\tif fmt.Sprintf(\"%s\", err) == fmt.Sprintf(\"%v\", err) {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "0",
+        "ab",
+        "1",
+        "2"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3212,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nfunc main() {\n\tif errors.Is(nil, nil) {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "0",
+        "nil",
+        "2",
+        "1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3213,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\ntype wrap struct{ err error }\n\nfunc (w wrap) Error() string { return \"w\" }\n\nfunc (w wrap) Unwrap() error { return w.err }\n\nfunc main() {\n\tinner := errors.New(\"x\")\n\tif errors.Is(wrap{inner}, inner) {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "1",
+        "0",
+        "w",
+        "x"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3214,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\ntype E struct{}\n\nfunc (E) Error() string { return \"e\" }\n\ntype F struct{}\n\nfunc (F) Error() string { return \"f\" }\n\nfunc main() {\n\tvar err error = E{}\n\tvar target F\n\tif errors.As(err, &target) {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "1",
+        "0",
+        "e",
+        "f"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3215,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nfunc main() {\n\ta := errors.New(\"a\")\n\tb := errors.New(\"b\")\n\terr := fmt.Errorf(\"%w %w\", a, b)\n\tn := 0\n\tif errors.Unwrap(err) == nil {\n\t\tn += 1\n\t}\n\tif errors.Is(err, a) {\n\t\tn += 2\n\t}\n\tif errors.Is(err, b) {\n\t\tn += 4\n\t}\n\tfmt.Println(n)\n}\n",
+      "options": [
+        "3",
+        "6",
+        "7",
+        "1"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3216,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\terr := fmt.Errorf(\"%w\", error(nil))\n\tif err == nil {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "1",
+        "nil",
+        "2",
+        "0"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3217,
+      "type": "text",
+      "text": "Как далеко errors.Is смотрит цепочку %w?",
+      "options": [
+        "До самого внутреннего значения",
+        "Только на один Unwrap",
+        "Только текст Error()",
+        "Никуда, если сверху fmt.Errorf"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3218,
+      "type": "text",
+      "text": "Сколько уровней снимает один errors.Unwrap?",
+      "options": [
+        "Все",
+        "Один",
+        "Ни одного",
+        "Два"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3219,
+      "type": "text",
+      "text": "Находит ли errors.Is sentinel, обёрнутый через %v?",
+      "options": [
+        "Да",
+        "Только если текст совпал",
+        "Только для io.EOF",
+        "Нет. %v не сохраняет ошибку в цепочке"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3220,
+      "type": "text",
+      "text": "Что делает errors.Unwrap с результатом errors.Join из двух ошибок?",
+      "options": [
+        "Возвращает первую",
+        "Возвращает вторую",
+        "Паникует",
+        "Возвращает nil: у Join метод Unwrap() []error, не Unwrap() error"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3221,
+      "type": "text",
+      "text": "Равен ли errors.Join(err, nil) самому err через ==?",
+      "options": [
+        "Нет. Остаётся обёртка, nil отбрасывается",
+        "Да",
+        "Да, и это nil",
+        "Только если err уже обёртка"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3222,
+      "type": "text",
+      "text": "Что даёт fmt.Errorf(\"%w\", nil)?",
+      "options": [
+        "nil",
+        "Панику",
+        "Ненулевую обёртку, у которой Unwrap возвращает nil",
+        "errors.New(\"%w\")"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3223,
+      "type": "text",
+      "text": "Чем %s отличается от %v при печати error?",
+      "options": [
+        "%s печатает тип, %v — текст",
+        "%s пустой",
+        "Ничем: оба берут Error()",
+        "%v вызывает Unwrap"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3224,
+      "type": "text",
+      "text": "Как своя обёртка попадает в цепочку errors.Is?",
+      "options": [
+        "Достаточно метода Error()",
+        "Нужен метод Unwrap() error",
+        "Нужно встроить error без методов",
+        "Только через fmt.Errorf"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3225,
+      "type": "boolean",
+      "text": "errors.Is проходит больше одного уровня %w.",
+      "correct": true
+    },
+    {
+      "id": 3226,
+      "type": "boolean",
+      "text": "Один errors.Unwrap сразу возвращает самую внутреннюю ошибку.",
+      "correct": false
+    },
+    {
+      "id": 3227,
+      "type": "boolean",
+      "text": "errors.Is находит sentinel, если его вставили через %v.",
+      "correct": false
+    },
+    {
+      "id": 3228,
+      "type": "boolean",
+      "text": "errors.Unwrap от Join двух ошибок возвращает nil.",
+      "correct": true
+    },
+    {
+      "id": 3229,
+      "type": "boolean",
+      "text": "errors.Join(err, nil) равен err через ==.",
+      "correct": false
+    },
+    {
+      "id": 3230,
+      "type": "boolean",
+      "text": "fmt.Errorf(\"%w\", nil) возвращает nil.",
+      "correct": false
+    },
+    {
+      "id": 3231,
+      "type": "boolean",
+      "text": "%s и %v печатают error одним текстом Error().",
+      "correct": true
+    },
+    {
+      "id": 3232,
+      "type": "boolean",
+      "text": "Свой метод Unwrap() error включает ошибку в цепочку errors.Is.",
+      "correct": true
+    },
+    {
+      "id": 3233,
+      "type": "recall",
+      "text": "Докуда доходит errors.Is по цепочке %w?",
+      "answer": "До конца цепочки."
+    },
+    {
+      "id": 3234,
+      "type": "recall",
+      "text": "Сколько уровней снимает errors.Unwrap?",
+      "answer": "Один."
+    },
+    {
+      "id": 3235,
+      "type": "recall",
+      "text": "Сохраняет ли %v ошибку для errors.Is?",
+      "answer": "Нет."
+    },
+    {
+      "id": 3236,
+      "type": "recall",
+      "text": "Почему errors.Unwrap(errors.Join(a, b)) равен nil?",
+      "answer": "Join отдаёт список через Unwrap() []error."
+    },
+    {
+      "id": 3237,
+      "type": "recall",
+      "text": "Равен ли errors.Join(err, nil) аргументу err?",
+      "answer": "Нет, хотя errors.Is его находит."
+    },
+    {
+      "id": 3238,
+      "type": "recall",
+      "text": "Равен ли fmt.Errorf(\"%w\", nil) nil?",
+      "answer": "Нет."
+    },
+    {
+      "id": 3239,
+      "type": "recall",
+      "text": "Какой текст дают %s и %v для error?",
+      "answer": "Один и тот же: результат Error()."
+    },
+    {
+      "id": 3240,
+      "type": "recall",
+      "text": "Какой метод добавляет свою обёртку в цепочку?",
+      "answer": "Unwrap() error."
+    }
+  ]
+}

@@ -98,7 +98,8 @@
       "maps": "Maps",
       "interfaces": "Интерфейсы",
       "defer": "defer",
-      "generics": "Дженерики"
+      "generics": "Дженерики",
+      "errors": "Ошибки"
     },
     "levels": {
       "junior": "Junior",

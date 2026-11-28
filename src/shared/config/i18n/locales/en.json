@@ -98,7 +98,8 @@
       "maps": "Maps",
       "interfaces": "Interfaces",
       "defer": "defer",
-      "generics": "Generics"
+      "generics": "Generics",
+      "errors": "Errors"
     },
     "levels": {
       "junior": "Junior",

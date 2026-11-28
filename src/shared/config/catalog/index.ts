@@ -110,6 +110,11 @@ export const catalog = [
         labelKey: 'catalog.topics.generics',
         levels: PACK_LEVELS,
       },
+      {
+        slug: 'errors',
+        labelKey: 'catalog.topics.errors',
+        levels: PACK_LEVELS,
+      },
     ],
   },
   { slug: 'sql', labelKey: 'catalog.stacks.sql', topics: [] },
