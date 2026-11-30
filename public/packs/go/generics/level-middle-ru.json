@@ -1,0 +1,408 @@
+{
+  "stack": "go",
+  "topic": "generics",
+  "level": "middle",
+  "locale": "ru",
+  "questions": [
+    {
+      "id": 3081,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype IDs []int\n\nfunc first[S ~[]E, E any](s S) E { return s[0] }\n\nfunc main() {\n\tfmt.Println(first(IDs{4, 9}))\n}\n",
+      "options": [
+        "4",
+        "9",
+        "0",
+        "IDs"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3082,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype ID int\n\nfunc toInt[T ~int](v T) int { return int(v) }\n\nfunc main() {\n\tfmt.Println(toInt(ID(4)))\n}\n",
+      "options": [
+        "0",
+        "4",
+        "1",
+        "ID"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3083,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"cmp\"\n\t\"fmt\"\n)\n\nfunc smaller[T cmp.Ordered](a, b T) T {\n\tif a < b {\n\t\treturn a\n\t}\n\treturn b\n}\n\nfunc main() {\n\tfmt.Println(smaller(4, 1))\n}\n",
+      "options": [
+        "4",
+        "0",
+        "1",
+        "5"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3084,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc send[T any](c chan<- T, v T) { c <- v }\n\nfunc main() {\n\tc := make(chan int, 1)\n\tsend(c, 4)\n\tfmt.Println(<-c)\n}\n",
+      "options": [
+        "0",
+        "1",
+        "nil",
+        "4"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3085,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype Getter[T any] interface{ Get() T }\n\ntype box struct{ n int }\n\nfunc (b box) Get() int { return b.n }\n\nfunc pull[T any](g Getter[T]) T { return g.Get() }\n\nfunc main() {\n\tfmt.Println(pull(box{n: 4}))\n}\n",
+      "options": [
+        "4",
+        "0",
+        "1",
+        "box"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3086,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc kind[T int | string](v T) int {\n\tswitch any(v).(type) {\n\tcase int:\n\t\treturn 1\n\tdefault:\n\t\treturn 2\n\t}\n}\n\nfunc main() {\n\tfmt.Println(kind(4))\n}\n",
+      "options": [
+        "2",
+        "1",
+        "4",
+        "0"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3087,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype S string\n\nfunc n[T ~string](v T) int { return len(v) }\n\nfunc main() {\n\tfmt.Println(n(S(\"abcd\")))\n}\n",
+      "options": [
+        "1",
+        "0",
+        "4",
+        "abcd"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3088,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc id[T any](v T) T { return v }\n\nfunc double[T ~int](v T) T { return v + v }\n\nfunc main() {\n\tfmt.Println(double(id(2)))\n}\n",
+      "options": [
+        "2",
+        "0",
+        "1",
+        "4"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3089,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc put[T any](s []T, i int, v T) { s[i] = v }\n\nfunc main() {\n\ts := []int{1, 2}\n\tput(s, 1, 4)\n\tfmt.Println(s[1])\n}\n",
+      "options": [
+        "4",
+        "1",
+        "2",
+        "0"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3090,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc makeN[T any](n int) []T { return make([]T, n) }\n\nfunc main() {\n\tfmt.Println(len(makeN[int](4)))\n}\n",
+      "options": [
+        "0",
+        "4",
+        "1",
+        "nil"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3091,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc apply[T any](f func(T) T, v T) T { return f(v) }\n\nfunc main() {\n\tfmt.Println(apply(func(n int) int { return n + 3 }, 1))\n}\n",
+      "options": [
+        "1",
+        "3",
+        "4",
+        "0"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3092,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype Box[T any] struct{ v T }\n\nfunc box[T any](v T) Box[T] { return Box[T]{v: v} }\n\nfunc main() {\n\tfmt.Println(box(4).v)\n}\n",
+      "options": [
+        "0",
+        "1",
+        "Box",
+        "4"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3093,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype Pair[A, B any] struct {\n\ta A\n\tb B\n}\n\nfunc main() {\n\tfmt.Println(Pair[int, string]{a: 4, b: \"x\"}.a)\n}\n",
+      "options": [
+        "4",
+        "x",
+        "0",
+        "1"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3094,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc n[T int | int32](v T) int { return int(v) }\n\nfunc main() {\n\tfmt.Println(n(int32(4)))\n}\n",
+      "options": [
+        "32",
+        "4",
+        "0",
+        "1"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3095,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc head[T any](s []T) T {\n\td := make([]T, 1)\n\tcopy(d, s)\n\treturn d[0]\n}\n\nfunc main() {\n\tfmt.Println(head([]int{4, 9}))\n}\n",
+      "options": [
+        "9",
+        "0",
+        "4",
+        "1"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3096,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype Num interface{ ~int }\n\ntype Named interface{ N() int }\n\ntype Both interface {\n\tNum\n\tNamed\n}\n\ntype ID int\n\nfunc (id ID) N() int { return int(id) }\n\nfunc f[T Both](v T) int { return int(v) + v.N() }\n\nfunc main() {\n\tfmt.Println(f(ID(2)))\n}\n",
+      "options": [
+        "2",
+        "0",
+        "1",
+        "4"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3097,
+      "type": "text",
+      "text": "Подойдёт ли именованный слайс type IDs []int параметру типа []T?",
+      "options": [
+        "Нет. []T — это сам тип слайса, не его базовый тип",
+        "Да, T станет IDs",
+        "Да, если слайс не nil",
+        "Только после type assert"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3098,
+      "type": "text",
+      "text": "Какая запись принимает и []int, и type IDs []int?",
+      "options": [
+        "[]T",
+        "S ~[]E с отдельным параметром элемента",
+        "comparable",
+        "any"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3099,
+      "type": "text",
+      "text": "Что позволяет cmp.Ordered, чего не даёт comparable?",
+      "options": [
+        "==",
+        "make",
+        "Порядок: <, <=, >, >=",
+        "Вызов String"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3100,
+      "type": "text",
+      "text": "Как сделать type switch по значению с ограничением int | string?",
+      "options": [
+        "switch v.(type) прямо по параметру типа",
+        "Это не компилируется ни в каком виде",
+        "Только через reflect",
+        "Сначала привести к any, затем switch по динамическому типу"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3101,
+      "type": "text",
+      "text": "Что делает встраивание одного ограничения в другое?",
+      "options": [
+        "Пересекает их наборы типов",
+        "Объединяет их через |",
+        "Стирает методы",
+        "Делает тип comparable"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3102,
+      "type": "text",
+      "text": "Откуда выводится T в box(4), если box возвращает Box[T]?",
+      "options": [
+        "Из имени Box",
+        "Из аргумента 4",
+        "T всегда int",
+        "Из нулевого значения Box"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3103,
+      "type": "text",
+      "text": "Можно ли у обобщённого интерфейса Getter[T] вызвать Get и получить T?",
+      "options": [
+        "Нет. Интерфейс не бывает обобщённым",
+        "Только если T — comparable",
+        "Да",
+        "Только в теле метода"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3104,
+      "type": "text",
+      "text": "Что копирует copy между слайсами с элементом T?",
+      "options": [
+        "Элементы, тип элемента выведен",
+        "Только заголовок, элементы не читаются",
+        "Ничего: copy запрещён для параметров типа",
+        "Только первый байт"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3105,
+      "type": "boolean",
+      "text": "type IDs []int подходит параметру []T.",
+      "correct": false
+    },
+    {
+      "id": 3106,
+      "type": "boolean",
+      "text": "S ~[]E принимает именованный слайс с базовым типом []E.",
+      "correct": true
+    },
+    {
+      "id": 3107,
+      "type": "boolean",
+      "text": "cmp.Ordered разрешает <.",
+      "correct": true
+    },
+    {
+      "id": 3108,
+      "type": "boolean",
+      "text": "По параметру типа с ограничением int | string можно сделать switch v.(type) без приведения к any.",
+      "correct": false
+    },
+    {
+      "id": 3109,
+      "type": "boolean",
+      "text": "Встраивание ограничений пересекает их наборы типов.",
+      "correct": true
+    },
+    {
+      "id": 3110,
+      "type": "boolean",
+      "text": "Интерфейс может быть обобщённым: Getter[T].",
+      "correct": true
+    },
+    {
+      "id": 3111,
+      "type": "boolean",
+      "text": "copy запрещён, если элемент слайса — параметр типа.",
+      "correct": false
+    },
+    {
+      "id": 3112,
+      "type": "boolean",
+      "text": "make([]T, n) создаёт слайс элемента T.",
+      "correct": true
+    },
+    {
+      "id": 3113,
+      "type": "recall",
+      "text": "Подходит ли именованный слайс под []T?",
+      "answer": "Нет."
+    },
+    {
+      "id": 3114,
+      "type": "recall",
+      "text": "Какая форма параметра принимает именованный слайс?",
+      "answer": "Приближение базового типа: S ~[]E."
+    },
+    {
+      "id": 3115,
+      "type": "recall",
+      "text": "Что cmp.Ordered добавляет к сравнению?",
+      "answer": "Операторы порядка."
+    },
+    {
+      "id": 3116,
+      "type": "recall",
+      "text": "Как различить типы в ограничении int | string?",
+      "answer": "Привести значение к any и сделать type switch."
+    },
+    {
+      "id": 3117,
+      "type": "recall",
+      "text": "Что делает встраивание ограничений?",
+      "answer": "Пересекает наборы типов."
+    },
+    {
+      "id": 3118,
+      "type": "recall",
+      "text": "Может ли интерфейс иметь параметр типа?",
+      "answer": "Да."
+    },
+    {
+      "id": 3119,
+      "type": "recall",
+      "text": "Работает ли make([]T, n)?",
+      "answer": "Да. Получается слайс длины n."
+    },
+    {
+      "id": 3120,
+      "type": "recall",
+      "text": "Откуда берётся T, если функция возвращает Box[T], а аргумент — 4?",
+      "answer": "Из аргумента."
+    }
+  ]
+}

@@ -95,7 +95,11 @@
       "channels": "Каналы",
       "contexts": "Контексты",
       "pointers": "Указатели",
-      "maps": "Maps"
+      "maps": "Maps",
+      "interfaces": "Интерфейсы",
+      "defer": "defer",
+      "generics": "Дженерики",
+      "errors": "Ошибки"
     },
     "levels": {
       "junior": "Junior",

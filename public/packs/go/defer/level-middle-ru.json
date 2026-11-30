@@ -1,0 +1,408 @@
+{
+  "stack": "go",
+  "topic": "defer",
+  "level": "middle",
+  "locale": "ru",
+  "questions": [
+    {
+      "id": 2981,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfor i := 0; i < 3; i++ {\n\t\tdefer func() { fmt.Println(i) }()\n\t}\n}\n",
+      "options": [
+        "2, 1, 0",
+        "0, 1, 2",
+        "3, 3, 3",
+        "3"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 2982,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ti := 0\n\tfor i < 3 {\n\t\tdefer func() { fmt.Println(i) }()\n\t\ti++\n\t}\n}\n",
+      "options": [
+        "2, 1, 0",
+        "3, 3, 3",
+        "0, 1, 2",
+        "3"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 2983,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype T struct{ n int }\n\nfunc (t *T) m() { fmt.Println(t.n) }\n\nfunc main() {\n\tt := &T{n: 1}\n\tdefer t.m()\n\tt.n = 4\n}\n",
+      "options": [
+        "1",
+        "0",
+        "4",
+        "5"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 2984,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype T struct{ n int }\n\nfunc (t *T) m() { fmt.Println(t.n) }\n\nfunc main() {\n\tt := &T{n: 1}\n\tdefer t.m()\n\tt = &T{n: 4}\n}\n",
+      "options": [
+        "4",
+        "0",
+        "5",
+        "1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 2985,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc inc(n *int) int {\n\t*n = 2\n\treturn 9\n}\n\nfunc f() int {\n\tn := 1\n\tdefer func() { fmt.Println(n) }()\n\treturn inc(&n)\n}\n\nfunc main() {\n\tfmt.Println(f())\n}\n",
+      "options": [
+        "2, 9",
+        "9, 2",
+        "1, 9",
+        "9, 1"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 2986,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tdefer func() {\n\t\tif recover() != nil {\n\t\t\tfmt.Println(0)\n\t\t}\n\t}()\n\ta := []int{1}\n\tdefer fmt.Println(a[3])\n\tfmt.Println(2)\n}\n",
+      "options": [
+        "2, 0",
+        "0",
+        "2",
+        "0, 2"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 2987,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc f() int {\n\tdefer func() { return }()\n\treturn 4\n}\n\nfunc main() {\n\tfmt.Println(f())\n}\n",
+      "options": [
+        "0",
+        "1",
+        "4",
+        "2"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 2988,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tdefer func() {\n\t\tif recover() != nil {\n\t\t\tfmt.Println(2)\n\t\t}\n\t}()\n\tdefer func() { fmt.Println(1) }()\n\tdefer func() { panic(9) }()\n}\n",
+      "options": [
+        "2, 1",
+        "1",
+        "9, 1",
+        "1, 2"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 2989,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc f() (n int) {\n\tdefer func() { n *= 2 }()\n\tdefer func() { n += 3 }()\n\treturn 1\n}\n\nfunc main() {\n\tfmt.Println(f())\n}\n",
+      "options": [
+        "8",
+        "5",
+        "4",
+        "6"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 2990,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc init() {\n\tdefer fmt.Println(1)\n\tfmt.Println(2)\n}\n\nfunc main() {\n\tfmt.Println(3)\n}\n",
+      "options": [
+        "1, 2, 3",
+        "2, 1, 3",
+        "3, 2, 1",
+        "2, 3, 1"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 2991,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tdefer func() { fmt.Println(recover()) }()\n\tdefer func() { fmt.Println(1) }()\n\tpanic(4)\n}\n",
+      "options": [
+        "4, 1",
+        "1",
+        "1, 4",
+        "4"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 2992,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc g() {\n\tdefer fmt.Println(1)\n}\n\nfunc main() {\n\tfor i := 0; i < 2; i++ {\n\t\tg()\n\t}\n\tfmt.Println(2)\n}\n",
+      "options": [
+        "2, 1, 1",
+        "1, 2, 1",
+        "1, 2",
+        "1, 1, 2"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 2993,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tf := func() { fmt.Println(1) }\n\tfor i := 0; i < 2; i++ {\n\t\tdefer f()\n\t\tf = func() { fmt.Println(2) }\n\t}\n}\n",
+      "options": [
+        "2, 1",
+        "1, 1",
+        "2, 2",
+        "1, 2"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 2994,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc f() (n int) {\n\tn = 1\n\tdefer func() { n += 10 }()\n\treturn 4\n}\n\nfunc main() {\n\tfmt.Println(f())\n}\n",
+      "options": [
+        "11",
+        "14",
+        "4",
+        "1"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 2995,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ts := []int{1}\n\tdefer func(s []int) { fmt.Println(s[0]) }(s)\n\ts[0] = 4\n}\n",
+      "options": [
+        "1",
+        "0",
+        "4",
+        "5"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 2996,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ta := [1]int{1}\n\tdefer func(a [1]int) { fmt.Println(a[0]) }(a)\n\ta[0] = 4\n}\n",
+      "options": [
+        "4",
+        "0",
+        "5",
+        "1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 2997,
+      "type": "text",
+      "text": "Что видит отложенное замыкание в переменной цикла for i := 0; i < n; i++ на Go 1.22?",
+      "options": [
+        "Переменную этой итерации",
+        "Всегда последнее значение после цикла",
+        "Всегда 0",
+        "Значение i на момент компиляции"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 2998,
+      "type": "text",
+      "text": "Переменная объявлена до цикла, и отложенные замыкания её читают. Какое значение они видят?",
+      "options": [
+        "Значение на своей итерации",
+        "То, которое есть в момент выполнения вызова",
+        "Ноль",
+        "Значение первой итерации"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 2999,
+      "type": "text",
+      "text": "Отложили метод с получателем-указателем, потом в переменную записали другой указатель. Какой объект увидит вызов?",
+      "options": [
+        "Новый объект",
+        "Нулевой указатель",
+        "Тот, на который указатель ссылался в момент defer",
+        "Оба по очереди"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3000,
+      "type": "text",
+      "text": "Что выполняется раньше: выражение в return или отложенные вызовы?",
+      "options": [
+        "Отложенные вызовы",
+        "Они идут параллельно",
+        "Зависит от именованного результата",
+        "Выражение в return"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3001,
+      "type": "text",
+      "text": "Индекс в аргументе defer f(a[i]) паникует. Когда?",
+      "options": [
+        "Пока выполняется оператор defer, до самого вызова f",
+        "Когда f наконец выполняется",
+        "Только на return",
+        "Такой defer не компилируется"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3002,
+      "type": "text",
+      "text": "Откуда возвращает return внутри отложенной функции?",
+      "options": [
+        "Из внешней функции",
+        "Только из этой отложенной функции",
+        "Из main",
+        "Из пакета"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3003,
+      "type": "text",
+      "text": "Что сохраняется заново при каждом выполнении оператора defer?",
+      "options": [
+        "Только имя функции из исходника",
+        "Ничего: повторный defer заменяет предыдущий",
+        "Значение функции и аргументы",
+        "Только номер строки"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3004,
+      "type": "text",
+      "text": "В отложенную функцию передали слайс. Потом изменили элемент. Увидит ли это вызов?",
+      "options": [
+        "Нет: копируется весь массив",
+        "Нет: аргументы заморожены вместе с элементами",
+        "Только если слайс объявлен через var",
+        "Да. Копируется заголовок, не элементы"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3005,
+      "type": "boolean",
+      "text": "С Go 1.22 переменная, объявленная в for, своя на каждой итерации.",
+      "correct": true
+    },
+    {
+      "id": 3006,
+      "type": "boolean",
+      "text": "Переменная, объявленная до цикла, тоже своя на каждой итерации.",
+      "correct": false
+    },
+    {
+      "id": 3007,
+      "type": "boolean",
+      "text": "Изменение поля через тот же указатель видно отложенному методу с получателем-указателем.",
+      "correct": true
+    },
+    {
+      "id": 3008,
+      "type": "boolean",
+      "text": "Запись нового указателя в переменную меняет уже отложенный вызов со старым указателем.",
+      "correct": false
+    },
+    {
+      "id": 3009,
+      "type": "boolean",
+      "text": "Вызов g внутри цикла дожидается defer-ов g до следующей итерации.",
+      "correct": true
+    },
+    {
+      "id": 3010,
+      "type": "boolean",
+      "text": "Отложенные вызовы init ждут возврата main.",
+      "correct": false
+    },
+    {
+      "id": 3011,
+      "type": "boolean",
+      "text": "Аргумент-массив у отложенного вызова видит последующую запись в элемент.",
+      "correct": false
+    },
+    {
+      "id": 3012,
+      "type": "boolean",
+      "text": "Аргумент-слайс у отложенного вызова видит последующую запись в элемент.",
+      "correct": true
+    },
+    {
+      "id": 3013,
+      "type": "recall",
+      "text": "С какой версии Go переменная цикла for своя на каждой итерации?",
+      "answer": "С Go 1.22."
+    },
+    {
+      "id": 3014,
+      "type": "recall",
+      "text": "Что печатает отложенное замыкание по переменной, объявленной вне цикла?",
+      "answer": "Значение на момент выполнения вызова."
+    },
+    {
+      "id": 3015,
+      "type": "recall",
+      "text": "Когда вычисляются выражения в return относительно defer?",
+      "answer": "До отложенных вызовов."
+    },
+    {
+      "id": 3016,
+      "type": "recall",
+      "text": "На что влияет return внутри отложенной функции?",
+      "answer": "Только на эту функцию, не на внешний return."
+    },
+    {
+      "id": 3017,
+      "type": "recall",
+      "text": "Когда случается паника в аргументе оператора defer?",
+      "answer": "Сразу при выполнении оператора, до отложенного вызова."
+    },
+    {
+      "id": 3018,
+      "type": "recall",
+      "text": "Когда init выполняет свои отложенные вызовы?",
+      "answer": "В конце init, до main."
+    },
+    {
+      "id": 3019,
+      "type": "recall",
+      "text": "Что вычисляется заново на каждом проходе оператора defer?",
+      "answer": "Значение функции и аргументы."
+    },
+    {
+      "id": 3020,
+      "type": "recall",
+      "text": "Видит ли отложенный вызов с аргументом-массивом последующую запись в элемент?",
+      "answer": "Нет. Массив копируется целиком."
+    }
+  ]
+}

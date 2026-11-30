@@ -1,0 +1,408 @@
+{
+  "stack": "go",
+  "topic": "generics",
+  "level": "junior",
+  "locale": "en",
+  "questions": [
+    {
+      "id": 3041,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc id[T any](v T) T { return v }\n\nfunc main() {\n\tfmt.Println(id(4))\n}\n",
+      "options": [
+        "4",
+        "0",
+        "1",
+        "2"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3042,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc zero[T any]() T {\n\tvar v T\n\treturn v\n}\n\nfunc main() {\n\tfmt.Println(zero[int]())\n}\n",
+      "options": [
+        "1",
+        "0",
+        "4",
+        "nil"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3043,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc second[T any](a, b T) T { return b }\n\nfunc main() {\n\tfmt.Println(second(1, 4))\n}\n",
+      "options": [
+        "1",
+        "0",
+        "4",
+        "5"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3044,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc pair[A, B any](a A, b B) B { return b }\n\nfunc main() {\n\tfmt.Println(pair(1, 4))\n}\n",
+      "options": [
+        "1",
+        "0",
+        "14",
+        "4"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3045,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype caller interface{ N() int }\n\ntype box struct{}\n\nfunc (box) N() int { return 4 }\n\nfunc call[T caller](v T) int { return v.N() }\n\nfunc main() {\n\tfmt.Println(call(box{}))\n}\n",
+      "options": [
+        "4",
+        "0",
+        "1",
+        "8"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3046,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc same[T comparable](a, b T) int {\n\tif a == b {\n\t\treturn 1\n\t}\n\treturn 0\n}\n\nfunc main() {\n\tfmt.Println(same(4, 4))\n}\n",
+      "options": [
+        "0",
+        "1",
+        "4",
+        "8"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3047,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc add[T int | int64](a, b T) T { return a + b }\n\nfunc main() {\n\tfmt.Println(add(1, 3))\n}\n",
+      "options": [
+        "1",
+        "3",
+        "4",
+        "13"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3048,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype ID int\n\nfunc add[T ~int](a, b T) T { return a + b }\n\nfunc main() {\n\tfmt.Println(add(ID(1), ID(3)))\n}\n",
+      "options": [
+        "1",
+        "3",
+        "0",
+        "4"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3049,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype Box[T any] struct{ v T }\n\nfunc (b Box[T]) V() T { return b.v }\n\nfunc main() {\n\tfmt.Println(Box[int]{v: 4}.V())\n}\n",
+      "options": [
+        "4",
+        "0",
+        "1",
+        "{4}"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3050,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc first[T any](s []T) T { return s[0] }\n\nfunc main() {\n\tfmt.Println(first([]int{4, 9}))\n}\n",
+      "options": [
+        "9",
+        "4",
+        "0",
+        "2"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3051,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc get[K comparable, V any](m map[K]V, k K) V { return m[k] }\n\nfunc main() {\n\tfmt.Println(get(map[int]int{1: 4}, 1))\n}\n",
+      "options": [
+        "1",
+        "0",
+        "4",
+        "5"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3052,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc count[T any](s []T) int { return len(s) }\n\nfunc main() {\n\tfmt.Println(count([]int{1, 2, 3}))\n}\n",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3053,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc set[T any](p *T, v T) { *p = v }\n\nfunc main() {\n\tn := 1\n\tset(&n, 4)\n\tfmt.Println(n)\n}\n",
+      "options": [
+        "4",
+        "1",
+        "0",
+        "5"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3054,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc id[T any](v T) T { return v }\n\nfunc main() {\n\tf := id[int]\n\tfmt.Println(f(4))\n}\n",
+      "options": [
+        "0",
+        "4",
+        "1",
+        "int"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3055,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Println(min(4, 1))\n}\n",
+      "options": [
+        "4",
+        "0",
+        "1",
+        "5"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3056,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc sum[T ~int](xs ...T) T {\n\tvar n T\n\tfor _, v := range xs {\n\t\tn += v\n\t}\n\treturn n\n}\n\nfunc main() {\n\tfmt.Println(sum(1, 2, 3))\n}\n",
+      "options": [
+        "3",
+        "1",
+        "0",
+        "6"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3057,
+      "type": "text",
+      "text": "Where does T come from in id(4) when it is not written in brackets?",
+      "options": [
+        "It is inferred from the argument",
+        "It is always int",
+        "From the caller’s result type",
+        "From the any constraint"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3058,
+      "type": "text",
+      "text": "Why does zero[int]() need brackets?",
+      "options": [
+        "Otherwise T becomes any",
+        "There is no argument to infer T from",
+        "int does not satisfy any",
+        "That calls a method of the type"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3059,
+      "type": "text",
+      "text": "What does the comparable constraint allow?",
+      "options": [
+        "Addition with +",
+        "Calling any method",
+        "Comparison with == and !=",
+        "Indexing"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3060,
+      "type": "text",
+      "text": "How does the constraint ~int differ from int?",
+      "options": [
+        "~int rejects int itself",
+        "~int is only int64",
+        "There is no difference",
+        "~int accepts types whose underlying type is int"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3061,
+      "type": "text",
+      "text": "Can you declare a method on a generic type Box[T]?",
+      "options": [
+        "Yes. The method uses the same type parameters as Box",
+        "No. Methods cannot see T",
+        "Only when T is comparable",
+        "Only in another package"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3062,
+      "type": "text",
+      "text": "Why must the key of a generic map be comparable?",
+      "options": [
+        "Otherwise len is illegal",
+        "Map keys are compared",
+        "Otherwise make is illegal",
+        "comparable is only for the values"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3063,
+      "type": "text",
+      "text": "What is a generic function before a type is substituted?",
+      "options": [
+        "An ordinary func value",
+        "An interface",
+        "It cannot be stored in a variable without instantiation",
+        "nil"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3064,
+      "type": "text",
+      "text": "What constraint do you need to add two values of type T?",
+      "options": [
+        "any",
+        "comparable",
+        "An interface with an Add method",
+        "A type set for which + is defined, such as int | int64"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3065,
+      "type": "boolean",
+      "text": "A type parameter can be inferred from an argument.",
+      "correct": true
+    },
+    {
+      "id": 3066,
+      "type": "boolean",
+      "text": "The any constraint allows the + operator.",
+      "correct": false
+    },
+    {
+      "id": 3067,
+      "type": "boolean",
+      "text": "comparable allows ==.",
+      "correct": true
+    },
+    {
+      "id": 3068,
+      "type": "boolean",
+      "text": "The constraint int accepts type ID int.",
+      "correct": false
+    },
+    {
+      "id": 3069,
+      "type": "boolean",
+      "text": "A generic type can have a method.",
+      "correct": true
+    },
+    {
+      "id": 3070,
+      "type": "boolean",
+      "text": "A generic function can be stored in a variable without instantiating it.",
+      "correct": false
+    },
+    {
+      "id": 3071,
+      "type": "boolean",
+      "text": "len of a slice whose element is T needs no constraint on T.",
+      "correct": true
+    },
+    {
+      "id": 3072,
+      "type": "boolean",
+      "text": "A function can have only one type parameter.",
+      "correct": false
+    },
+    {
+      "id": 3073,
+      "type": "recall",
+      "text": "Where is T inferred in the call id(4)?",
+      "answer": "From the argument."
+    },
+    {
+      "id": 3074,
+      "type": "recall",
+      "text": "How do you call a generic function when there are no arguments?",
+      "answer": "Instantiate it in brackets: zero[int]()."
+    },
+    {
+      "id": 3075,
+      "type": "recall",
+      "text": "What does comparable allow?",
+      "answer": "== and !=."
+    },
+    {
+      "id": 3076,
+      "type": "recall",
+      "text": "Which types does ~int accept?",
+      "answer": "Types whose underlying type is int, including int."
+    },
+    {
+      "id": 3077,
+      "type": "recall",
+      "text": "Can you write a method for Box[T]?",
+      "answer": "Yes, with the same type parameter."
+    },
+    {
+      "id": 3078,
+      "type": "recall",
+      "text": "Why is a generic map key comparable?",
+      "answer": "Map keys are compared."
+    },
+    {
+      "id": 3079,
+      "type": "recall",
+      "text": "Can you store a generic function in a variable without instantiation?",
+      "answer": "No."
+    },
+    {
+      "id": 3080,
+      "type": "recall",
+      "text": "What do you need in order to add values of T?",
+      "answer": "A constraint made of types that support +."
+    }
+  ]
+}

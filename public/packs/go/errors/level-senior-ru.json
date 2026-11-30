@@ -1,0 +1,408 @@
+{
+  "stack": "go",
+  "topic": "errors",
+  "level": "senior",
+  "locale": "ru",
+  "questions": [
+    {
+      "id": 3241,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nvar errRoot = errors.New(\"root\")\n\ntype wrap struct{ err error }\n\nfunc (w wrap) Error() string { return \"w\" }\n\nfunc (w wrap) Unwrap() error { return w.err }\n\nfunc (w wrap) Is(error) bool { return false }\n\nfunc main() {\n\tif errors.Is(wrap{errRoot}, errRoot) {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "1",
+        "0",
+        "w",
+        "root"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3242,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\ntype E struct{ n int }\n\nfunc (E) Error() string { return \"e\" }\n\ntype W struct{}\n\nfunc (W) Error() string { return \"w\" }\n\nfunc (W) As(target any) bool {\n\tt, ok := target.(*E)\n\tif !ok {\n\t\treturn false\n\t}\n\t*t = E{n: 4}\n\treturn true\n}\n\nfunc main() {\n\tvar target E\n\tif errors.As(W{}, &target) {\n\t\tfmt.Println(target.n)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "0",
+        "4",
+        "1",
+        "w"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3243,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nfunc main() {\n\ta := errors.New(\"a\")\n\tj := errors.Join(errors.Join(a, errors.New(\"b\")), errors.New(\"c\"))\n\tif errors.Is(j, a) {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "0",
+        "3",
+        "1",
+        "a"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3244,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n\t\"strings\"\n)\n\nfunc main() {\n\tj := errors.Join(errors.New(\"a\"), nil, errors.New(\"b\"))\n\tfmt.Println(strings.Count(j.Error(), \"\\n\"))\n}\n",
+      "options": [
+        "0",
+        "2",
+        "3",
+        "1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3245,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nfunc main() {\n\ta := errors.New(\"a\")\n\tj := errors.Join(a, errors.New(\"b\"))\n\terr := fmt.Errorf(\"top: %w\", j)\n\tif errors.Is(err, a) {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "top"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3246,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nvar errX = errors.New(\"x\")\n\ntype E struct{}\n\nfunc (E) Error() string { return \"e\" }\n\nfunc (E) Is(target error) bool { return target == errX }\n\nfunc main() {\n\tif errors.Is(E{}, errX) {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n\tif errors.Is(E{}, errors.New(\"y\")) {\n\t\tfmt.Println(2)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "1, 2",
+        "1, 0",
+        "0, 0",
+        "0, 2"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3247,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\ntype E struct{ n int }\n\nfunc (E) Error() string { return \"e\" }\n\nfunc main() {\n\tj := errors.Join(E{n: 4}, errors.New(\"x\"))\n\tvar target E\n\tif errors.As(j, &target) {\n\t\tfmt.Println(target.n)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "0",
+        "1",
+        "4",
+        "x"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3248,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\ntype E struct{ n int }\n\nfunc (E) Error() string { return \"e\" }\n\nfunc main() {\n\tj := errors.Join(E{n: 1}, E{n: 4})\n\tvar target E\n\tif errors.As(j, &target) {\n\t\tfmt.Println(target.n)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "4",
+        "0",
+        "2",
+        "1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3249,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nfunc main() {\n\ta := errors.New(\"ab\")\n\tj := errors.Join(a)\n\tn := 0\n\tif j == a {\n\t\tn += 1\n\t}\n\tif j.Error() == a.Error() {\n\t\tn += 2\n\t}\n\tfmt.Println(n)\n}\n",
+      "options": [
+        "2",
+        "0",
+        "1",
+        "3"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3250,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n\t\"strings\"\n)\n\nfunc main() {\n\ta := errors.New(\"aa\")\n\tb := errors.New(\"bb\")\n\terr := fmt.Errorf(\"%w|%w\", a, b)\n\tn := 0\n\tif strings.Contains(err.Error(), \"aa\") {\n\t\tn++\n\t}\n\tif strings.Contains(err.Error(), \"bb\") {\n\t\tn++\n\t}\n\tfmt.Println(n)\n}\n",
+      "options": [
+        "0",
+        "2",
+        "1",
+        "aa"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3251,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nfunc main() {\n\ta := errors.New(\"x\")\n\tb := errors.New(\"x\")\n\terr := fmt.Errorf(\"%w\", a)\n\tif errors.Is(err, b) {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "1",
+        "x",
+        "0",
+        "2"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3252,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\ntype many interface{ Unwrap() []error }\n\nfunc main() {\n\tj := errors.Join(errors.New(\"a\"), errors.New(\"b\"))\n\tfmt.Println(len(j.(many).Unwrap()))\n}\n",
+      "options": [
+        "0",
+        "1",
+        "a",
+        "2"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3253,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nfunc main() {\n\terr := fmt.Errorf(\"%w\", errors.New(\"a\"))\n\tif _, ok := err.(interface{ Unwrap() []error }); ok {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "a"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3254,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nfunc main() {\n\terr := fmt.Errorf(\"%w\", errors.New(\"a\"))\n\tif _, ok := err.(interface{ Unwrap() error }); ok {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "a"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3255,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nfunc main() {\n\tj := errors.Join(errors.New(\"a\"), errors.New(\"b\"))\n\tn := 0\n\tif _, ok := j.(interface{ Unwrap() error }); ok {\n\t\tn += 1\n\t}\n\tif _, ok := j.(interface{ Unwrap() []error }); ok {\n\t\tn += 2\n\t}\n\tfmt.Println(n)\n}\n",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3256,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nfunc main() {\n\ta := errors.New(\"a\")\n\tb := errors.New(\"b\")\n\tj := errors.Join(nil, a, nil, b)\n\tn := 0\n\tif errors.Is(j, a) {\n\t\tn += 1\n\t}\n\tif errors.Is(j, b) {\n\t\tn += 2\n\t}\n\tfmt.Println(n)\n}\n",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3257,
+      "type": "text",
+      "text": "Метод Is вернул false. errors.Is на этом останавливается?",
+      "options": [
+        "Нет. Дальше он всё равно смотрит Unwrap",
+        "Да",
+        "Да, и возвращает true",
+        "Только если есть Unwrap() []error"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3258,
+      "type": "text",
+      "text": "Что позволяет свой метод As(any) bool?",
+      "options": [
+        "errors.As может достать значение, которого нет в цепочке Unwrap",
+        "Он заменяет Error()",
+        "Он делает ошибку comparable",
+        "Он вызывается только из fmt"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3259,
+      "type": "text",
+      "text": "Какой Unwrap есть у errors.Join из двух ошибок?",
+      "options": [
+        "Unwrap() error на первую ошибку",
+        "Никакого",
+        "Unwrap() []error",
+        "Оба метода"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3260,
+      "type": "text",
+      "text": "Какой Unwrap есть у fmt.Errorf с одним %w?",
+      "options": [
+        "Unwrap() []error",
+        "Unwrap() error",
+        "Оба",
+        "Никакого, пока ошибок меньше трёх"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3261,
+      "type": "text",
+      "text": "errors.Is(fmt.Errorf(\"%w\", a), b), если a и b — два errors.New с одним текстом. Что вернётся?",
+      "options": [
+        "false. Совпадает значение, не текст",
+        "true",
+        "true, если текст длиннее 0",
+        "Паника"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3262,
+      "type": "text",
+      "text": "Кого из двух ошибок одного типа внутри Join вернёт errors.As?",
+      "options": [
+        "Вторую",
+        "Первую",
+        "Обе через повторный вызов",
+        "Ни одну"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3263,
+      "type": "text",
+      "text": "Находит ли errors.Is ошибку внутри Join, если сам Join обёрнут через %w?",
+      "options": [
+        "Нет. %w прячет Join",
+        "Только первую ошибку Join",
+        "Да",
+        "Только если Join из одной ошибки"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3264,
+      "type": "text",
+      "text": "Совпадает ли errors.Join(err) с err через ==?",
+      "options": [
+        "Да",
+        "Да, если Error() совпал",
+        "Только для sentinel",
+        "Нет. Даже одна ошибка возвращается обёрткой"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3265,
+      "type": "boolean",
+      "text": "Если метод Is вернул false, errors.Is всё равно смотрит Unwrap.",
+      "correct": true
+    },
+    {
+      "id": 3266,
+      "type": "boolean",
+      "text": "Свой метод As может заполнить target, даже без Unwrap.",
+      "correct": true
+    },
+    {
+      "id": 3267,
+      "type": "boolean",
+      "text": "У Join двух ошибок есть Unwrap() error.",
+      "correct": false
+    },
+    {
+      "id": 3268,
+      "type": "boolean",
+      "text": "У fmt.Errorf с одним %w есть Unwrap() error.",
+      "correct": true
+    },
+    {
+      "id": 3269,
+      "type": "boolean",
+      "text": "errors.Is считает равными две разные errors.New с одним текстом.",
+      "correct": false
+    },
+    {
+      "id": 3270,
+      "type": "boolean",
+      "text": "errors.As внутри Join берёт первое подходящее значение.",
+      "correct": true
+    },
+    {
+      "id": 3271,
+      "type": "boolean",
+      "text": "errors.Is видит ошибку внутри Join, обёрнутого через %w.",
+      "correct": true
+    },
+    {
+      "id": 3272,
+      "type": "boolean",
+      "text": "errors.Join(err) равен err через ==.",
+      "correct": false
+    },
+    {
+      "id": 3273,
+      "type": "recall",
+      "text": "Останавливает ли Is, вернувший false, поиск errors.Is?",
+      "answer": "Нет. Поиск продолжается через Unwrap."
+    },
+    {
+      "id": 3274,
+      "type": "recall",
+      "text": "Для чего ошибке метод As?",
+      "answer": "Чтобы errors.As записал в target нужное значение."
+    },
+    {
+      "id": 3275,
+      "type": "recall",
+      "text": "Какой Unwrap у Join нескольких ошибок?",
+      "answer": "Unwrap() []error."
+    },
+    {
+      "id": 3276,
+      "type": "recall",
+      "text": "Какой Unwrap у одного %w?",
+      "answer": "Unwrap() error."
+    },
+    {
+      "id": 3277,
+      "type": "recall",
+      "text": "Находит ли errors.Is другой errors.New с тем же текстом?",
+      "answer": "Нет."
+    },
+    {
+      "id": 3278,
+      "type": "recall",
+      "text": "Какую из одинаковых ошибок в Join берёт errors.As?",
+      "answer": "Первую."
+    },
+    {
+      "id": 3279,
+      "type": "recall",
+      "text": "Видит ли errors.Is ошибку внутри обёрнутого Join?",
+      "answer": "Да."
+    },
+    {
+      "id": 3280,
+      "type": "recall",
+      "text": "Равен ли errors.Join(err) этому err?",
+      "answer": "Нет."
+    }
+  ]
+}

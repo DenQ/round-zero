@@ -1,0 +1,408 @@
+{
+  "stack": "go",
+  "topic": "interfaces",
+  "level": "junior",
+  "locale": "en",
+  "questions": [
+    {
+      "id": 2821,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype I interface{ N() int }\n\ntype T struct{}\n\nfunc (T) N() int { return 4 }\n\nfunc main() {\n\tvar i I = T{}\n\tfmt.Println(i.N())\n}\n",
+      "options": [
+        "4",
+        "0",
+        "1",
+        "2"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 2822,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tvar i any = 7\n\tfmt.Println(i.(int))\n}\n",
+      "options": [
+        "0",
+        "7",
+        "1",
+        "2"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 2823,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tvar i any = 7\n\tif _, ok := i.(string); ok {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 2824,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tdefer func() {\n\t\tif recover() != nil {\n\t\t\tfmt.Println(0)\n\t\t}\n\t}()\n\tvar i any = 7\n\tfmt.Println(i.(string))\n}\n",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "0"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 2825,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tvar i interface{ N() int }\n\tif i == nil {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "3"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 2826,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tdefer func() {\n\t\tif recover() != nil {\n\t\t\tfmt.Println(0)\n\t\t}\n\t}()\n\tvar i interface{ N() int }\n\tfmt.Println(i.N())\n}\n",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "3"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 2827,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tvar i any = 0\n\tif i == nil {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 2828,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tvar a any = 3\n\tvar b any = 3\n\tif a == b {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "0",
+        "2",
+        "3",
+        "1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 2829,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tvar a any = 3\n\tvar b any = \"3\"\n\tif a == b {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 2830,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype I interface{ N() int }\n\ntype A struct{}\n\nfunc (A) N() int { return 1 }\n\ntype B struct{}\n\nfunc (B) N() int { return 2 }\n\nfunc main() {\n\tvar i I = A{}\n\ti = B{}\n\tfmt.Println(i.N())\n}\n",
+      "options": [
+        "0",
+        "2",
+        "1",
+        "3"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 2831,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype Big interface {\n\tN() int\n\tM() int\n}\n\ntype Small interface{ N() int }\n\ntype T struct{}\n\nfunc (T) N() int { return 2 }\n\nfunc (T) M() int { return 3 }\n\nfunc main() {\n\tvar big Big = T{}\n\tvar small Small = big\n\tfmt.Println(small.N())\n}\n",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 2832,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype I interface{ N() int }\n\ntype Inner struct{}\n\nfunc (Inner) N() int { return 6 }\n\ntype Outer struct{ Inner }\n\nfunc main() {\n\tvar i I = Outer{}\n\tfmt.Println(i.N())\n}\n",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "6"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 2833,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype I interface{ N() int }\n\ntype A struct{}\n\nfunc (A) N() int { return 1 }\n\ntype B struct{}\n\nfunc (B) N() int { return 2 }\n\nfunc main() {\n\tvar a I = A{}\n\tb := a\n\ta = B{}\n\tfmt.Println(b.N())\n}\n",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "3"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 2834,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tvar i any = 2\n\tswitch i {\n\tcase 1:\n\t\tfmt.Println(1)\n\tcase 2:\n\t\tfmt.Println(2)\n\tdefault:\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "0",
+        "2",
+        "1",
+        "3"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 2835,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tvar a any = 8\n\tvar b interface{} = a\n\tfmt.Println(b.(int))\n}\n",
+      "options": [
+        "0",
+        "1",
+        "8",
+        "2"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 2836,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype I interface{ N() int }\n\ntype A struct{}\n\nfunc (A) N() int { return 1 }\n\ntype B struct{}\n\nfunc (B) N() int { return 2 }\n\nfunc main() {\n\txs := []I{A{}, B{}}\n\tfmt.Println(xs[0].N() + xs[1].N())\n}\n",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 2837,
+      "type": "text",
+      "text": "How does a type satisfy an interface in Go?",
+      "options": [
+        "By its methods. There is no implements keyword",
+        "With the implements keyword",
+        "Only when the type and the interface share a package",
+        "Only by embedding the interface into the type"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 2838,
+      "type": "text",
+      "text": "What do a method call and a type assert take from an interface value?",
+      "options": [
+        "The variable name in the source",
+        "The dynamic type",
+        "The package import list",
+        "The address of the interface declaration"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 2839,
+      "type": "text",
+      "text": "What does a nil interface lack?",
+      "options": [
+        "The variable itself",
+        "A comparison with nil",
+        "A dynamic type",
+        "A zero size"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 2840,
+      "type": "text",
+      "text": "What does v, ok := x.(T) produce when the dynamic type is not T?",
+      "options": [
+        "A panic",
+        "ok == true and a zero v",
+        "The value converted to T",
+        "ok == false and the zero value of T"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 2841,
+      "type": "text",
+      "text": "When do two non-nil interface values compare equal?",
+      "options": [
+        "The dynamic types match and the dynamic values are equal",
+        "Equal values are enough; the types are ignored",
+        "Always, when the static type is the same",
+        "Never: == is not defined for interfaces"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 2842,
+      "type": "text",
+      "text": "Can a type with extra methods be stored in an interface?",
+      "options": [
+        "No. The method sets must match exactly",
+        "Yes. The interface methods are enough",
+        "Only when the extra methods are unexported",
+        "Only after a type assert"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 2843,
+      "type": "text",
+      "text": "What has any been since Go 1.18?",
+      "options": [
+        "A distinct type, incompatible with interface{}",
+        "An alias of error only",
+        "An alias of interface{}",
+        "The comparable constraint"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 2844,
+      "type": "text",
+      "text": "How does a value of an interface with more methods get into an interface with fewer methods?",
+      "options": [
+        "Only through a type assert",
+        "Only through reflect.Convert",
+        "That assignment does not compile",
+        "By ordinary assignment: the needed methods are already there"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 2845,
+      "type": "boolean",
+      "text": "Go marks an interface implementation with the implements keyword.",
+      "correct": false
+    },
+    {
+      "id": 2846,
+      "type": "boolean",
+      "text": "An uninitialized interface variable equals nil.",
+      "correct": true
+    },
+    {
+      "id": 2847,
+      "type": "boolean",
+      "text": "var _ I = T{} checks at compile time that T implements I.",
+      "correct": true
+    },
+    {
+      "id": 2848,
+      "type": "boolean",
+      "text": "An interface that holds the int 0 equals nil.",
+      "correct": false
+    },
+    {
+      "id": 2849,
+      "type": "boolean",
+      "text": "== of two interfaces with different dynamic types always panics.",
+      "correct": false
+    },
+    {
+      "id": 2850,
+      "type": "boolean",
+      "text": "Methods promoted by embedding a struct count toward satisfying an interface.",
+      "correct": true
+    },
+    {
+      "id": 2851,
+      "type": "boolean",
+      "text": "A copy of an interface variable sees later assignments to the original.",
+      "correct": false
+    },
+    {
+      "id": 2852,
+      "type": "boolean",
+      "text": "A switch on an interface value compares the cases with the dynamic value.",
+      "correct": true
+    },
+    {
+      "id": 2853,
+      "type": "recall",
+      "text": "Which Go keyword declares that a type implements an interface?",
+      "answer": "None. Implementation is implicit."
+    },
+    {
+      "id": 2854,
+      "type": "recall",
+      "text": "What two parts make up an interface value?",
+      "answer": "A dynamic type and a dynamic value."
+    },
+    {
+      "id": 2855,
+      "type": "recall",
+      "text": "What does x.(T) do when the dynamic type is not T and ok is not used?",
+      "answer": "It panics."
+    },
+    {
+      "id": 2856,
+      "type": "recall",
+      "text": "What does ok mean in v, ok := x.(T)?",
+      "answer": "That the dynamic type is T."
+    },
+    {
+      "id": 2857,
+      "type": "recall",
+      "text": "What type does the name any stand for?",
+      "answer": "interface{}."
+    },
+    {
+      "id": 2858,
+      "type": "recall",
+      "text": "What happens when you call a method on a nil interface?",
+      "answer": "A panic."
+    },
+    {
+      "id": 2859,
+      "type": "recall",
+      "text": "What does embedding a struct add to the outer type method set?",
+      "answer": "The promoted methods of the embedded type."
+    },
+    {
+      "id": 2860,
+      "type": "recall",
+      "text": "What can one slice of an interface type store?",
+      "answer": "Different concrete types that have the required methods."
+    }
+  ]
+}

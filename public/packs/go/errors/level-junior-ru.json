@@ -1,0 +1,408 @@
+{
+  "stack": "go",
+  "topic": "errors",
+  "level": "junior",
+  "locale": "ru",
+  "questions": [
+    {
+      "id": 3161,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tvar err error\n\tif err == nil {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "1",
+        "0",
+        "nil",
+        "2"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3162,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nfunc main() {\n\terr := errors.New(\"x\")\n\tif err == nil {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "1",
+        "0",
+        "nil",
+        "x"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3163,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nfunc main() {\n\tif errors.New(\"x\") == errors.New(\"x\") {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "1",
+        "x",
+        "0",
+        "2"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3164,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nfunc main() {\n\terr := errors.New(\"x\")\n\tf := func() error { return err }\n\tif f() == err {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "0",
+        "x",
+        "2",
+        "1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3165,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nfunc main() {\n\tfmt.Println(len(errors.New(\"ab\").Error()))\n}\n",
+      "options": [
+        "2",
+        "0",
+        "1",
+        "ab"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3166,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tdefer func() {\n\t\tif recover() != nil {\n\t\t\tfmt.Println(0)\n\t\t}\n\t}()\n\tvar err error\n\tfmt.Println(len(err.Error()))\n}\n",
+      "options": [
+        "1",
+        "0",
+        "nil",
+        "5"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3167,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\terr := fmt.Errorf(\"ab %d\", 4)\n\tfmt.Println(len(err.Error()))\n}\n",
+      "options": [
+        "2",
+        "0",
+        "4",
+        "ab 4"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3168,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype E struct{}\n\nfunc (E) Error() string { return \"abcd\" }\n\nfunc main() {\n\tvar err error = E{}\n\tfmt.Println(len(err.Error()))\n}\n",
+      "options": [
+        "0",
+        "1",
+        "e",
+        "4"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3169,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n\t\"strings\"\n)\n\nfunc main() {\n\tinner := errors.New(\"xy\")\n\tn := 0\n\tif strings.Contains(fmt.Errorf(\"a: %v\", inner).Error(), \"xy\") {\n\t\tn++\n\t}\n\tif strings.Contains(fmt.Errorf(\"a: %w\", inner).Error(), \"xy\") {\n\t\tn++\n\t}\n\tfmt.Println(n)\n}\n",
+      "options": [
+        "2",
+        "0",
+        "1",
+        "xy"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3170,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nfunc main() {\n\tsentinel := errors.New(\"x\")\n\terr := fmt.Errorf(\"wrap: %w\", sentinel)\n\tif err == sentinel {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "1",
+        "0",
+        "x",
+        "wrap"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3171,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nfunc main() {\n\tsentinel := errors.New(\"x\")\n\terr := fmt.Errorf(\"wrap: %w\", sentinel)\n\tif errors.Is(err, sentinel) {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "0",
+        "x",
+        "1",
+        "2"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3172,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nfunc main() {\n\tinner := errors.New(\"x\")\n\terr := fmt.Errorf(\"wrap: %v\", inner)\n\tif errors.Unwrap(err) == nil {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "0",
+        "x",
+        "2",
+        "1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3173,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nfunc main() {\n\tsentinel := errors.New(\"x\")\n\tif errors.Is(nil, sentinel) {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "0",
+        "1",
+        "x",
+        "nil"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3174,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nfunc main() {\n\tif errors.Join(nil, nil) == nil {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "nil"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3175,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nfunc main() {\n\ta := errors.New(\"x\")\n\tb := errors.New(\"x\")\n\tif a.Error() == b.Error() {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n\tif a == b {\n\t\tfmt.Println(2)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "0, 0",
+        "1, 2",
+        "1, 0",
+        "0, 2"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3176,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nfunc main() {\n\tif errors.Unwrap(errors.New(\"x\")) == nil {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "0",
+        "x",
+        "2",
+        "1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3177,
+      "type": "text",
+      "text": "Чему равен неинициализированный error?",
+      "options": [
+        "nil",
+        "errors.New(\"\")",
+        "io.EOF",
+        "Пустой строке"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3178,
+      "type": "text",
+      "text": "Равны ли два вызова errors.New с одним текстом?",
+      "options": [
+        "Да, текст совпал",
+        "Нет. Каждое New — отдельное значение",
+        "Да, если оба не nil",
+        "Только в одной функции"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3179,
+      "type": "text",
+      "text": "Как проверить конкретную sentinel-ошибку?",
+      "options": [
+        "Сравнить строки Error()",
+        "Проверить len(Error())",
+        "Сравнить с той же переменной через == или errors.Is",
+        "Привести к string"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3180,
+      "type": "text",
+      "text": "Что делает %w в fmt.Errorf, чего не делает %v?",
+      "options": [
+        "Меняет текст Error()",
+        "Делает ошибку nil",
+        "Ничего",
+        "Сохраняет исходную ошибку для errors.Is и errors.Unwrap"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3181,
+      "type": "text",
+      "text": "Равен ли fmt.Errorf(\"wrap: %w\", sentinel) самому sentinel через ==?",
+      "options": [
+        "Нет. Обёртка — другое значение",
+        "Да",
+        "Да, если текст совпал",
+        "Только для io.EOF"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3182,
+      "type": "text",
+      "text": "Что вернёт вызов Error() у nil-интерфейса error?",
+      "options": [
+        "Пустую строку",
+        "Панику",
+        "nil",
+        "\"nil\""
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3183,
+      "type": "text",
+      "text": "Что возвращает errors.Join, если каждая ошибка nil?",
+      "options": [
+        "Пустую обёртку",
+        "errors.New(\"\")",
+        "nil",
+        "Первый аргумент, даже nil"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3184,
+      "type": "text",
+      "text": "Есть ли у errors.New цепочка для errors.Unwrap?",
+      "options": [
+        "Да, на один уровень",
+        "Да, если текст не пустой",
+        "Только вместе с %w",
+        "Нет. Unwrap возвращает nil"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3185,
+      "type": "boolean",
+      "text": "Неинициализированный error равен nil.",
+      "correct": true
+    },
+    {
+      "id": 3186,
+      "type": "boolean",
+      "text": "errors.New возвращает nil.",
+      "correct": false
+    },
+    {
+      "id": 3187,
+      "type": "boolean",
+      "text": "Два errors.New с одним текстом равны через ==.",
+      "correct": false
+    },
+    {
+      "id": 3188,
+      "type": "boolean",
+      "text": "Одна и та же переменная sentinel равна самой себе через ==.",
+      "correct": true
+    },
+    {
+      "id": 3189,
+      "type": "boolean",
+      "text": "И %v, и %w вставляют текст исходной ошибки в Error().",
+      "correct": true
+    },
+    {
+      "id": 3190,
+      "type": "boolean",
+      "text": "fmt.Errorf(\"%w\", sentinel) равен sentinel через ==.",
+      "correct": false
+    },
+    {
+      "id": 3191,
+      "type": "boolean",
+      "text": "errors.Is находит sentinel внутри %w.",
+      "correct": true
+    },
+    {
+      "id": 3192,
+      "type": "boolean",
+      "text": "errors.Unwrap у errors.New возвращает ту же ошибку.",
+      "correct": false
+    },
+    {
+      "id": 3193,
+      "type": "recall",
+      "text": "Чему равен нулевой error?",
+      "answer": "nil."
+    },
+    {
+      "id": 3194,
+      "type": "recall",
+      "text": "Равны ли два errors.New(\"x\")?",
+      "answer": "Нет. Это разные значения."
+    },
+    {
+      "id": 3195,
+      "type": "recall",
+      "text": "Как узнать свою sentinel-ошибку?",
+      "answer": "Сравнить с той же переменной через == или errors.Is."
+    },
+    {
+      "id": 3196,
+      "type": "recall",
+      "text": "Чем %w отличается от %v?",
+      "answer": "%w сохраняет ошибку в цепочке, %v только печатает текст."
+    },
+    {
+      "id": 3197,
+      "type": "recall",
+      "text": "Совпадает ли обёртка %w с исходной ошибкой через ==?",
+      "answer": "Нет."
+    },
+    {
+      "id": 3198,
+      "type": "recall",
+      "text": "Что будет при вызове Error() у nil error?",
+      "answer": "Паника."
+    },
+    {
+      "id": 3199,
+      "type": "recall",
+      "text": "Что вернёт errors.Join без единой ненулевой ошибки?",
+      "answer": "nil."
+    },
+    {
+      "id": 3200,
+      "type": "recall",
+      "text": "Что вернёт errors.Unwrap(errors.New(\"x\"))?",
+      "answer": "nil."
+    }
+  ]
+}
