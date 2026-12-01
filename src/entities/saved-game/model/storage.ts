@@ -103,7 +103,19 @@ function parseSavedGame(value: unknown): SavedGame | null {
     return null
   }
 
-  return { questionIds, step, selectedIndex, answers, updatedAt }
+  const expired = value.expired === true
+  if (expired && selectedIndex !== null) {
+    return null
+  }
+
+  return {
+    questionIds,
+    step,
+    selectedIndex,
+    answers,
+    updatedAt,
+    ...(expired ? { expired: true } : {}),
+  }
 }
 
 function parseAnswers(value: unknown): SavedAnswer[] | null {
@@ -114,14 +126,31 @@ function parseAnswers(value: unknown): SavedAnswer[] | null {
   const answers: SavedAnswer[] = []
 
   for (const item of value) {
-    if (!isRecord(item) || !isQuestionId(item.questionId) || !isOptionIndex(item.selectedIndex)) {
+    const answer = parseAnswer(item)
+    if (!answer) {
       return null
     }
 
-    answers.push({ questionId: item.questionId, selectedIndex: item.selectedIndex })
+    answers.push(answer)
   }
 
   return answers
+}
+
+function parseAnswer(value: unknown): SavedAnswer | null {
+  if (!isRecord(value) || !isQuestionId(value.questionId)) {
+    return null
+  }
+
+  if (value.timedOut === true) {
+    return { questionId: value.questionId, selectedIndex: null, timedOut: true }
+  }
+
+  if (!isOptionIndex(value.selectedIndex)) {
+    return null
+  }
+
+  return { questionId: value.questionId, selectedIndex: value.selectedIndex }
 }
 
 function parseIdList(value: unknown): number[] | null {

@@ -4,7 +4,9 @@ import type { Question } from '@entities/question'
 export type ResumedRound = {
   round: Question[]
   step: number
+  view: number
   selectedIndex: number | null
+  expired: boolean
   answers: SavedAnswer[]
 }
 
@@ -26,10 +28,22 @@ export function rehydrateSavedGame(saved: SavedGame, questions: readonly Questio
     return null
   }
 
+  if (saved.expired && saved.selectedIndex !== null) {
+    return null
+  }
+
   for (let index = 0; index < saved.answers.length; index += 1) {
     const question = round[index]
     const answer = saved.answers[index]
-    if (!question || !answer || !isSelectable(question, answer.selectedIndex)) {
+    if (!question || !answer) {
+      return null
+    }
+
+    if (answer.timedOut) {
+      continue
+    }
+
+    if (answer.selectedIndex === null || !isSelectable(question, answer.selectedIndex)) {
       return null
     }
   }
@@ -37,7 +51,9 @@ export function rehydrateSavedGame(saved: SavedGame, questions: readonly Questio
   return {
     round,
     step: saved.step,
+    view: saved.step,
     selectedIndex: saved.selectedIndex,
+    expired: saved.expired === true,
     answers: saved.answers,
   }
 }

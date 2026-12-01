@@ -160,7 +160,7 @@ function optionStatus(
   selectedIndex: number | null,
   revealed: boolean,
 ): 'default' | 'correct' | 'wrong' | 'dimmed' {
-  if (!revealed || selectedIndex === null) {
+  if (!revealed) {
     return 'default'
   }
 
@@ -168,7 +168,7 @@ function optionStatus(
     return 'correct'
   }
 
-  if (optionIndex === selectedIndex) {
+  if (selectedIndex !== null && optionIndex === selectedIndex) {
     return 'wrong'
   }
 

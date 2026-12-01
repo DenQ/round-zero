@@ -1,5 +1,8 @@
 import { useState } from 'react'
 import Button from '@mui/material/Button'
+import Checkbox from '@mui/material/Checkbox'
+import FormControlLabel from '@mui/material/FormControlLabel'
+import TextField from '@mui/material/TextField'
 import Dialog from '@mui/material/Dialog'
 import DialogActions from '@mui/material/DialogActions'
 import DialogContent from '@mui/material/DialogContent'
@@ -10,6 +13,7 @@ import Typography from '@mui/material/Typography'
 import { clearActivity } from '@entities/activity'
 import { clearRating } from '@entities/rating'
 import { CrookedQuestionsSection } from '@features/flag-crooked-question'
+import { MAX_QUESTION_SECONDS, MIN_QUESTION_SECONDS, useTimerSettings } from '@features/quiz-game'
 import { useTranslation } from 'react-i18next'
 
 export function SettingsPage() {
@@ -27,6 +31,8 @@ export function SettingsPage() {
       <Typography variant="h4" component="h1">
         {t('settings.title')}
       </Typography>
+
+      <TimerSettings />
 
       <Stack spacing={1}>
         <Typography variant="h6" component="h2">
@@ -66,6 +72,59 @@ export function SettingsPage() {
           </Button>
         </DialogActions>
       </Dialog>
+    </Stack>
+  )
+}
+
+function TimerSettings() {
+  const { t } = useTranslation()
+  const settings = useTimerSettings()
+  const [draft, setDraft] = useState(String(settings.questionSeconds))
+
+  const commitSeconds = (raw: string) => {
+    const parsed = Number(raw)
+    if (!Number.isInteger(parsed)) {
+      setDraft(String(settings.questionSeconds))
+      return
+    }
+
+    settings.setQuestionSeconds(parsed)
+    setDraft(String(Math.min(MAX_QUESTION_SECONDS, Math.max(MIN_QUESTION_SECONDS, parsed))))
+  }
+
+  return (
+    <Stack spacing={1}>
+      <Typography variant="h6" component="h2">
+        {t('settings.timerTitle')}
+      </Typography>
+      <TextField
+        label={t('settings.questionSeconds')}
+        type="number"
+        value={draft}
+        onChange={(event) => {
+          setDraft(event.target.value)
+          const parsed = Number(event.target.value)
+          if (
+            Number.isInteger(parsed) &&
+            parsed >= MIN_QUESTION_SECONDS &&
+            parsed <= MAX_QUESTION_SECONDS
+          ) {
+            settings.setQuestionSeconds(parsed)
+          }
+        }}
+        onBlur={() => commitSeconds(draft)}
+        slotProps={{ htmlInput: { min: MIN_QUESTION_SECONDS, max: MAX_QUESTION_SECONDS, step: 1 } }}
+        sx={{ maxWidth: 240 }}
+      />
+      <FormControlLabel
+        control={
+          <Checkbox
+            checked={settings.pauseEnabled}
+            onChange={(event) => settings.setPauseEnabled(event.target.checked)}
+          />
+        }
+        label={t('settings.timerPause')}
+      />
     </Stack>
   )
 }
