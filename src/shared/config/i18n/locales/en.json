@@ -176,6 +176,11 @@
       "discard": "Delete"
     }
   },
+  "code": {
+    "copy": "Copy code",
+    "copied": "Copied",
+    "copyFailed": "Could not copy"
+  },
   "theme": {
     "toLight": "Switch to light theme",
     "toDark": "Switch to dark theme"
