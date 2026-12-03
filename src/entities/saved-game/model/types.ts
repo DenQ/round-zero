@@ -2,13 +2,15 @@ import type { PackKey } from '@entities/activity'
 
 export type SavedAnswer = {
   questionId: number
-  selectedIndex: number
+  selectedIndex: number | null
+  timedOut?: boolean
 }
 
 export type SavedGame = {
   questionIds: number[]
   step: number
   selectedIndex: number | null
+  expired?: boolean
   answers: SavedAnswer[]
   updatedAt: number
 }

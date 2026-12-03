@@ -24,13 +24,22 @@ export function QuizGame({ questions, pack }: QuizGameProps) {
         pack={pack}
         question={game.question}
         step={game.step}
+        frontierQuestionId={game.frontierQuestionId}
+        timerActive={game.timerActive}
+        frontierExpired={game.frontierExpired}
         total={game.total}
         selectedIndex={game.selectedIndex}
         revealed={game.revealed}
+        timedOut={game.timedOut}
+        reviewing={game.reviewing}
         correctCount={game.correctCount}
         incorrectCount={game.incorrectCount}
+        canGoBack={game.canGoBack}
+        canGoNext={game.canGoNext}
         onSelect={game.select}
+        onBack={game.back}
         onNext={game.next}
+        onExpire={game.expire}
       />
     )
   }

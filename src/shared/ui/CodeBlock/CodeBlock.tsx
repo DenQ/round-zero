@@ -1,4 +1,11 @@
+import { useEffect, useState } from 'react'
+import CheckIcon from '@mui/icons-material/Check'
+import ContentCopyIcon from '@mui/icons-material/ContentCopy'
+import Box from '@mui/material/Box'
+import IconButton from '@mui/material/IconButton'
+import Tooltip from '@mui/material/Tooltip'
 import { useTheme } from '@mui/material/styles'
+import { useTranslation } from 'react-i18next'
 import { PrismLight as SyntaxHighlighter } from 'react-syntax-highlighter'
 import go from 'react-syntax-highlighter/dist/esm/languages/prism/go'
 import javascript from 'react-syntax-highlighter/dist/esm/languages/prism/javascript'
@@ -28,6 +35,10 @@ const LANGUAGE_BY_ALIAS: Record<string, string> = {
   sql: 'sql',
 }
 
+const COPIED_MS = 2000
+
+type CopyStatus = 'idle' | 'copied' | 'failed'
+
 type CodeBlockProps = {
   code: string
   language?: string
@@ -35,21 +46,81 @@ type CodeBlockProps = {
 
 export function CodeBlock({ code, language }: CodeBlockProps) {
   const theme = useTheme()
+  const { t } = useTranslation()
+  const [status, setStatus] = useState<CopyStatus>('idle')
+  const label =
+    status === 'copied' ? t('code.copied') : status === 'failed' ? t('code.copyFailed') : t('code.copy')
+
+  useEffect(() => {
+    setStatus('idle')
+  }, [code])
+
+  useEffect(() => {
+    if (status === 'idle') {
+      return
+    }
+
+    const timeoutId = window.setTimeout(() => setStatus('idle'), COPIED_MS)
+    return () => window.clearTimeout(timeoutId)
+  }, [status])
+
+  const copy = async () => {
+    const copied = await writeClipboard(code)
+    setStatus(copied ? 'copied' : 'failed')
+  }
 
   return (
-    <SyntaxHighlighter
-      language={resolveLanguage(language)}
-      style={theme.palette.mode === 'dark' ? oneDark : oneLight}
-      customStyle={{
-        margin: 0,
-        borderRadius: 8,
-        fontSize: '0.875rem',
-      }}
-      wrapLongLines
-    >
-      {code}
-    </SyntaxHighlighter>
+    <Box sx={{ position: 'relative' }}>
+      <SyntaxHighlighter
+        language={resolveLanguage(language)}
+        style={theme.palette.mode === 'dark' ? oneDark : oneLight}
+        customStyle={{
+          margin: 0,
+          borderRadius: 8,
+          fontSize: '0.875rem',
+          padding: '12px 48px 12px 16px',
+        }}
+        codeTagProps={{
+          style: {
+            whiteSpace: 'pre-wrap',
+            wordBreak: 'break-word',
+          },
+        }}
+        wrapLongLines
+      >
+        {code}
+      </SyntaxHighlighter>
+      <Tooltip title={label} arrow>
+        <IconButton
+          size="small"
+          aria-label={label}
+          aria-live="polite"
+          onClick={() => void copy()}
+          sx={{
+            position: 'absolute',
+            top: 8,
+            right: 8,
+            bgcolor: 'background.paper',
+            border: '1px solid',
+            borderColor: 'divider',
+            color: status === 'copied' ? 'success.main' : status === 'failed' ? 'error.main' : 'text.secondary',
+            '&:hover': { bgcolor: 'background.paper', borderColor: 'text.secondary' },
+          }}
+        >
+          {status === 'copied' ? <CheckIcon fontSize="small" /> : <ContentCopyIcon fontSize="small" />}
+        </IconButton>
+      </Tooltip>
+    </Box>
   )
+}
+
+async function writeClipboard(code: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(code)
+    return true
+  } catch {
+    return false
+  }
 }
 
 function resolveLanguage(language?: string): string {

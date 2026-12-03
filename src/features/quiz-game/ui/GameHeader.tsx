@@ -1,10 +1,16 @@
 import { useRef } from 'react'
+import ArrowBackIcon from '@mui/icons-material/ArrowBack'
+import PauseIcon from '@mui/icons-material/Pause'
+import PlayArrowIcon from '@mui/icons-material/PlayArrow'
 import Box from '@mui/material/Box'
+import Button from '@mui/material/Button'
+import IconButton from '@mui/material/IconButton'
 import Stack from '@mui/material/Stack'
 import Tooltip from '@mui/material/Tooltip'
 import Typography from '@mui/material/Typography'
 import { useTranslation } from 'react-i18next'
 import { useActivity, type QuestionAttempt } from '@entities/activity'
+import { formatQuestionTime, type QuestionTimerPhase } from '../model/useQuestionTimer'
 
 const LOG_LIMIT = 10
 const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/
@@ -16,6 +22,15 @@ type GameHeaderProps = {
   correctCount: number
   incorrectCount: number
   pendingCorrect: boolean | null
+  remainingMs: number
+  timerPhase: QuestionTimerPhase
+  timerMode: 'main' | 'penalty'
+  pauseEnabled: boolean
+  canGoBack: boolean
+  canGoNext: boolean
+  onTogglePause: () => void
+  onBack: () => void
+  onNext: () => void
 }
 
 export function GameHeader({
@@ -25,6 +40,15 @@ export function GameHeader({
   correctCount,
   incorrectCount,
   pendingCorrect,
+  remainingMs,
+  timerPhase,
+  timerMode,
+  pauseEnabled,
+  canGoBack,
+  canGoNext,
+  onTogglePause,
+  onBack,
+  onNext,
 }: GameHeaderProps) {
   const { t, i18n } = useTranslation()
   const activity = useActivity()
@@ -39,9 +63,9 @@ export function GameHeader({
       component="header"
       direction="row"
       spacing={1.5}
-      aria-live="polite"
       sx={{
         alignItems: 'center',
+        justifyContent: 'space-between',
         flexWrap: 'wrap',
         px: 2,
         py: 1.25,
@@ -50,6 +74,12 @@ export function GameHeader({
         borderRadius: 1,
       }}
     >
+      <Stack
+        direction="row"
+        spacing={1.5}
+        aria-live="polite"
+        sx={{ alignItems: 'center', flexWrap: 'wrap', minWidth: 0 }}
+      >
       <Typography variant="body1" sx={{ fontVariantNumeric: 'tabular-nums' }}>
         {t('quiz.game.progress', { current: step + 1, total })}
       </Typography>
@@ -73,6 +103,86 @@ export function GameHeader({
           </Stack>
         </>
       ) : null}
+      </Stack>
+      <RoundControls
+        remainingMs={remainingMs}
+        timerPhase={timerPhase}
+        timerMode={timerMode}
+        pauseEnabled={pauseEnabled}
+        canGoBack={canGoBack}
+        canGoNext={canGoNext}
+        onTogglePause={onTogglePause}
+        onBack={onBack}
+        onNext={onNext}
+      />
+    </Stack>
+  )
+}
+
+function RoundControls({
+  remainingMs,
+  timerPhase,
+  timerMode,
+  pauseEnabled,
+  canGoBack,
+  canGoNext,
+  onTogglePause,
+  onBack,
+  onNext,
+}: {
+  remainingMs: number
+  timerPhase: QuestionTimerPhase
+  timerMode: 'main' | 'penalty'
+  pauseEnabled: boolean
+  canGoBack: boolean
+  canGoNext: boolean
+  onTogglePause: () => void
+  onBack: () => void
+  onNext: () => void
+}) {
+  const { t } = useTranslation()
+  const paused = timerPhase === 'paused'
+  const penalty = timerMode === 'penalty'
+  const timeLabel = t('quiz.game.timeLeft', { time: formatQuestionTime(remainingMs) })
+
+  return (
+    <Stack direction="row" spacing={1} sx={{ alignItems: 'center', ml: 'auto' }}>
+      <Typography
+        variant="body1"
+        aria-label={timeLabel}
+        color={penalty ? 'error.main' : 'text.primary'}
+        sx={{ fontVariantNumeric: 'tabular-nums', minWidth: '6.5ch' }}
+      >
+        {formatQuestionTime(remainingMs)}
+      </Typography>
+      {penalty && timerPhase !== 'stopped' ? (
+        <Typography variant="body2" color="error.main">
+          {t('quiz.game.penalty')}
+        </Typography>
+      ) : null}
+      {pauseEnabled ? (
+        <Tooltip title={paused ? t('quiz.game.resume') : t('quiz.game.pause')} arrow>
+          <span>
+            <IconButton
+              aria-label={paused ? t('quiz.game.resume') : t('quiz.game.pause')}
+              onClick={onTogglePause}
+              disabled={timerPhase === 'stopped'}
+            >
+              {paused ? <PlayArrowIcon /> : <PauseIcon />}
+            </IconButton>
+          </span>
+        </Tooltip>
+      ) : null}
+      <Tooltip title={t('quiz.game.back')} arrow>
+        <span>
+          <IconButton aria-label={t('quiz.game.back')} onClick={onBack} disabled={!canGoBack}>
+            <ArrowBackIcon />
+          </IconButton>
+        </span>
+      </Tooltip>
+      <Button variant="contained" onClick={onNext} disabled={!canGoNext}>
+        {t('quiz.game.next')}
+      </Button>
     </Stack>
   )
 }

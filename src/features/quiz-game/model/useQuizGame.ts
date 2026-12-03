@@ -25,7 +25,9 @@ type PlayingState = {
   phase: 'playing' | 'result'
   round: Question[]
   step: number
+  view: number
   selectedIndex: number | null
+  expired: boolean
   answers: SavedAnswer[]
 }
 
@@ -102,7 +104,9 @@ export function useQuizGame(questions: Question[], pack: ActivityPackRef) {
       phase: 'playing',
       round: pickQuestions(pool, resolvedRoundSize),
       step: 0,
+      view: 0,
       selectedIndex: null,
+      expired: false,
       answers: [],
     })
   }, [commit, pool, resolvedRoundSize])
@@ -127,7 +131,12 @@ export function useQuizGame(questions: Question[], pack: ActivityPackRef) {
   const select = useCallback(
     (optionIndex: number) => {
       const current = stateRef.current
-      if (current.phase !== 'playing' || current.selectedIndex !== null) {
+      if (
+        current.phase !== 'playing' ||
+        current.view !== current.step ||
+        current.selectedIndex !== null ||
+        current.expired
+      ) {
         return
       }
 
@@ -136,9 +145,36 @@ export function useQuizGame(questions: Question[], pack: ActivityPackRef) {
     [commit],
   )
 
+  const back = useCallback(() => {
+    const current = stateRef.current
+    if (current.phase !== 'playing' || current.view <= 0) {
+      return
+    }
+
+    commit({ ...current, view: current.view - 1 })
+  }, [commit])
+
+  const expire = useCallback(() => {
+    const current = stateRef.current
+    if (current.phase !== 'playing' || current.selectedIndex !== null || current.expired) {
+      return
+    }
+
+    commit({ ...current, expired: true })
+  }, [commit])
+
   const next = useCallback(() => {
     const current = stateRef.current
-    if (current.phase !== 'playing' || current.selectedIndex === null) {
+    if (current.phase !== 'playing') {
+      return
+    }
+
+    if (current.view < current.step) {
+      commit({ ...current, view: current.view + 1 })
+      return
+    }
+
+    if (current.selectedIndex === null && !current.expired) {
       return
     }
 
@@ -147,7 +183,8 @@ export function useQuizGame(questions: Question[], pack: ActivityPackRef) {
       return
     }
 
-    const correct = isQuestionCorrect(question, current.selectedIndex)
+    const selectedIndex = current.selectedIndex
+    const correct = selectedIndex === null ? false : isQuestionCorrect(question, selectedIndex)
     ensureRatingBackfill()
     recordAnswer({
       questionId: question.id,
@@ -158,7 +195,9 @@ export function useQuizGame(questions: Question[], pack: ActivityPackRef) {
 
     const answers = [
       ...current.answers,
-      { questionId: question.id, selectedIndex: current.selectedIndex },
+      selectedIndex === null
+        ? { questionId: question.id, selectedIndex: null, timedOut: true as const }
+        : { questionId: question.id, selectedIndex },
     ]
 
     if (current.step + 1 >= current.round.length) {
@@ -170,10 +209,13 @@ export function useQuizGame(questions: Question[], pack: ActivityPackRef) {
       return
     }
 
+    const step = current.step + 1
     commit({
       ...current,
-      step: current.step + 1,
+      step,
+      view: step,
       selectedIndex: null,
+      expired: false,
       answers,
     })
   }, [commit, pack])
@@ -214,20 +256,35 @@ export function useQuizGame(questions: Question[], pack: ActivityPackRef) {
     }
   }
 
-  const question = state.round[state.step] ?? null
-  const tally = countRound(state.round, state.answers, state.step, state.selectedIndex)
+  const reviewing = state.view < state.step
+  const question = state.round[state.view] ?? null
+  const frontier = state.round[state.step] ?? null
+  const pastAnswer = reviewing ? (state.answers[state.view] ?? null) : null
+  const selectedIndex = pastAnswer ? pastAnswer.selectedIndex : state.selectedIndex
+  const revealed = pastAnswer !== null || state.selectedIndex !== null || state.expired
+  const timedOut = pastAnswer ? pastAnswer.timedOut === true : state.expired && state.selectedIndex === null
+  const tally = countRound(state.round, state.answers, state.step, state.selectedIndex, state.expired)
 
   return {
     phase: 'playing' as const,
     question,
-    step: state.step,
+    step: state.view,
+    frontierQuestionId: frontier?.id ?? null,
+    timerActive: frontier !== null && state.selectedIndex === null && !state.expired,
+    frontierExpired: state.expired && state.selectedIndex === null,
     total: state.round.length,
-    selectedIndex: state.selectedIndex,
-    revealed: state.selectedIndex !== null,
+    selectedIndex,
+    revealed,
+    timedOut,
+    reviewing,
     correctCount: tally.correct,
     incorrectCount: tally.incorrect,
+    canGoBack: state.view > 0,
+    canGoNext: reviewing || state.selectedIndex !== null || state.expired,
     select,
+    back,
     next,
+    expire,
   }
 }
 
@@ -256,6 +313,7 @@ function toSavedGame(state: PlayingState): SavedGame {
     selectedIndex: state.selectedIndex,
     answers: state.answers,
     updatedAt: Date.now(),
+    ...(state.expired ? { expired: true } : {}),
   }
 }
 
@@ -264,11 +322,14 @@ function countRound(
   answers: SavedAnswer[],
   step: number,
   selectedIndex: number | null,
+  expired: boolean,
 ): { correct: number; incorrect: number } {
   const graded = [...answers]
   const question = round[step]
   if (question && selectedIndex !== null) {
     graded.push({ questionId: question.id, selectedIndex })
+  } else if (question && expired) {
+    graded.push({ questionId: question.id, selectedIndex: null, timedOut: true })
   }
 
   const correct = countScore(round, graded)
@@ -278,7 +339,12 @@ function countRound(
 function countScore(round: Question[], answers: SavedAnswer[]): number {
   return answers.reduce((score, answer) => {
     const question = round.find((item) => item.id === answer.questionId)
-    if (!question || !isQuestionCorrect(question, answer.selectedIndex)) {
+    if (
+      !question ||
+      answer.timedOut ||
+      answer.selectedIndex === null ||
+      !isQuestionCorrect(question, answer.selectedIndex)
+    ) {
       return score
     }
 
