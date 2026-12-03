@@ -1,0 +1,1008 @@
+{
+  "stack": "sql",
+  "topic": "sql",
+  "level": "senior",
+  "locale": "en",
+  "questions": [
+    {
+      "id": 3421,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM (VALUES (1), (2), (3)) a(n)\nJOIN LATERAL generate_series(1, a.n) AS g(n) ON true;",
+      "options": [
+        "6",
+        "3",
+        "4",
+        "9"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3422,
+      "type": "code",
+      "language": "sql",
+      "text": "WITH RECURSIVE s(n) AS (\n  SELECT 1\n  UNION ALL\n  SELECT n + 1 FROM s WHERE n < 5\n)\nSELECT count(*) FROM s WHERE n > 3;",
+      "options": [
+        "5",
+        "2",
+        "3",
+        "1"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3423,
+      "type": "code",
+      "language": "sql",
+      "text": "WITH RECURSIVE walk(id) AS (\n  SELECT 1\n  UNION ALL\n  SELECT e.dst\n  FROM walk w\n  JOIN (VALUES (1, 2), (1, 3), (2, 4)) AS e(src, dst) ON e.src = w.id\n)\nSELECT count(*) FROM walk;",
+      "options": [
+        "3",
+        "5",
+        "4",
+        "6"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3424,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nWITH ins AS (\n  INSERT INTO t VALUES (1), (2) RETURNING n\n)\nSELECT count(*) FROM t;",
+      "options": [
+        "0",
+        "1",
+        "NULL",
+        "2"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3425,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nWITH ins AS (\n  INSERT INTO t VALUES (1) RETURNING n\n)\nSELECT (SELECT count(*) FROM ins a CROSS JOIN ins b) + (SELECT count(*) FROM t);",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "0"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3426,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM (\n  SELECT g\n  FROM (VALUES (1, 10), (1, 5), (2, 3)) AS v(g, n)\n  GROUP BY GROUPING SETS ((g), ())\n) s;",
+      "options": [
+        "2",
+        "3",
+        "1",
+        "4"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3427,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM (\n  SELECT a, b\n  FROM (VALUES (1, 1), (1, 2), (2, 1)) AS v(a, b)\n  GROUP BY ROLLUP (a, b)\n) s;",
+      "options": [
+        "3",
+        "4",
+        "6",
+        "8"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3428,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM (\n  SELECT a, b\n  FROM (VALUES (1, 1), (1, 2), (2, 1)) AS v(a, b)\n  GROUP BY CUBE (a, b)\n) s;",
+      "options": [
+        "6",
+        "4",
+        "3",
+        "8"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3429,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT GROUPING(a, b)\nFROM (VALUES (1, 1)) AS v(a, b)\nGROUP BY GROUPING SETS (());",
+      "options": [
+        "3",
+        "0",
+        "1",
+        "2"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3430,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM (\n  SELECT a, b\n  FROM (VALUES (1, 1)) AS v(a, b)\n  GROUP BY GROUPING SETS ((a), (b))\n) s\nWHERE a IS NULL OR b IS NULL;",
+      "options": [
+        "0",
+        "2",
+        "1",
+        "4"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3431,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM (\n  SELECT g\n  FROM (VALUES (1), (2)) AS v(g)\n  GROUP BY GROUPING SETS ((g), (g))\n) s;",
+      "options": [
+        "2",
+        "1",
+        "4",
+        "3"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3432,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT sum(ord)::bigint\nFROM generate_series(10, 12) WITH ORDINALITY AS g(n, ord);",
+      "options": [
+        "33",
+        "12",
+        "10",
+        "6"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3433,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM (\n  SELECT generate_series(1, 2), generate_series(1, 4)\n) s;",
+      "options": [
+        "4",
+        "8",
+        "2",
+        "6"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3434,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM (SELECT generate_series(1, 3)) s;",
+      "options": [
+        "1",
+        "3",
+        "2",
+        "0"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3435,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE SCHEMA a;\nCREATE SCHEMA b;\nCREATE TABLE a.t (n int);\nCREATE TABLE b.t (n int);\nINSERT INTO a.t VALUES (1);\nINSERT INTO b.t VALUES (2), (2);\nSET search_path = b, public;\nSELECT count(*) FROM t;",
+      "options": [
+        "1",
+        "3",
+        "2",
+        "0"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3436,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT pg_typeof(x) FROM (SELECT 1 AS x UNION SELECT 1.5) s LIMIT 1;",
+      "options": [
+        "integer",
+        "double precision",
+        "text",
+        "numeric"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3437,
+      "type": "code",
+      "language": "sql",
+      "text": "WITH s AS (SELECT random() AS r)\nSELECT count(*) FROM s a JOIN s b ON a.r = b.r;",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "NULL"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3438,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (id int PRIMARY KEY, n int);\nINSERT INTO t VALUES (1, 10);\nMERGE INTO t\nUSING (SELECT 1 AS id, 40 AS n) s\nON t.id = s.id\nWHEN MATCHED THEN UPDATE SET n = s.n\nWHEN NOT MATCHED THEN INSERT (id, n) VALUES (s.id, s.n);\nSELECT n FROM t;",
+      "options": [
+        "10",
+        "40",
+        "1",
+        "41"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3439,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (id int PRIMARY KEY, n int);\nINSERT INTO t VALUES (1, 10), (2, 10);\nMERGE INTO t\nUSING (VALUES (1, 3), (2, 0)) AS s(id, n)\nON t.id = s.id\nWHEN MATCHED AND s.n > 0 THEN UPDATE SET n = t.n + s.n\nWHEN MATCHED THEN DELETE;\nSELECT coalesce(sum(n), 0) FROM t;",
+      "options": [
+        "20",
+        "23",
+        "13",
+        "10"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3440,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (id int PRIMARY KEY, n int);\nINSERT INTO t VALUES (1, 5), (9, 4);\nMERGE INTO t\nUSING (SELECT 1 AS id) s\nON t.id = s.id\nWHEN MATCHED THEN UPDATE SET n = 8;\nSELECT sum(n) FROM t;",
+      "options": [
+        "8",
+        "5",
+        "9",
+        "12"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3441,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM (VALUES (1), (2)) a(n)\nLEFT JOIN LATERAL (\n  SELECT g FROM generate_series(1, a.n) AS g WHERE g > 10\n) z ON true;",
+      "options": [
+        "2",
+        "0",
+        "1",
+        "12"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3442,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM (VALUES (1), (1), (1), (2)) a(g)\nJOIN LATERAL (SELECT 1 FROM generate_series(1, 10) LIMIT 2) z ON true;",
+      "options": [
+        "4",
+        "8",
+        "2",
+        "10"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3443,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM (VALUES (1), (4), (5)) v(n)\nWHERE int4range(1, 5) @> v.n;",
+      "options": [
+        "3",
+        "1",
+        "2",
+        "0"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3444,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM (VALUES (1), (4), (5)) v(n)\nWHERE int4range(1, 5, '[]') @> v.n;",
+      "options": [
+        "2",
+        "1",
+        "0",
+        "3"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3445,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT (-5) % 2;",
+      "options": [
+        "-1",
+        "1",
+        "0",
+        "-2"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3446,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT round(2.5);",
+      "options": [
+        "2",
+        "3",
+        "2.5",
+        "4"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3447,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT trunc(-1.9);",
+      "options": [
+        "-2",
+        "-1.9",
+        "-1",
+        "1"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3448,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT floor(-1.2);",
+      "options": [
+        "-1",
+        "1",
+        "0",
+        "-2"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3449,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT ceil(-1.2);",
+      "options": [
+        "-1",
+        "-2",
+        "0",
+        "1"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3450,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT cardinality(ARRAY[1, NULL, 3]);",
+      "options": [
+        "2",
+        "3",
+        "1",
+        "NULL"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3451,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT array_length(ARRAY[]::int[], 1);",
+      "options": [
+        "0",
+        "1",
+        "NULL",
+        "-1"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3452,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM (VALUES (true), (false), (NULL)) v(b)\nWHERE b IS NOT FALSE;",
+      "options": [
+        "1",
+        "3",
+        "0",
+        "2"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3453,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM (VALUES (true), (false), (NULL)) v(b)\nWHERE b IS UNKNOWN;",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "3"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3454,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT extract(isodow FROM date '2024-01-07')::int;",
+      "options": [
+        "0",
+        "7",
+        "1",
+        "6"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3455,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT extract(dow FROM date '2024-01-07')::int;",
+      "options": [
+        "7",
+        "1",
+        "0",
+        "6"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3456,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT extract(day FROM date '2024-01-10' - date '2024-01-07')::int;",
+      "options": [
+        "2",
+        "4",
+        "10",
+        "3"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3457,
+      "type": "code",
+      "language": "sql",
+      "text": "-- database encoding UTF8\nSELECT octet_length('аб');",
+      "options": [
+        "4",
+        "2",
+        "6",
+        "1"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3458,
+      "type": "code",
+      "language": "sql",
+      "text": "-- database encoding UTF8\nSELECT length('аб');",
+      "options": [
+        "4",
+        "2",
+        "1",
+        "8"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3459,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TYPE mood AS ENUM ('sad', 'ok', 'happy');\nSELECT count(*) FROM (VALUES ('sad'::mood), ('happy'::mood), ('ok'::mood)) v(m)\nWHERE m > 'ok';",
+      "options": [
+        "2",
+        "0",
+        "1",
+        "3"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3460,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT bool_and(x) FROM (SELECT true WHERE false) s(x);",
+      "options": [
+        "true",
+        "false",
+        "0",
+        "NULL"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3461,
+      "type": "text",
+      "text": "When can a subquery in FROM see columns of the outer query?",
+      "options": [
+        "Only when it is marked LATERAL",
+        "Always, when it is in the same SELECT",
+        "Only inside WITH",
+        "Only when the outer query has no JOIN"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3462,
+      "type": "text",
+      "text": "How must the recursive term of a CTE be combined with the anchor?",
+      "options": [
+        "With EXCEPT",
+        "With UNION ALL",
+        "With INTERSECT",
+        "With a comma in FROM"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3463,
+      "type": "text",
+      "text": "What does PostgreSQL since version 12 do with an ordinary CTE that is referenced once?",
+      "options": [
+        "Always materializes it into a temporary result",
+        "Rejects that form",
+        "May inline it, unless it is MATERIALIZED or has side effects",
+        "Runs it twice"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3464,
+      "type": "text",
+      "text": "Does a schema-qualified name schema.t consult search_path?",
+      "options": [
+        "Yes, schema is only a hint",
+        "Yes, when schema is last on search_path",
+        "Only for functions, not for tables",
+        "No. That schema is used"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3465,
+      "type": "text",
+      "text": "What happens to UNION when the sides have no common type?",
+      "options": [
+        "An error",
+        "Both sides are cast to text",
+        "The left side’s type wins and the right side is dropped",
+        "The result type is unknown"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3466,
+      "type": "text",
+      "text": "Which canonical form does int4range use?",
+      "options": [
+        "Both bounds excluded",
+        "Inclusive lower bound, exclusive upper bound",
+        "Both bounds included",
+        "Exclusive lower bound, inclusive upper bound"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3467,
+      "type": "text",
+      "text": "How do several set-returning functions in one select list advance?",
+      "options": [
+        "As a Cartesian product",
+        "Only the first one is used",
+        "In lockstep: the shorter one is padded with NULL",
+        "The second starts after the first is exhausted"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3468,
+      "type": "text",
+      "text": "Where does the recursion stop condition belong?",
+      "options": [
+        "In the outer ORDER BY",
+        "In the outer LIMIT",
+        "In the anchor member",
+        "In the recursive term. An outer WHERE only filters the finished set"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3469,
+      "type": "text",
+      "text": "Where does ALTER TYPE ... ADD VALUE put a new label when BEFORE and AFTER are omitted?",
+      "options": [
+        "At the end of the enum",
+        "At the start",
+        "In alphabetical order",
+        "Next to a label of the same type"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3470,
+      "type": "text",
+      "text": "What are cardinality and array_length of an empty array?",
+      "options": [
+        "Both are 0",
+        "cardinality is 0, array_length is NULL",
+        "Both are NULL",
+        "cardinality is NULL, array_length is 0"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3471,
+      "type": "text",
+      "text": "How do you insert an explicit value into a GENERATED ALWAYS AS IDENTITY column?",
+      "options": [
+        "With an ordinary INSERT that names id",
+        "With DEFAULT in the values list",
+        "Only with OVERRIDING SYSTEM VALUE",
+        "You cannot supply it at all"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3472,
+      "type": "text",
+      "text": "Which expressions are allowed in ORDER BY next to SELECT DISTINCT?",
+      "options": [
+        "Any column of the source tables",
+        "Only the primary key",
+        "Only aggregates",
+        "Only expressions that appear in the select list"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3473,
+      "type": "text",
+      "text": "Can the recursive term of a CTE call an aggregate?",
+      "options": [
+        "No",
+        "Yes, but only count(*)",
+        "Yes, if the anchor has an aggregate too",
+        "Yes, since version 12"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3474,
+      "type": "text",
+      "text": "Is a select-list alias visible in HAVING?",
+      "options": [
+        "Yes, the same way as in ORDER BY",
+        "No",
+        "Yes, but only when there is no GROUP BY",
+        "Yes, when the alias is a number"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3475,
+      "type": "text",
+      "text": "When is a stored generated column recomputed?",
+      "options": [
+        "On every SELECT",
+        "Only during VACUUM",
+        "On INSERT and on UPDATE of the columns it depends on",
+        "Only when the statement writes it explicitly"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3476,
+      "type": "text",
+      "text": "Where is a window function forbidden?",
+      "options": [
+        "In ORDER BY",
+        "In the select list",
+        "In an outer query wrapped around a subquery",
+        "In WHERE, GROUP BY, and HAVING"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3477,
+      "type": "text",
+      "text": "What type does a bare NULL without a cast have?",
+      "options": [
+        "unknown",
+        "text",
+        "int",
+        "boolean"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3478,
+      "type": "text",
+      "text": "What does unnest do with a NULL element inside an array?",
+      "options": [
+        "Skips it",
+        "Returns a separate row whose value is NULL",
+        "Stops expanding the array",
+        "Replaces it with 0"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3479,
+      "type": "text",
+      "text": "Where does string_agg put the delimiter?",
+      "options": [
+        "After every element, including the last",
+        "Only before the first element",
+        "Between elements, not after the last one",
+        "Once at the start of the string"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3480,
+      "type": "text",
+      "text": "Which MERGE branch runs for a row when several WHEN clauses match?",
+      "options": [
+        "Every match, in order",
+        "The last one",
+        "Only WHEN NOT MATCHED",
+        "The first match"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3481,
+      "type": "boolean",
+      "text": "LATERAL can read columns of tables that appear earlier in FROM.",
+      "correct": true
+    },
+    {
+      "id": 3482,
+      "type": "boolean",
+      "text": "A recursive CTE can be built with UNION and no ALL.",
+      "correct": false
+    },
+    {
+      "id": 3483,
+      "type": "boolean",
+      "text": "A CTE referenced twice re-executes a volatile function on each reference by default.",
+      "correct": false
+    },
+    {
+      "id": 3484,
+      "type": "boolean",
+      "text": "search_path affects an unqualified table name.",
+      "correct": true
+    },
+    {
+      "id": 3485,
+      "type": "boolean",
+      "text": "int4range(1, 5) contains 5.",
+      "correct": false
+    },
+    {
+      "id": 3486,
+      "type": "boolean",
+      "text": "A set-returning function in the select list can increase the number of rows.",
+      "correct": true
+    },
+    {
+      "id": 3487,
+      "type": "boolean",
+      "text": "The recursive term sees rows produced by earlier iterations.",
+      "correct": true
+    },
+    {
+      "id": 3488,
+      "type": "boolean",
+      "text": "Enum labels compare alphabetically, not by declaration order.",
+      "correct": false
+    },
+    {
+      "id": 3489,
+      "type": "boolean",
+      "text": "array_length(ARRAY[]::int[], 1) is 0.",
+      "correct": false
+    },
+    {
+      "id": 3490,
+      "type": "boolean",
+      "text": "OVERRIDING SYSTEM VALUE allows an explicit GENERATED ALWAYS AS IDENTITY value.",
+      "correct": true
+    },
+    {
+      "id": 3491,
+      "type": "boolean",
+      "text": "SELECT DISTINCT id ORDER BY name is valid even when name is not in the select list.",
+      "correct": false
+    },
+    {
+      "id": 3492,
+      "type": "boolean",
+      "text": "HAVING in PostgreSQL accepts a select-list alias.",
+      "correct": false
+    },
+    {
+      "id": 3493,
+      "type": "boolean",
+      "text": "INSERT can assign a stored generated column directly.",
+      "correct": false
+    },
+    {
+      "id": 3494,
+      "type": "boolean",
+      "text": "A window function can appear in WHERE.",
+      "correct": false
+    },
+    {
+      "id": 3495,
+      "type": "boolean",
+      "text": "NULL::int has type unknown.",
+      "correct": false
+    },
+    {
+      "id": 3496,
+      "type": "boolean",
+      "text": "unnest drops NULL elements.",
+      "correct": false
+    },
+    {
+      "id": 3497,
+      "type": "boolean",
+      "text": "One MERGE can update one row and delete another in different branches.",
+      "correct": true
+    },
+    {
+      "id": 3498,
+      "type": "boolean",
+      "text": "char_length and octet_length always return the same number.",
+      "correct": false
+    },
+    {
+      "id": 3499,
+      "type": "boolean",
+      "text": "For a finite number, floor(x) is not greater than x.",
+      "correct": true
+    },
+    {
+      "id": 3500,
+      "type": "boolean",
+      "text": "The default search_path contains only the public schema.",
+      "correct": false
+    },
+    {
+      "id": 3501,
+      "type": "recall",
+      "text": "Does the anchor member of a recursive CTE reference the CTE name?",
+      "answer": "No. It only seeds the initial rows."
+    },
+    {
+      "id": 3502,
+      "type": "recall",
+      "text": "Which keyword asks the planner to inline a CTE instead of materializing it?",
+      "answer": "NOT MATERIALIZED."
+    },
+    {
+      "id": 3503,
+      "type": "recall",
+      "text": "Which schema wins for an unqualified name?",
+      "answer": "The first schema on search_path that contains the name."
+    },
+    {
+      "id": 3504,
+      "type": "recall",
+      "text": "Does int4range(1, 5, '[]') contain 5?",
+      "answer": "Yes."
+    },
+    {
+      "id": 3505,
+      "type": "recall",
+      "text": "How many rows do two functions in one SELECT produce when one returns 2 rows and the other returns 4?",
+      "answer": "4. The shorter one is padded with NULL."
+    },
+    {
+      "id": 3506,
+      "type": "recall",
+      "text": "Does cardinality count NULL elements?",
+      "answer": "Yes."
+    },
+    {
+      "id": 3507,
+      "type": "recall",
+      "text": "Does GENERATED BY DEFAULT AS IDENTITY accept an explicit value?",
+      "answer": "Yes. An explicit value is written like a normal column, and omitting the column takes the next sequence value."
+    },
+    {
+      "id": 3508,
+      "type": "recall",
+      "text": "What is GROUPING(col) when col is part of the current grouping set?",
+      "answer": "0."
+    },
+    {
+      "id": 3509,
+      "type": "recall",
+      "text": "What does pg_typeof(ARRAY[1]) return?",
+      "answer": "integer[]."
+    },
+    {
+      "id": 3510,
+      "type": "recall",
+      "text": "How many times does a data-modifying CTE run?",
+      "answer": "Exactly once, even if it is read several times or not read at all."
+    },
+    {
+      "id": 3511,
+      "type": "recall",
+      "text": "What is the integer value of (-5) / 2?",
+      "answer": "-2. Division truncates toward zero."
+    },
+    {
+      "id": 3512,
+      "type": "recall",
+      "text": "How does 5 / 2 differ from 5 / 2.0?",
+      "answer": "5 / 2 is 2, integer division. 5 / 2.0 is 2.5."
+    },
+    {
+      "id": 3513,
+      "type": "recall",
+      "text": "What is extract(epoch FROM interval '1 day')?",
+      "answer": "86400."
+    },
+    {
+      "id": 3514,
+      "type": "recall",
+      "text": "What happens to a stored generated column when the columns it depends on are updated?",
+      "answer": "It is recomputed and stored again."
+    },
+    {
+      "id": 3515,
+      "type": "recall",
+      "text": "What does the default search_path start with?",
+      "answer": "The \"$user\" schema, then public."
+    },
+    {
+      "id": 3516,
+      "type": "recall",
+      "text": "What type does the numeric literal 1.0 have?",
+      "answer": "numeric, not double precision."
+    },
+    {
+      "id": 3517,
+      "type": "recall",
+      "text": "What is width_bucket(5, 0, 10, 4)?",
+      "answer": "3."
+    },
+    {
+      "id": 3518,
+      "type": "recall",
+      "text": "Which sign does the remainder a % b have in PostgreSQL?",
+      "answer": "The sign of the dividend a."
+    },
+    {
+      "id": 3519,
+      "type": "recall",
+      "text": "How many characters does char_length('аб') count in a UTF8 database?",
+      "answer": "2."
+    },
+    {
+      "id": 3520,
+      "type": "recall",
+      "text": "How does a recursive CTE accumulate rows?",
+      "answer": "The anchor seeds the set. Each later step reads the previous step’s rows and adds new ones until the recursive term returns nothing."
+    }
+  ]
+}

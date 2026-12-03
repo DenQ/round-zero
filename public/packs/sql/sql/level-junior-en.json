@@ -1,0 +1,608 @@
+{
+  "stack": "sql",
+  "topic": "sql",
+  "level": "junior",
+  "locale": "en",
+  "questions": [
+    {
+      "id": 3281,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (id int);\nINSERT INTO t VALUES (1), (2), (2), (3);\nSELECT count(*) FROM t WHERE id = 2;",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "4"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3282,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (name text);\nINSERT INTO t VALUES ('a'), (NULL), (NULL);\nSELECT count(*) FROM t WHERE name IS NULL;",
+      "options": [
+        "0",
+        "2",
+        "1",
+        "3"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3283,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nINSERT INTO t VALUES (1), (NULL), (3), (NULL);\nSELECT count(n) FROM t;",
+      "options": [
+        "4",
+        "0",
+        "2",
+        "3"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3284,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nINSERT INTO t VALUES (1), (NULL), (3);\nSELECT count(*) FROM t;",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3285,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nINSERT INTO t VALUES (1), (NULL), (3);\nSELECT sum(n) FROM t;",
+      "options": [
+        "4",
+        "3",
+        "1",
+        "0"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3286,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nINSERT INTO t VALUES (NULL), (NULL);\nSELECT sum(n) FROM t;",
+      "options": [
+        "0",
+        "NULL",
+        "2",
+        "1"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3287,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (id int);\nINSERT INTO t VALUES (1), (1), (2), (2), (3);\nSELECT count(*) FROM (SELECT DISTINCT id FROM t) s;",
+      "options": [
+        "5",
+        "2",
+        "3",
+        "1"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3288,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE a (id int);\nCREATE TABLE b (id int);\nINSERT INTO a VALUES (1), (2), (3);\nINSERT INTO b VALUES (2), (3), (4);\nSELECT count(*) FROM a JOIN b ON a.id = b.id;",
+      "options": [
+        "1",
+        "3",
+        "4",
+        "2"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3289,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE a (id int);\nCREATE TABLE b (id int);\nINSERT INTO a VALUES (1), (2), (3);\nINSERT INTO b VALUES (2);\nSELECT count(*) FROM a LEFT JOIN b ON a.id = b.id;",
+      "options": [
+        "3",
+        "1",
+        "2",
+        "4"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3290,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE a (id int);\nCREATE TABLE b (id int);\nINSERT INTO a VALUES (1);\nINSERT INTO b VALUES (1), (1), (1);\nSELECT count(*) FROM a JOIN b ON a.id = b.id;",
+      "options": [
+        "1",
+        "3",
+        "0",
+        "2"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3291,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (g int);\nINSERT INTO t VALUES (1), (1), (2), (3), (3);\nSELECT count(*) FROM (SELECT g FROM t GROUP BY g) s;",
+      "options": [
+        "5",
+        "2",
+        "3",
+        "1"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3292,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (g int, n int);\nINSERT INTO t VALUES (1, 10), (1, 20), (2, 5), (3, 40);\nSELECT count(*) FROM (\n  SELECT g FROM t GROUP BY g HAVING sum(n) >= 30\n) s;",
+      "options": [
+        "1",
+        "3",
+        "0",
+        "2"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3293,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nINSERT INTO t VALUES (5), (10), (15);\nSELECT sum(n) FROM t WHERE n > 5;",
+      "options": [
+        "25",
+        "30",
+        "15",
+        "10"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3294,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nINSERT INTO t VALUES (3), (1), (2);\nSELECT n FROM t ORDER BY n LIMIT 1;",
+      "options": [
+        "3",
+        "1",
+        "2",
+        "0"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3295,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nINSERT INTO t VALUES (3), (1), (2), (4);\nSELECT n FROM t ORDER BY n LIMIT 1 OFFSET 2;",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3296,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nINSERT INTO t VALUES (1), (2), (3), (4);\nSELECT count(*) FROM t WHERE n IN (2, 4, 9);",
+      "options": [
+        "3",
+        "1",
+        "4",
+        "2"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3297,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nINSERT INTO t VALUES (1), (2), (3), (4);\nSELECT count(*) FROM t WHERE n NOT IN (2, 4);",
+      "options": [
+        "2",
+        "4",
+        "0",
+        "1"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3298,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM (SELECT 1 UNION SELECT 1 UNION SELECT 2) s;",
+      "options": [
+        "3",
+        "2",
+        "1",
+        "0"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3299,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM (SELECT 1 UNION ALL SELECT 1 UNION ALL SELECT 2) s;",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "0"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3300,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT coalesce(NULL, NULL, 4, 9);",
+      "options": [
+        "9",
+        "0",
+        "NULL",
+        "4"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3301,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT CASE WHEN 1 = 0 THEN 2 WHEN 1 = 1 THEN 5 ELSE 9 END;",
+      "options": [
+        "5",
+        "2",
+        "9",
+        "0"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3302,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM (VALUES ('cat'), ('car'), ('dog'), ('ca')) v(s)\nWHERE s LIKE 'ca%';",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "1"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3303,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT 5 / 2;",
+      "options": [
+        "3",
+        "2.5",
+        "2",
+        "1"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3304,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM (VALUES (1, 0), (1, 1), (2, 0), (2, 1)) v(a, b)\nWHERE a = 1 OR a = 2 AND b = 1;",
+      "options": [
+        "2",
+        "1",
+        "4",
+        "3"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3305,
+      "type": "text",
+      "text": "What happens to a row when WHERE evaluates to unknown?",
+      "options": [
+        "It is dropped: only TRUE rows pass",
+        "It stays, because unknown counts as true",
+        "It stays when the row has other NULLs",
+        "The query fails with an error"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3306,
+      "type": "text",
+      "text": "How does LIKE differ from ILIKE?",
+      "options": [
+        "Both compare without case",
+        "LIKE is case-sensitive, ILIKE is not",
+        "ILIKE is case-sensitive, LIKE is not",
+        "Both do exact equality only, with no pattern"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3307,
+      "type": "text",
+      "text": "Which order must PostgreSQL use when there is no ORDER BY?",
+      "options": [
+        "By the primary key",
+        "In INSERT order",
+        "The order is not guaranteed",
+        "Ascending by the first column"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3308,
+      "type": "text",
+      "text": "Where can a select-list alias of the same query level not be used?",
+      "options": [
+        "In ORDER BY",
+        "In an outer query that reads this SELECT as a subquery",
+        "In a comment next to the query",
+        "In WHERE at the same level"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3309,
+      "type": "text",
+      "text": "What is required of a bare column in SELECT when GROUP BY is present?",
+      "options": [
+        "It is in the GROUP BY or inside an aggregate",
+        "It only needs the same type as a grouped column",
+        "It can be selected when it has an index",
+        "PostgreSQL adds it to the GROUP BY"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3310,
+      "type": "text",
+      "text": "What does DELETE FROM t without WHERE do?",
+      "options": [
+        "Deletes one arbitrary row",
+        "Deletes every row of the table",
+        "Drops the table and its schema",
+        "Deletes nothing and fails with an error"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3311,
+      "type": "text",
+      "text": "How does an empty string differ from NULL?",
+      "options": [
+        "They are the same value",
+        "An empty string equals NULL with =",
+        "An empty string is a zero-length value, NULL is a missing value",
+        "NULL is stored as an empty string"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3312,
+      "type": "text",
+      "text": "What is the value of 'a' || NULL?",
+      "options": [
+        "The string a",
+        "The string aNULL",
+        "An empty string",
+        "NULL"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3313,
+      "type": "text",
+      "text": "What do the two sides of UNION need?",
+      "options": [
+        "The same number of columns and compatible types",
+        "The same column names",
+        "Its own ORDER BY on each side",
+        "A shared primary key"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3314,
+      "type": "text",
+      "text": "What does LIMIT 10 return when there is no ORDER BY?",
+      "options": [
+        "The first 10 rows in insert order",
+        "10 rows, with no promise of which ones",
+        "The 10 rows with the smallest first column",
+        "An error: LIMIT without ORDER BY is forbidden"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3315,
+      "type": "text",
+      "text": "Which bounds are included by n BETWEEN 2 AND 4?",
+      "options": [
+        "Only values strictly between 2 and 4",
+        "Only 2",
+        "Both 2 and 4",
+        "Only 4"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3316,
+      "type": "text",
+      "text": "What does a nullable column get when INSERT omits it and it has no DEFAULT?",
+      "options": [
+        "0",
+        "An empty string",
+        "The primary key value",
+        "NULL"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3317,
+      "type": "boolean",
+      "text": "The comparison col = NULL keeps rows whose col is NULL.",
+      "correct": false
+    },
+    {
+      "id": 3318,
+      "type": "boolean",
+      "text": "FALSE AND NULL is NULL.",
+      "correct": false
+    },
+    {
+      "id": 3319,
+      "type": "boolean",
+      "text": "TRUE OR NULL is TRUE.",
+      "correct": true
+    },
+    {
+      "id": 3320,
+      "type": "boolean",
+      "text": "A CASE without ELSE returns NULL when no WHEN matches.",
+      "correct": true
+    },
+    {
+      "id": 3321,
+      "type": "boolean",
+      "text": "In a LIKE pattern, _ matches exactly one character.",
+      "correct": true
+    },
+    {
+      "id": 3322,
+      "type": "boolean",
+      "text": "UPDATE without WHERE changes only the first row.",
+      "correct": false
+    },
+    {
+      "id": 3323,
+      "type": "boolean",
+      "text": "count(*) of an empty table is NULL.",
+      "correct": false
+    },
+    {
+      "id": 3324,
+      "type": "boolean",
+      "text": "n BETWEEN 5 AND 2 covers 2, 3, 4, and 5.",
+      "correct": false
+    },
+    {
+      "id": 3325,
+      "type": "boolean",
+      "text": "GROUP BY guarantees that groups come out sorted.",
+      "correct": false
+    },
+    {
+      "id": 3326,
+      "type": "boolean",
+      "text": "count(DISTINCT col) counts NULL as a distinct value.",
+      "correct": false
+    },
+    {
+      "id": 3327,
+      "type": "boolean",
+      "text": "A select-list alias can be used in ORDER BY.",
+      "correct": true
+    },
+    {
+      "id": 3328,
+      "type": "boolean",
+      "text": "DELETE FROM t WHERE false deletes every row.",
+      "correct": false
+    },
+    {
+      "id": 3329,
+      "type": "recall",
+      "text": "Which predicate tests in WHERE that a value is missing?",
+      "answer": "The IS NULL predicate."
+    },
+    {
+      "id": 3330,
+      "type": "recall",
+      "text": "What appears in the right table’s columns when a left row has no LEFT JOIN match?",
+      "answer": "NULL."
+    },
+    {
+      "id": 3331,
+      "type": "recall",
+      "text": "Which clause filters groups after they have been formed?",
+      "answer": "HAVING."
+    },
+    {
+      "id": 3332,
+      "type": "recall",
+      "text": "What does OFFSET 3 skip?",
+      "answer": "The first 3 rows of the result."
+    },
+    {
+      "id": 3333,
+      "type": "recall",
+      "text": "What is 7 % 2?",
+      "answer": "1."
+    },
+    {
+      "id": 3334,
+      "type": "recall",
+      "text": "Which join keeps only matching rows?",
+      "answer": "INNER JOIN, also written as JOIN."
+    },
+    {
+      "id": 3335,
+      "type": "recall",
+      "text": "How do single quotes differ from double quotes?",
+      "answer": "Single quotes are a string literal, double quotes are an identifier."
+    },
+    {
+      "id": 3336,
+      "type": "recall",
+      "text": "What does PostgreSQL do to an unquoted identifier?",
+      "answer": "It folds it to lowercase."
+    },
+    {
+      "id": 3337,
+      "type": "recall",
+      "text": "What is 1 + NULL?",
+      "answer": "NULL."
+    },
+    {
+      "id": 3338,
+      "type": "recall",
+      "text": "What does greatest(1, NULL, 3) return?",
+      "answer": "NULL. If any argument is NULL, the result is NULL."
+    },
+    {
+      "id": 3339,
+      "type": "recall",
+      "text": "How many rows does SELECT 1 without FROM return?",
+      "answer": "One row."
+    },
+    {
+      "id": 3340,
+      "type": "recall",
+      "text": "Is AS required before a column alias?",
+      "answer": "No. AS is optional."
+    }
+  ]
+}

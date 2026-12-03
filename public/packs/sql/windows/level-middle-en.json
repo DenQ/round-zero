@@ -1,0 +1,408 @@
+{
+  "stack": "sql",
+  "topic": "windows",
+  "level": "middle",
+  "locale": "en",
+  "questions": [
+    {
+      "id": 3941,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT s FROM (\n  SELECT id, sum(n) OVER (ORDER BY id ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) AS s\n  FROM (VALUES (1, 10), (2, 20), (3, 30)) v(id, n)\n) t WHERE id = 3;",
+      "options": [
+        "50",
+        "30",
+        "60",
+        "20"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3942,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT s FROM (\n  SELECT n, sum(n) OVER (ORDER BY n) AS s\n  FROM (VALUES (1), (2), (2)) v(n)\n) t WHERE n = 2 LIMIT 1;",
+      "options": [
+        "2",
+        "5",
+        "4",
+        "1"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3943,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT x FROM (\n  SELECT id, lag(n) OVER (ORDER BY id) AS x\n  FROM (VALUES (1, 10), (2, 20), (3, 40)) v(id, n)\n) t WHERE id = 3;",
+      "options": [
+        "40",
+        "10",
+        "20",
+        "NULL"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3944,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT x FROM (\n  SELECT id, lead(n) OVER (ORDER BY id) AS x\n  FROM (VALUES (1, 10), (2, 20), (3, 40)) v(id, n)\n) t WHERE id = 1;",
+      "options": [
+        "10",
+        "40",
+        "NULL",
+        "20"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3945,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT x FROM (\n  SELECT id, lag(n, 1, 0) OVER (ORDER BY id) AS x\n  FROM (VALUES (1, 10), (2, 20)) v(id, n)\n) t WHERE id = 1;",
+      "options": [
+        "0",
+        "10",
+        "NULL",
+        "20"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3946,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT x FROM (\n  SELECT id, first_value(n) OVER (ORDER BY id) AS x\n  FROM (VALUES (1, 10), (2, 20), (3, 40)) v(id, n)\n) t WHERE id = 3;",
+      "options": [
+        "40",
+        "10",
+        "20",
+        "3"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3947,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT x FROM (\n  SELECT id, nth_value(n, 2) OVER (ORDER BY id) AS x\n  FROM (VALUES (1, 10), (2, 20), (3, 40)) v(id, n)\n) t WHERE id = 3;",
+      "options": [
+        "10",
+        "40",
+        "20",
+        "NULL"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3948,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT x FROM (\n  SELECT id, nth_value(n, 2) OVER (ORDER BY id) AS x\n  FROM (VALUES (1, 10), (2, 20), (3, 40)) v(id, n)\n) t WHERE id = 1;",
+      "options": [
+        "10",
+        "20",
+        "2",
+        "NULL"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3949,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT max(bucket) FROM (\n  SELECT ntile(2) OVER (ORDER BY n) AS bucket\n  FROM (VALUES (1), (2), (3), (4)) v(n)\n) t;",
+      "options": [
+        "2",
+        "4",
+        "1",
+        "0"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3950,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT s FROM (\n  SELECT n, sum(n) OVER w AS s\n  FROM (VALUES (1), (2), (3)) v(n)\n  WINDOW w AS (ORDER BY n)\n) t ORDER BY n DESC LIMIT 1;",
+      "options": [
+        "3",
+        "6",
+        "1",
+        "5"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3951,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT x FROM (\n  SELECT id, lag(n, 2) OVER (ORDER BY id) AS x\n  FROM (VALUES (1, 10), (2, 20), (3, 40)) v(id, n)\n) t WHERE id = 3;",
+      "options": [
+        "20",
+        "40",
+        "10",
+        "NULL"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3952,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT x FROM (\n  SELECT id, last_value(n) OVER (ORDER BY id) AS x\n  FROM (VALUES (1, 10), (2, 20), (3, 40)) v(id, n)\n) t WHERE id = 1;",
+      "options": [
+        "40",
+        "20",
+        "NULL",
+        "10"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3953,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT x FROM (\n  SELECT id, last_value(n) OVER (\n    ORDER BY id ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING\n  ) AS x\n  FROM (VALUES (1, 10), (2, 20), (3, 40)) v(id, n)\n) t WHERE id = 1;",
+      "options": [
+        "40",
+        "10",
+        "20",
+        "NULL"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3954,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT s FROM (\n  SELECT n, sum(n) OVER (ORDER BY n ROWS BETWEEN CURRENT ROW AND CURRENT ROW) AS s\n  FROM (VALUES (1), (2), (3)) v(n)\n) t WHERE n = 2;",
+      "options": [
+        "6",
+        "2",
+        "3",
+        "1"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3955,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM (\n  SELECT ntile(3) OVER (ORDER BY n) AS bucket\n  FROM (VALUES (1), (2), (3), (4), (5), (6)) v(n)\n) t WHERE bucket = 1;",
+      "options": [
+        "3",
+        "1",
+        "2",
+        "6"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3956,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM (\n  SELECT lag(n) OVER (ORDER BY n) AS prev\n  FROM (VALUES (1), (2), (3)) v(n)\n) t WHERE prev IS NOT NULL;",
+      "options": [
+        "3",
+        "1",
+        "0",
+        "2"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3957,
+      "type": "text",
+      "text": "What frame does a window with ORDER BY use when the frame is omitted?",
+      "options": [
+        "From the start of the partition to the current row, RANGE, and equal ORDER BY values are peers",
+        "Only the current row",
+        "The whole table, including rows after the current one",
+        "A frame without an explicit clause is forbidden"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3958,
+      "type": "text",
+      "text": "How does ROWS differ from RANGE?",
+      "options": [
+        "They do not differ",
+        "ROWS counts physical rows, RANGE gathers peers with the same ORDER BY value",
+        "RANGE counts rows, ROWS compares values",
+        "ROWS cannot be combined with ORDER BY"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3959,
+      "type": "text",
+      "text": "Why is last_value(n) OVER (ORDER BY id) on the first row not the last row of the partition?",
+      "options": [
+        "last_value is always NULL",
+        "last_value is forbidden with ORDER BY",
+        "The default frame ends at the current row, so the “last” value is that row",
+        "The first row is not part of the window"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3960,
+      "type": "text",
+      "text": "What does a named WINDOW do?",
+      "options": [
+        "It materializes the table",
+        "It replaces PARTITION BY with GROUP BY",
+        "It computes the window twice with different frames",
+        "It names a window definition so several functions can reuse it"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3961,
+      "type": "text",
+      "text": "What does lag return on the first row when no default is given?",
+      "options": [
+        "NULL",
+        "0",
+        "The current row’s value",
+        "An error"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3962,
+      "type": "text",
+      "text": "How does ntile(k) split rows?",
+      "options": [
+        "It puts every row in bucket 1",
+        "Into k buckets as even as possible, in ORDER BY order",
+        "One row per bucket, and drops the rest",
+        "At random"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3963,
+      "type": "text",
+      "text": "When is nth_value(n, 2) NULL on the current row?",
+      "options": [
+        "Never",
+        "Only when the whole table has one row",
+        "When that row’s frame does not contain a second position",
+        "When any window in the query omits ORDER BY"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3964,
+      "type": "text",
+      "text": "Which lag argument says how many rows back to look?",
+      "options": [
+        "The first",
+        "The fourth",
+        "There is none. lag always takes the previous row",
+        "The second. The third is the value when that row does not exist"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3965,
+      "type": "boolean",
+      "text": "The default frame of ORDER BY includes RANGE peers, not a single physical row.",
+      "correct": true
+    },
+    {
+      "id": 3966,
+      "type": "boolean",
+      "text": "ROWS BETWEEN 1 PRECEDING AND CURRENT ROW includes every tied value.",
+      "correct": false
+    },
+    {
+      "id": 3967,
+      "type": "boolean",
+      "text": "last_value without extending the frame to the end of the partition returns the first row itself.",
+      "correct": true
+    },
+    {
+      "id": 3968,
+      "type": "boolean",
+      "text": "lag without a third argument returns 0 on the first row.",
+      "correct": false
+    },
+    {
+      "id": 3969,
+      "type": "boolean",
+      "text": "A named window can be passed to several functions in one SELECT.",
+      "correct": true
+    },
+    {
+      "id": 3970,
+      "type": "boolean",
+      "text": "ntile(2) on four rows can return bucket number 3.",
+      "correct": false
+    },
+    {
+      "id": 3971,
+      "type": "boolean",
+      "text": "lead looks at the next row in window order.",
+      "correct": true
+    },
+    {
+      "id": 3972,
+      "type": "boolean",
+      "text": "nth_value counts positions from zero.",
+      "correct": false
+    },
+    {
+      "id": 3973,
+      "type": "recall",
+      "text": "Which frame does sum(n) OVER (ORDER BY n) imply?",
+      "answer": "RANGE from the start of the partition through the current row, including equal n values."
+    },
+    {
+      "id": 3974,
+      "type": "recall",
+      "text": "What does RANGE gather that ROWS does not?",
+      "answer": "ROWS steps by rows. RANGE gathers peers with the same ORDER BY value."
+    },
+    {
+      "id": 3975,
+      "type": "recall",
+      "text": "Why does last_value with only ORDER BY easily miss the end of the partition?",
+      "answer": "The frame ends at the current row."
+    },
+    {
+      "id": 3976,
+      "type": "recall",
+      "text": "What does lag return on the first row with no default?",
+      "answer": "NULL."
+    },
+    {
+      "id": 3977,
+      "type": "recall",
+      "text": "How many buckets does ntile(k) make?",
+      "answer": "k buckets, as even as possible."
+    },
+    {
+      "id": 3978,
+      "type": "recall",
+      "text": "What is the WINDOW w AS (...) clause for?",
+      "answer": "To name a window and reference it from OVER w."
+    },
+    {
+      "id": 3979,
+      "type": "recall",
+      "text": "What three arguments can lag take?",
+      "answer": "The expression, the offset, and a default."
+    },
+    {
+      "id": 3980,
+      "type": "recall",
+      "text": "Which position does nth_value count from?",
+      "answer": "From 1."
+    }
+  ]
+}

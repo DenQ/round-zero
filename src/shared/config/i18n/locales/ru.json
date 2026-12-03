@@ -80,7 +80,7 @@
       "js": "JS",
       "ts": "TS",
       "go": "Go",
-      "sql": "SQL",
+      "sql": "PostgreSQL",
       "nest": "Nest",
       "node": "Node.js",
       "react": "React"
@@ -102,7 +102,11 @@
       "interfaces": "Интерфейсы",
       "defer": "defer",
       "generics": "Дженерики",
-      "errors": "Ошибки"
+      "errors": "Ошибки",
+      "sql": "SQL",
+      "indexes": "Индексы",
+      "transactions": "Транзакции",
+      "windows": "Оконные функции"
     },
     "levels": {
       "junior": "Junior",

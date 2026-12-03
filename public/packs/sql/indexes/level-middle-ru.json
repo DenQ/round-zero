@@ -1,0 +1,808 @@
+{
+  "stack": "sql",
+  "topic": "indexes",
+  "level": "middle",
+  "locale": "ru",
+  "questions": [
+    {
+      "id": 3581,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nCREATE UNIQUE INDEX ON t (n) NULLS NOT DISTINCT;\nINSERT INTO t VALUES (NULL);\nINSERT INTO t VALUES (NULL) ON CONFLICT DO NOTHING;\nSELECT count(*) FROM t;",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "NULL"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3582,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (id int, n int);\nCREATE UNIQUE INDEX ON t (id) INCLUDE (n);\nINSERT INTO t VALUES (1, 10), (2, 10);\nSELECT count(*) FROM t;",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "10"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3583,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (id int, n int);\nCREATE UNIQUE INDEX ON t (id) INCLUDE (n);\nINSERT INTO t VALUES (1, 10);\nINSERT INTO t VALUES (1, 11) ON CONFLICT DO NOTHING;\nSELECT n FROM t;",
+      "options": [
+        "11",
+        "0",
+        "10",
+        "1"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3584,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (id int, n int);\nCREATE INDEX ON t (id) INCLUDE (n);\nSELECT (i.indnkeyatts < i.indnatts)::int\nFROM pg_index i\nJOIN pg_class c ON c.oid = i.indrelid\nWHERE c.relname = 't';",
+      "options": [
+        "0",
+        "2",
+        "NULL",
+        "1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3585,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (id int, n int);\nCREATE INDEX ON t (id) INCLUDE (n);\nSELECT i.indnkeyatts\nFROM pg_index i\nJOIN pg_class c ON c.oid = i.indrelid\nWHERE c.relname = 't';",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3586,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nCREATE INDEX ON t (n DESC);\nSELECT (pg_get_indexdef(i.indexrelid) LIKE '%DESC%')::int\nFROM pg_index i\nJOIN pg_class c ON c.oid = i.indrelid\nWHERE c.relname = 't';",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "NULL"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3587,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nCREATE INDEX ON t (n NULLS FIRST);\nSELECT (pg_get_indexdef(i.indexrelid) LIKE '%NULLS FIRST%')::int\nFROM pg_index i\nJOIN pg_class c ON c.oid = i.indrelid\nWHERE c.relname = 't';",
+      "options": [
+        "0",
+        "2",
+        "1",
+        "NULL"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3588,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (email text);\nCREATE INDEX ON t ((lower(email)));\nSELECT count(*)\nFROM pg_index i\nJOIN pg_class c ON c.oid = i.indrelid\nWHERE c.relname = 't' AND i.indexprs IS NOT NULL;",
+      "options": [
+        "0",
+        "2",
+        "NULL",
+        "1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3589,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nCREATE INDEX ON t (n);\nSELECT count(*)\nFROM pg_index i\nJOIN pg_class c ON c.oid = i.indrelid\nWHERE c.relname = 't' AND i.indexprs IS NOT NULL;",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "NULL"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3590,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nCREATE INDEX ON t (n) WHERE n > 0;\nSELECT count(*)\nFROM pg_index i\nJOIN pg_class c ON c.oid = i.indrelid\nWHERE c.relname = 't' AND i.indpred IS NOT NULL;",
+      "options": [
+        "2",
+        "1",
+        "0",
+        "NULL"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3591,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (a int, b int);\nCREATE INDEX t_ab ON t (a, b);\nCREATE INDEX t_ba ON t (b, a);\nSELECT count(*) FROM pg_indexes WHERE tablename = 't';",
+      "options": [
+        "1",
+        "0",
+        "3",
+        "2"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3592,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (s text);\nCREATE INDEX ON t (s text_pattern_ops);\nSELECT (pg_get_indexdef(i.indexrelid) LIKE '%text_pattern_ops%')::int\nFROM pg_index i\nJOIN pg_class c ON c.oid = i.indrelid\nWHERE c.relname = 't';",
+      "options": [
+        "0",
+        "2",
+        "NULL",
+        "1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3593,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (s text);\nCREATE INDEX ON t (s);\nSELECT o.opcname\nFROM pg_index i\nJOIN pg_class c ON c.oid = i.indrelid\nJOIN pg_opclass o ON o.oid = i.indclass[0]\nWHERE c.relname = 't';",
+      "options": [
+        "text_ops",
+        "text_pattern_ops",
+        "varchar_ops",
+        "text_gist_ops"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3594,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nCREATE INDEX ON t (n);\nSELECT o.opcname\nFROM pg_index i\nJOIN pg_class c ON c.oid = i.indrelid\nJOIN pg_opclass o ON o.oid = i.indclass[0]\nWHERE c.relname = 't';",
+      "options": [
+        "int2_ops",
+        "int4_ops",
+        "int8_ops",
+        "numeric_ops"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3595,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (id int, deleted_at int);\nCREATE UNIQUE INDEX ON t (id) WHERE deleted_at IS NULL;\nINSERT INTO t VALUES (1, 10), (1, 20);\nSELECT count(*) FROM t;",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "10"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3596,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (id int, deleted_at int);\nCREATE UNIQUE INDEX ON t (id) WHERE deleted_at IS NULL;\nINSERT INTO t VALUES (1, NULL);\nINSERT INTO t VALUES (1, NULL) ON CONFLICT DO NOTHING;\nSELECT count(*) FROM t;",
+      "options": [
+        "2",
+        "0",
+        "NULL",
+        "1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3597,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nCREATE UNIQUE INDEX ON t ((coalesce(n, 0)));\nINSERT INTO t VALUES (NULL);\nINSERT INTO t VALUES (0) ON CONFLICT DO NOTHING;\nSELECT count(*) FROM t;",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "NULL"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3598,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nINSERT INTO t VALUES (1), (1);\nCREATE TABLE r (ok int);\nINSERT INTO r VALUES (0);\nDO $$\nBEGIN\n  CREATE UNIQUE INDEX ON t (n);\n  UPDATE r SET ok = 1;\nEXCEPTION WHEN unique_violation THEN\n  UPDATE r SET ok = 2;\nEND $$;\nSELECT ok FROM r;",
+      "options": [
+        "0",
+        "2",
+        "1",
+        "3"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3599,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nCREATE INDEX IF NOT EXISTS t_n ON t (n);\nCREATE INDEX IF NOT EXISTS t_n ON t (n);\nSELECT count(*) FROM pg_indexes WHERE tablename = 't';",
+      "options": [
+        "2",
+        "0",
+        "1",
+        "3"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3600,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nCREATE INDEX ON t (n);\nSELECT ic.relname\nFROM pg_index i\nJOIN pg_class ic ON ic.oid = i.indexrelid\nJOIN pg_class tc ON tc.oid = i.indrelid\nWHERE tc.relname = 't';",
+      "options": [
+        "t_pkey",
+        "t_n_key",
+        "n_idx",
+        "t_n_idx"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3601,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (id int PRIMARY KEY);\nSELECT ic.relname\nFROM pg_index i\nJOIN pg_class ic ON ic.oid = i.indexrelid\nJOIN pg_class tc ON tc.oid = i.indrelid\nWHERE tc.relname = 't';",
+      "options": [
+        "t_pkey",
+        "t_id_idx",
+        "t_id_key",
+        "pkey"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3602,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int UNIQUE);\nSELECT ic.relname\nFROM pg_index i\nJOIN pg_class ic ON ic.oid = i.indexrelid\nJOIN pg_class tc ON tc.oid = i.indrelid\nWHERE tc.relname = 't';",
+      "options": [
+        "t_n_idx",
+        "t_n_key",
+        "t_pkey",
+        "n_key"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3603,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nCREATE TABLE r (ok int);\nINSERT INTO r VALUES (0);\nDO $$\nBEGIN\n  CREATE INDEX ON t (n) WHERE n > random();\n  UPDATE r SET ok = 1;\nEXCEPTION WHEN invalid_object_definition THEN\n  UPDATE r SET ok = 2;\nEND $$;\nSELECT ok FROM r;",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3604,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nCREATE INDEX ON t (n);\nSELECT i.indisvalid::int\nFROM pg_index i\nJOIN pg_class c ON c.oid = i.indrelid\nWHERE c.relname = 't';",
+      "options": [
+        "0",
+        "2",
+        "NULL",
+        "1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3605,
+      "type": "text",
+      "text": "Зачем Bitmap Heap Scan делает Recheck?",
+      "options": [
+        "Страница из битовой карты может содержать лишние строки, их надо проверить снова",
+        "Recheck строит второй индекс",
+        "Recheck нужен только для Seq Scan",
+        "Recheck удаляет индекс после запроса"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3606,
+      "type": "text",
+      "text": "Когда Index Only Scan всё же читает кучу?",
+      "options": [
+        "Всегда: кучу он не пропускает",
+        "Когда карта видимости не доказывает, что строка видна всем",
+        "Только если в индексе нет INCLUDE",
+        "Только на пустой таблице"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3607,
+      "type": "text",
+      "text": "Почему lower(email) = 'a' не берёт обычный индекс по email?",
+      "options": [
+        "B-tree не умеет равенство",
+        "lower() помечен VOLATILE",
+        "В индексе лежат исходные значения, а не lower(email)",
+        "Планировщик запрещает функции в WHERE"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3608,
+      "type": "text",
+      "text": "Во что планировщик может превратить OR двух индексируемых условий?",
+      "options": [
+        "Всегда в Seq Scan",
+        "В Nested Loop без индекса",
+        "В соединение HASH",
+        "В BitmapOr двух битовых карт"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3609,
+      "type": "text",
+      "text": "Какой индекс способен отдать ORDER BY n DESC без отдельной сортировки?",
+      "options": [
+        "Индекс по n DESC с тем же порядком NULL",
+        "Любой индекс по другому столбцу",
+        "Только hash-индекс",
+        "Только частичный индекс без n"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3610,
+      "type": "text",
+      "text": "Почему ORDER BY n DESC NULLS LAST может не совпасть с индексом n DESC?",
+      "options": [
+        "DESC-индекс нельзя читать назад",
+        "У ORDER BY n DESC по умолчанию NULLS FIRST, а здесь явно NULLS LAST",
+        "NULL в индексе не хранится",
+        "NULLS LAST запрещён в PostgreSQL"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3611,
+      "type": "text",
+      "text": "Чем столбец в INCLUDE отличается от ключевого?",
+      "options": [
+        "Он один обеспечивает уникальность",
+        "Он меняет порядок сортировки ключа",
+        "По нему не ищут как по ключу, но его значение можно прочитать из индекса",
+        "Он хранится только в куче"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3612,
+      "type": "text",
+      "text": "Когда запрос может использовать частичный индекс?",
+      "options": [
+        "Всегда, предикат индекса ни на что не влияет",
+        "Только если в запросе нет WHERE",
+        "Только для INSERT",
+        "Когда планировщик может доказать, что строки запроса удовлетворяют предикату индекса"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3613,
+      "type": "text",
+      "text": "При какой доле строк индексный поиск обычно выигрывает у Seq Scan?",
+      "options": [
+        "Когда условие отбирает небольшую долю строк",
+        "Когда условие отбирает почти всю таблицу",
+        "Только когда строк меньше десяти",
+        "Доля строк на выбор не влияет"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3614,
+      "type": "text",
+      "text": "Зачем на text вешают opclass text_pattern_ops?",
+      "options": [
+        "Чтобы индекс стал уникальным",
+        "Чтобы LIKE с известным началом сравнивал байты, а не языковую collation",
+        "Чтобы запретить равенство",
+        "Чтобы индекс хранил только NULL"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3615,
+      "type": "text",
+      "text": "Что будет, если CREATE UNIQUE INDEX застать уже лежащие дубли?",
+      "options": [
+        "Дубли молча удаляются",
+        "Индекс создаётся и помечается невалидным, дубли остаются",
+        "Оператор завершается ошибкой уникальности",
+        "Дубли схлопываются в одну строку"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3616,
+      "type": "text",
+      "text": "Что делает NULLS NOT DISTINCT у уникального индекса?",
+      "options": [
+        "Запрещает любые NULL",
+        "Хранит NULL вне индекса",
+        "Разрешает сколько угодно NULL, как обычный уникальный индекс",
+        "Считает NULL равным NULL, поэтому второй NULL конфликтует"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3617,
+      "type": "boolean",
+      "text": "Index Only Scan никогда не читает кучу.",
+      "correct": false
+    },
+    {
+      "id": 3618,
+      "type": "boolean",
+      "text": "Bitmap Heap Scan может повторно проверить условие строки.",
+      "correct": true
+    },
+    {
+      "id": 3619,
+      "type": "boolean",
+      "text": "Условие lower(email) = 'a' может использовать индекс по выражению lower(email).",
+      "correct": true
+    },
+    {
+      "id": 3620,
+      "type": "boolean",
+      "text": "Индекс (a, b) напрямую обслуживает ORDER BY b, a.",
+      "correct": false
+    },
+    {
+      "id": 3621,
+      "type": "boolean",
+      "text": "NULLS NOT DISTINCT разрешает два NULL в уникальном индексе.",
+      "correct": false
+    },
+    {
+      "id": 3622,
+      "type": "boolean",
+      "text": "Столбец в INCLUDE входит в уникальный ключ.",
+      "correct": false
+    },
+    {
+      "id": 3623,
+      "type": "boolean",
+      "text": "Частичный индекс пригоден, только если запрос подразумевает его предикат.",
+      "correct": true
+    },
+    {
+      "id": 3624,
+      "type": "boolean",
+      "text": "OR двух условий всегда приводит к Seq Scan.",
+      "correct": false
+    },
+    {
+      "id": 3625,
+      "type": "boolean",
+      "text": "В выражении индекса допустима функция без пометки IMMUTABLE.",
+      "correct": false
+    },
+    {
+      "id": 3626,
+      "type": "boolean",
+      "text": "Повторный CREATE INDEX IF NOT EXISTS с тем же именем добавляет ещё один индекс.",
+      "correct": false
+    },
+    {
+      "id": 3627,
+      "type": "boolean",
+      "text": "Индекс первичного ключа таблицы t по умолчанию называется t_pkey.",
+      "correct": true
+    },
+    {
+      "id": 3628,
+      "type": "boolean",
+      "text": "Индекс особенно уместен, когда условие оставляет небольшую долю строк.",
+      "correct": true
+    },
+    {
+      "id": 3629,
+      "type": "recall",
+      "text": "Что такое Recheck в плане?",
+      "answer": "Повторная проверка условия по строке, которую битовая карта могла взять с запасом."
+    },
+    {
+      "id": 3630,
+      "type": "recall",
+      "text": "Какая карта позволяет Index Only Scan не ходить в кучу?",
+      "answer": "Карта видимости, visibility map."
+    },
+    {
+      "id": 3631,
+      "type": "recall",
+      "text": "Что добавляет INCLUDE, не делая столбец ключом?",
+      "answer": "Полезную нагрузку, которую можно прочитать из индекса."
+    },
+    {
+      "id": 3632,
+      "type": "recall",
+      "text": "Какой узел плана объединяет две битовые карты для OR?",
+      "answer": "BitmapOr."
+    },
+    {
+      "id": 3633,
+      "type": "recall",
+      "text": "Как называется сохранённый предикат частичного индекса в pg_index?",
+      "answer": "indpred."
+    },
+    {
+      "id": 3634,
+      "type": "recall",
+      "text": "Какой opclass получает столбец int по умолчанию?",
+      "answer": "int4_ops."
+    },
+    {
+      "id": 3635,
+      "type": "recall",
+      "text": "Как по умолчанию называется индекс по столбцу n таблицы t?",
+      "answer": "t_n_idx."
+    },
+    {
+      "id": 3636,
+      "type": "recall",
+      "text": "Как по умолчанию называется индекс ограничения UNIQUE (n) таблицы t?",
+      "answer": "t_n_key."
+    },
+    {
+      "id": 3637,
+      "type": "recall",
+      "text": "Можно ли построить индекс по выражению с volatile-функцией?",
+      "answer": "Нет. Выражение индекса должно быть IMMUTABLE."
+    },
+    {
+      "id": 3638,
+      "type": "recall",
+      "text": "Чем text_pattern_ops полезен для LIKE 'abc%'?",
+      "answer": "Он сравнивает значения как символы, без языковой collation, и такой префикс можно искать по индексу."
+    },
+    {
+      "id": 3639,
+      "type": "recall",
+      "text": "Что сделает уникальный индекс с NULLS NOT DISTINCT при втором NULL?",
+      "answer": "Сочтёт это конфликтом."
+    },
+    {
+      "id": 3640,
+      "type": "recall",
+      "text": "Почему индекс (n DESC) может не обслужить ORDER BY n DESC NULLS LAST?",
+      "answer": "Порядок NULL не совпадает: у DESC по умолчанию NULLS FIRST."
+    },
+    {
+      "id": 3641,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (a int, b int);\nCREATE UNIQUE INDEX ON t ((a + b));\nINSERT INTO t VALUES (1, 2);\nINSERT INTO t VALUES (0, 3) ON CONFLICT DO NOTHING;\nSELECT count(*) FROM t;",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3642,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (id int, a int, b int);\nCREATE INDEX ON t (id) INCLUDE (a, b);\nSELECT i.indnatts\nFROM pg_index i\nJOIN pg_class c ON c.oid = i.indrelid\nWHERE c.relname = 't';",
+      "options": [
+        "1",
+        "3",
+        "2",
+        "0"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3643,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nCREATE INDEX ON t USING brin (n);\nSELECT a.amname\nFROM pg_index i\nJOIN pg_class ic ON ic.oid = i.indexrelid\nJOIN pg_class tc ON tc.oid = i.indrelid\nJOIN pg_am a ON a.oid = ic.relam\nWHERE tc.relname = 't';",
+      "options": [
+        "btree",
+        "hash",
+        "brin",
+        "gin"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3644,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (tags int[]);\nCREATE INDEX ON t USING gin (tags);\nSELECT a.amname\nFROM pg_index i\nJOIN pg_class ic ON ic.oid = i.indexrelid\nJOIN pg_class tc ON tc.oid = i.indrelid\nJOIN pg_am a ON a.oid = ic.relam\nWHERE tc.relname = 't';",
+      "options": [
+        "gist",
+        "btree",
+        "brin",
+        "gin"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3645,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (s text);\nCREATE INDEX ON t (s COLLATE \"C\");\nSELECT (pg_get_indexdef(i.indexrelid) LIKE '%COLLATE%')::int\nFROM pg_index i\nJOIN pg_class c ON c.oid = i.indrelid\nWHERE c.relname = 't';",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "NULL"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3646,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nCREATE INDEX ON t (n);\nSELECT count(*)\nFROM pg_index i\nJOIN pg_class c ON c.oid = i.indrelid\nWHERE c.relname = 't' AND i.indisunique;",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "NULL"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3647,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nCREATE UNIQUE INDEX ON t (n) NULLS DISTINCT;\nINSERT INTO t VALUES (NULL), (NULL);\nSELECT count(*) FROM t;",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "NULL"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3648,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (r int4range);\nCREATE INDEX ON t USING gist (r);\nSELECT a.amname\nFROM pg_index i\nJOIN pg_class ic ON ic.oid = i.indexrelid\nJOIN pg_class tc ON tc.oid = i.indrelid\nJOIN pg_am a ON a.oid = ic.relam\nWHERE tc.relname = 't';",
+      "options": [
+        "gin",
+        "btree",
+        "hash",
+        "gist"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3649,
+      "type": "text",
+      "text": "Для каких таблиц уместен BRIN?",
+      "options": [
+        "Большие и физически упорядоченные по ключу: индекс хранит сводку диапазона блоков",
+        "Любой точечный поиск по первичному ключу",
+        "Только уникальные ключи",
+        "Только массивы"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3650,
+      "type": "text",
+      "text": "Какой поиск обычно обслуживает GIN?",
+      "options": [
+        "Сортировку одного int",
+        "Вхождение элемента в составное значение, например в массив",
+        "Только Seq Scan",
+        "Сравнение двух таблиц целиком"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3651,
+      "type": "text",
+      "text": "Зачем держать оба индекса (a, b) и (b, a)?",
+      "options": [
+        "Это один и тот же индекс под двумя именами",
+        "Второй всегда бесполезен",
+        "У них разные ведущие столбцы, поэтому они обслуживают разные условия",
+        "Один из них автоматически становится уникальным"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3652,
+      "type": "text",
+      "text": "Что сделает уникальный индекс по coalesce(n, 0) со значениями NULL и 0?",
+      "options": [
+        "Разрешит оба",
+        "Удалит 0",
+        "Сохранит только NULL",
+        "Сочтёт их одним ключом"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3653,
+      "type": "boolean",
+      "text": "BRIN хранит указатель на каждую строку так же, как B-tree.",
+      "correct": false
+    },
+    {
+      "id": 3654,
+      "type": "boolean",
+      "text": "GIN — обычный метод доступа для поиска вхождения в массив.",
+      "correct": true
+    },
+    {
+      "id": 3655,
+      "type": "boolean",
+      "text": "Индекс с COLLATE \"C\" сравнивает этот столбец в collation C.",
+      "correct": true
+    },
+    {
+      "id": 3656,
+      "type": "boolean",
+      "text": "Обычный CREATE INDEX помечает индекс как indisunique.",
+      "correct": false
+    },
+    {
+      "id": 3657,
+      "type": "recall",
+      "text": "Что хранит BRIN вместо указателя на каждую строку?",
+      "answer": "Сводку по диапазону блоков, например минимум и максимум."
+    },
+    {
+      "id": 3658,
+      "type": "recall",
+      "text": "Какой метод доступа обычно выбирают для индекса по массиву int[]?",
+      "answer": "GIN."
+    },
+    {
+      "id": 3659,
+      "type": "recall",
+      "text": "Для каких запросов к диапазонам часто берут GiST?",
+      "answer": "Для пересечения и вхождения диапазонов."
+    },
+    {
+      "id": 3660,
+      "type": "recall",
+      "text": "Сколько ключевых столбцов у индекса (id) INCLUDE (a, b)?",
+      "answer": "Один. a и b только полезная нагрузка."
+    }
+  ]
+}

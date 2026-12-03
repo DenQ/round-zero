@@ -1,0 +1,608 @@
+{
+  "stack": "sql",
+  "topic": "indexes",
+  "level": "junior",
+  "locale": "ru",
+  "questions": [
+    {
+      "id": 3521,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nCREATE UNIQUE INDEX ON t (n);\nINSERT INTO t VALUES (NULL), (NULL);\nSELECT count(*) FROM t;",
+      "options": [
+        "2",
+        "1",
+        "0",
+        "NULL"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3522,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nCREATE UNIQUE INDEX ON t (n);\nINSERT INTO t VALUES (1);\nINSERT INTO t VALUES (1) ON CONFLICT DO NOTHING;\nSELECT count(*) FROM t;",
+      "options": [
+        "2",
+        "1",
+        "0",
+        "NULL"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3523,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (id int PRIMARY KEY);\nINSERT INTO t VALUES (1);\nINSERT INTO t VALUES (1) ON CONFLICT DO NOTHING;\nSELECT count(*) FROM t;",
+      "options": [
+        "0",
+        "2",
+        "1",
+        "NULL"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3524,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (id int PRIMARY KEY);\nCREATE TABLE r (ok int);\nINSERT INTO r VALUES (0);\nDO $$\nBEGIN\n  INSERT INTO t VALUES (NULL);\n  UPDATE r SET ok = 1;\nEXCEPTION WHEN not_null_violation THEN\n  UPDATE r SET ok = 2;\nEND $$;\nSELECT ok FROM r;",
+      "options": [
+        "0",
+        "1",
+        "NULL",
+        "2"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3525,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (id int PRIMARY KEY);\nSELECT count(*) FROM pg_index i\nJOIN pg_class c ON c.oid = i.indrelid\nWHERE c.relname = 't' AND i.indisprimary;",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "3"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3526,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (id int PRIMARY KEY, n int);\nCREATE INDEX ON t (n);\nSELECT count(*) FROM pg_indexes WHERE tablename = 't';",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3527,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (id int PRIMARY KEY);\nCREATE INDEX extra ON t (id);\nDROP INDEX extra;\nSELECT count(*) FROM pg_index i\nJOIN pg_class c ON c.oid = i.indrelid\nWHERE c.relname = 't';",
+      "options": [
+        "0",
+        "2",
+        "1",
+        "3"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3528,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (a int, b int);\nCREATE UNIQUE INDEX ON t (a, b);\nINSERT INTO t VALUES (1, 2), (2, 1);\nSELECT count(*) FROM t;",
+      "options": [
+        "1",
+        "0",
+        "4",
+        "2"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3529,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (a int, b int);\nCREATE UNIQUE INDEX ON t (a, b);\nINSERT INTO t VALUES (1, 2);\nINSERT INTO t VALUES (1, 2) ON CONFLICT DO NOTHING;\nSELECT count(*) FROM t;",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "4"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3530,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (id int, active int);\nCREATE UNIQUE INDEX ON t (id) WHERE active = 1;\nINSERT INTO t VALUES (1, 0), (1, 0);\nSELECT count(*) FROM t;",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3531,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (id int, active int);\nCREATE UNIQUE INDEX ON t (id) WHERE active = 1;\nINSERT INTO t VALUES (1, 1);\nINSERT INTO t VALUES (1, 1) ON CONFLICT DO NOTHING;\nSELECT count(*) FROM t;",
+      "options": [
+        "2",
+        "0",
+        "1",
+        "3"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3532,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (id int, active int);\nCREATE UNIQUE INDEX ON t (id) WHERE active = 1;\nINSERT INTO t VALUES (1, 1), (1, 0);\nSELECT count(*) FROM t;",
+      "options": [
+        "1",
+        "0",
+        "3",
+        "2"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3533,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (email text);\nCREATE UNIQUE INDEX ON t ((lower(email)));\nINSERT INTO t VALUES ('A@x');\nINSERT INTO t VALUES ('a@x') ON CONFLICT DO NOTHING;\nSELECT count(*) FROM t;",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "NULL"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3534,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (email text);\nCREATE UNIQUE INDEX ON t ((lower(email)));\nINSERT INTO t VALUES ('A@x'), ('B@x');\nSELECT count(*) FROM t;",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3535,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (email text);\nCREATE UNIQUE INDEX ON t ((lower(email)));\nINSERT INTO t VALUES (NULL), (NULL);\nSELECT count(*) FROM t;",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "NULL"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3536,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nCREATE INDEX ON t (n);\nINSERT INTO t VALUES (1), (1);\nSELECT count(*) FROM t;",
+      "options": [
+        "0",
+        "1",
+        "NULL",
+        "2"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3537,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (email text);\nCREATE INDEX ON t ((lower(email)));\nINSERT INTO t VALUES ('A@x');\nSELECT count(*) FROM t WHERE email = 'A@x';",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "NULL"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3538,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE p (id int PRIMARY KEY);\nCREATE TABLE c (pid int REFERENCES p (id));\nSELECT count(*) FROM pg_index i\nJOIN pg_class t ON t.oid = i.indrelid\nWHERE t.relname = 'c';",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "3"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3539,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (id int PRIMARY KEY);\nSELECT count(*) FROM pg_constraint\nWHERE contype = 'p' AND conrelid = 't'::regclass;",
+      "options": [
+        "0",
+        "2",
+        "1",
+        "3"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3540,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int UNIQUE);\nSELECT count(*) FROM pg_index i\nJOIN pg_class c ON c.oid = i.indrelid\nWHERE c.relname = 't';",
+      "options": [
+        "0",
+        "2",
+        "3",
+        "1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3541,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (a int, b int);\nCREATE INDEX ON t (a, b);\nSELECT i.indnkeyatts\nFROM pg_index i\nJOIN pg_class c ON c.oid = i.indrelid\nWHERE c.relname = 't';",
+      "options": [
+        "2",
+        "1",
+        "0",
+        "3"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3542,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nCREATE INDEX ON t (n);\nSELECT a.amname\nFROM pg_index i\nJOIN pg_class ic ON ic.oid = i.indexrelid\nJOIN pg_class tc ON tc.oid = i.indrelid\nJOIN pg_am a ON a.oid = ic.relam\nWHERE tc.relname = 't';",
+      "options": [
+        "hash",
+        "btree",
+        "gin",
+        "gist"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3543,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nCREATE INDEX ON t USING hash (n);\nSELECT a.amname\nFROM pg_index i\nJOIN pg_class ic ON ic.oid = i.indexrelid\nJOIN pg_class tc ON tc.oid = i.indrelid\nJOIN pg_am a ON a.oid = ic.relam\nWHERE tc.relname = 't';",
+      "options": [
+        "btree",
+        "gin",
+        "hash",
+        "brin"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3544,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (a int, b int);\nCREATE UNIQUE INDEX ON t (a, b);\nINSERT INTO t VALUES (1, NULL), (1, NULL);\nSELECT count(*) FROM t;",
+      "options": [
+        "1",
+        "0",
+        "NULL",
+        "2"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3545,
+      "type": "text",
+      "text": "Для каких условий обычно полезен B-tree?",
+      "options": [
+        "Равенство и диапазон по порядку ключа",
+        "Любая функция от столбца",
+        "Только полное сканирование таблицы",
+        "Только поиск по середине строки"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3546,
+      "type": "text",
+      "text": "Какой префикс индекса (a, b, c) может обслужить условие?",
+      "options": [
+        "Только столбец b",
+        "a, затем (a, b), затем все три столбца",
+        "Любой один столбец из трёх",
+        "Только столбец c"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3547,
+      "type": "text",
+      "text": "Поможет ли обычный B-tree по столбцу s запросу s LIKE '%cat'?",
+      "options": [
+        "Да, как поиск по диапазону",
+        "Да, если таблица большая",
+        "Нет: ведущий % не даёт начала ключа",
+        "Да, но только для DESC-индекса"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3548,
+      "type": "text",
+      "text": "Почему по маленькой таблице план часто выбирает Seq Scan, хотя индекс есть?",
+      "options": [
+        "Индекс запрещён, пока в таблице меньше миллиона строк",
+        "Seq Scan всегда дешевле индекса",
+        "Индекс на маленькой таблице помечается невалидным",
+        "Чтение всей кучи дешевле, чем прыгать по индексу ради почти всех строк"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3549,
+      "type": "text",
+      "text": "Что делает узел Index Scan?",
+      "options": [
+        "Ищет указатели в индексе и читает эти строки кучи",
+        "Читает таблицу сверху вниз и индекс не открывает",
+        "Хранит копию всей строки вместо таблицы",
+        "Строит индекс заново на время запроса"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3550,
+      "type": "text",
+      "text": "Чем лишний индекс платит на записи?",
+      "options": [
+        "Ничем, пока его не прочитают",
+        "INSERT, UPDATE и DELETE должны обновить и его",
+        "Только SELECT становится медленнее",
+        "Таблица теряет первичный ключ"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3551,
+      "type": "text",
+      "text": "Что обязательно следует из PRIMARY KEY?",
+      "options": [
+        "Только NOT NULL, дубли разрешены",
+        "Только индекс без уникальности",
+        "Уникальность и NOT NULL",
+        "Внешний ключ на эту же таблицу"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3552,
+      "type": "text",
+      "text": "Чем EXPLAIN отличается от EXPLAIN ANALYZE?",
+      "options": [
+        "Это одно и то же",
+        "EXPLAIN выполняет запрос, ANALYZE только рисует план",
+        "Оба меняют строки таблицы",
+        "EXPLAIN показывает план и не выполняет запрос, ANALYZE выполняет"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3553,
+      "type": "text",
+      "text": "Где лежит сама строка таблицы?",
+      "options": [
+        "В куче. Индекс хранит ключ и указатель на строку",
+        "Только внутри индекса",
+        "В файле плана EXPLAIN",
+        "В search_path"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3554,
+      "type": "text",
+      "text": "Блокирует ли обычный CREATE INDEX запись в таблицу на время построения?",
+      "options": [
+        "Нет, запись идёт параллельно без ограничений",
+        "Да",
+        "Только если индекс уникальный",
+        "Только для hash-индекса"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3555,
+      "type": "text",
+      "text": "Что будет со строками таблицы, если удалить вторичный индекс?",
+      "options": [
+        "Строки удаляются вместе с индексом",
+        "Таблица становится пустой, но схема остаётся",
+        "Строки остаются. Пропадает только этот индекс",
+        "Первичный ключ снимается автоматически"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3556,
+      "type": "text",
+      "text": "Создаёт ли PostgreSQL индекс по столбцу, который лишь ссылается внешним ключом?",
+      "options": [
+        "Да, всегда, иначе внешний ключ нельзя создать",
+        "Да, но только hash-индекс",
+        "Да, если столбец NOT NULL",
+        "Нет. Индекс на ссылающейся стороне нужно создать отдельно"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3557,
+      "type": "boolean",
+      "text": "Уникальный индекс запрещает вторую строку с NULL.",
+      "correct": false
+    },
+    {
+      "id": 3558,
+      "type": "boolean",
+      "text": "PRIMARY KEY разрешает NULL.",
+      "correct": false
+    },
+    {
+      "id": 3559,
+      "type": "boolean",
+      "text": "Условие по первым двум столбцам индекса (a, b, c) может использовать этот индекс.",
+      "correct": true
+    },
+    {
+      "id": 3560,
+      "type": "boolean",
+      "text": "s LIKE 'cat%' может использовать обычный B-tree по s.",
+      "correct": true
+    },
+    {
+      "id": 3561,
+      "type": "boolean",
+      "text": "lower(s) = 'a' использует обычный B-tree по столбцу s.",
+      "correct": false
+    },
+    {
+      "id": 3562,
+      "type": "boolean",
+      "text": "Планировщик обязан использовать индекс, если он есть.",
+      "correct": false
+    },
+    {
+      "id": 3563,
+      "type": "boolean",
+      "text": "Обычный CREATE INDEX запрещает повторяющиеся значения.",
+      "correct": false
+    },
+    {
+      "id": 3564,
+      "type": "boolean",
+      "text": "EXPLAIN ANALYZE выполняет запрос.",
+      "correct": true
+    },
+    {
+      "id": 3565,
+      "type": "boolean",
+      "text": "На одном столбце может быть два индекса.",
+      "correct": true
+    },
+    {
+      "id": 3566,
+      "type": "boolean",
+      "text": "Hash-индекс в PostgreSQL обслуживает поиск по равенству, а не диапазон.",
+      "correct": true
+    },
+    {
+      "id": 3567,
+      "type": "boolean",
+      "text": "Удаление индекса удаляет строки таблицы.",
+      "correct": false
+    },
+    {
+      "id": 3568,
+      "type": "boolean",
+      "text": "Составной уникальный ключ (a, b) считает пары (1, NULL) и (1, NULL) конфликтом.",
+      "correct": false
+    },
+    {
+      "id": 3569,
+      "type": "recall",
+      "text": "Что, кроме ключа, хранит обычный B-tree?",
+      "answer": "Указатель на строку кучи."
+    },
+    {
+      "id": 3570,
+      "type": "recall",
+      "text": "Какие два свойства даёт PRIMARY KEY?",
+      "answer": "Уникальность и NOT NULL."
+    },
+    {
+      "id": 3571,
+      "type": "recall",
+      "text": "Как называется узел плана, который читает таблицу целиком?",
+      "answer": "Seq Scan."
+    },
+    {
+      "id": 3572,
+      "type": "recall",
+      "text": "Выполняет ли EXPLAIN без ANALYZE сам запрос?",
+      "answer": "Нет."
+    },
+    {
+      "id": 3573,
+      "type": "recall",
+      "text": "Почему ведущий символ % в LIKE мешает обычному B-tree?",
+      "answer": "У ключа нет известного начала, диапазон по индексу не построить."
+    },
+    {
+      "id": 3574,
+      "type": "recall",
+      "text": "Разрешает ли уникальный индекс несколько NULL?",
+      "answer": "Да. NULL в уникальном ключе не равен другому NULL."
+    },
+    {
+      "id": 3575,
+      "type": "recall",
+      "text": "Какой тип индекса создаёт CREATE INDEX без USING?",
+      "answer": "B-tree."
+    },
+    {
+      "id": 3576,
+      "type": "recall",
+      "text": "Меняет ли индекс по выражению сохранённое значение столбца?",
+      "answer": "Нет. В таблице остаётся исходное значение."
+    },
+    {
+      "id": 3577,
+      "type": "recall",
+      "text": "Сколько индексов PostgreSQL создаёт на столбце, который только ссылается внешним ключом?",
+      "answer": "Ноль."
+    },
+    {
+      "id": 3578,
+      "type": "recall",
+      "text": "Что остаётся в таблице после DROP INDEX вторичного индекса?",
+      "answer": "Строки и остальные ограничения, включая первичный ключ, если его индекс не удаляли."
+    },
+    {
+      "id": 3579,
+      "type": "recall",
+      "text": "Какой префикс составного индекса (a, b) пригоден для условия только по b?",
+      "answer": "Никакой. Без a индекс как префикс не используется."
+    },
+    {
+      "id": 3580,
+      "type": "recall",
+      "text": "Чем частичный уникальный индекс отличается от уникального по всему столбцу?",
+      "answer": "Он запрещает дубли только среди строк, которые попадают под его WHERE."
+    }
+  ]
+}

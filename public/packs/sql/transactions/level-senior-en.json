@@ -1,0 +1,608 @@
+{
+  "stack": "sql",
+  "topic": "transactions",
+  "level": "senior",
+  "locale": "en",
+  "questions": [
+    {
+      "id": 3841,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (id int PRIMARY KEY);\nINSERT INTO t SELECT g FROM generate_series(1, 30) g;\nBEGIN;\nSELECT id FROM t FOR UPDATE;\nSELECT count(*) FROM pg_locks\nWHERE locktype = 'tuple' AND mode = 'ForUpdateLock' AND pid = pg_backend_pid();\nCOMMIT;",
+      "options": [
+        "30",
+        "1",
+        "0",
+        "31"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3842,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (id int PRIMARY KEY);\nINSERT INTO t SELECT g FROM generate_series(1, 30) g;\nBEGIN;\nSELECT id FROM t FOR UPDATE;\nSELECT count(*) FROM pg_locks\nWHERE relation = 't'::regclass AND mode = 'AccessExclusiveLock' AND pid = pg_backend_pid();\nCOMMIT;",
+      "options": [
+        "30",
+        "0",
+        "1",
+        "2"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3843,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT pg_advisory_lock(42);\nSELECT count(*) FROM pg_locks\nWHERE locktype = 'advisory' AND pid = pg_backend_pid() AND objid = 42;",
+      "options": [
+        "0",
+        "42",
+        "1",
+        "2"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3844,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT pg_advisory_lock(42);\nSELECT pg_advisory_unlock(42);\nSELECT count(*) FROM pg_locks\nWHERE locktype = 'advisory' AND pid = pg_backend_pid() AND objid = 42;",
+      "options": [
+        "1",
+        "42",
+        "2",
+        "0"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3845,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT pg_try_advisory_lock(7)::int;",
+      "options": [
+        "1",
+        "0",
+        "7",
+        "NULL"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3846,
+      "type": "code",
+      "language": "sql",
+      "text": "BEGIN;\nSELECT pg_advisory_xact_lock(3);\nSELECT count(*) FROM pg_locks\nWHERE locktype = 'advisory' AND pid = pg_backend_pid() AND objid = 3;\nCOMMIT;",
+      "options": [
+        "0",
+        "1",
+        "3",
+        "2"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3847,
+      "type": "code",
+      "language": "sql",
+      "text": "BEGIN;\nSELECT pg_advisory_xact_lock(3);\nCOMMIT;\nSELECT count(*) FROM pg_locks\nWHERE locktype = 'advisory' AND pid = pg_backend_pid() AND objid = 3;",
+      "options": [
+        "1",
+        "3",
+        "0",
+        "2"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3848,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE p (id int PRIMARY KEY);\nCREATE TABLE c (pid int REFERENCES p (id) DEFERRABLE INITIALLY DEFERRED);\nBEGIN;\nINSERT INTO c VALUES (1);\nINSERT INTO p VALUES (1);\nCOMMIT;\nSELECT count(*) FROM c;",
+      "options": [
+        "0",
+        "2",
+        "NULL",
+        "1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3849,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE p (id int PRIMARY KEY);\nCREATE TABLE c (pid int REFERENCES p (id) DEFERRABLE);\nBEGIN;\nSET CONSTRAINTS ALL DEFERRED;\nINSERT INTO c VALUES (1);\nINSERT INTO p VALUES (1);\nCOMMIT;\nSELECT count(*) FROM c;",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "NULL"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3850,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE a (id int);\nCREATE TABLE b (id int);\nINSERT INTO a VALUES (1);\nCREATE TABLE r (ok int);\nINSERT INTO r VALUES (0);\nDO $$\nBEGIN\n  PERFORM * FROM a LEFT JOIN b ON a.id = b.id FOR UPDATE OF b;\n  UPDATE r SET ok = 1;\nEXCEPTION WHEN feature_not_supported THEN\n  UPDATE r SET ok = 2;\nEND $$;\nSELECT ok FROM r;",
+      "options": [
+        "0",
+        "2",
+        "1",
+        "3"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3851,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nINSERT INTO t VALUES (1);\nSELECT (xmin IS NOT NULL)::int FROM t;",
+      "options": [
+        "0",
+        "NULL",
+        "1",
+        "2"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3852,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nINSERT INTO t VALUES (1);\nSELECT (xmax = 0)::int FROM t;",
+      "options": [
+        "0",
+        "2",
+        "NULL",
+        "1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3853,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nINSERT INTO t VALUES (1);\nUPDATE t SET n = 2;\nSELECT count(*) FROM t;",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3854,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nINSERT INTO t VALUES (1);\nUPDATE t SET n = 2;\nSELECT n FROM t;",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "NULL"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3855,
+      "type": "code",
+      "language": "sql",
+      "text": "BEGIN ISOLATION LEVEL SERIALIZABLE READ ONLY DEFERRABLE;\nSHOW transaction_deferrable;\nCOMMIT;",
+      "options": [
+        "off",
+        "0",
+        "on",
+        "deferrable"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3856,
+      "type": "code",
+      "language": "sql",
+      "text": "SHOW default_transaction_deferrable;",
+      "options": [
+        "on",
+        "1",
+        "deferrable",
+        "off"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3857,
+      "type": "code",
+      "language": "sql",
+      "text": "SHOW idle_in_transaction_session_timeout;",
+      "options": [
+        "0",
+        "1s",
+        "1min",
+        "off"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3858,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT pg_advisory_lock(42);\nSELECT mode FROM pg_locks\nWHERE locktype = 'advisory' AND pid = pg_backend_pid() AND objid = 42;",
+      "options": [
+        "ForUpdateLock",
+        "ExclusiveLock",
+        "AccessShareLock",
+        "ShareLock"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3859,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE p (id int PRIMARY KEY);\nCREATE TABLE c (pid int REFERENCES p (id) DEFERRABLE INITIALLY DEFERRED);\nSELECT condeferred::int\nFROM pg_constraint\nWHERE conrelid = 'c'::regclass AND contype = 'f';",
+      "options": [
+        "0",
+        "2",
+        "1",
+        "NULL"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3860,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE p (id int PRIMARY KEY);\nCREATE TABLE c (pid int REFERENCES p (id) DEFERRABLE);\nSELECT condeferrable::int\nFROM pg_constraint\nWHERE conrelid = 'c'::regclass AND contype = 'f';",
+      "options": [
+        "0",
+        "2",
+        "NULL",
+        "1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3861,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nINSERT INTO t VALUES (1);\nUPDATE t SET n = 2;\nSELECT (xmax = 0)::int FROM t;",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "NULL"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3862,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT pg_try_advisory_lock(7);\nSELECT pg_try_advisory_lock(7)::int;",
+      "options": [
+        "0",
+        "1",
+        "7",
+        "2"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3863,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE a (id int);\nCREATE TABLE b (id int);\nINSERT INTO a VALUES (1);\nINSERT INTO b VALUES (1);\nBEGIN;\nSELECT a.id FROM a JOIN b ON a.id = b.id FOR UPDATE OF a;\nSELECT count(*) FROM pg_locks\nWHERE locktype = 'tuple' AND mode = 'ForUpdateLock' AND pid = pg_backend_pid();\nCOMMIT;",
+      "options": [
+        "0",
+        "2",
+        "1",
+        "NULL"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3864,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE p (id int PRIMARY KEY);\nCREATE TABLE c (pid int REFERENCES p (id) DEFERRABLE INITIALLY IMMEDIATE);\nSELECT condeferred::int\nFROM pg_constraint\nWHERE conrelid = 'c'::regclass AND contype = 'f';",
+      "options": [
+        "1",
+        "2",
+        "NULL",
+        "0"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3865,
+      "type": "text",
+      "text": "How does Repeatable Read differ from Read Committed?",
+      "options": [
+        "The snapshot is taken at the first statement and later SELECTs do not move it",
+        "It allows dirty reads",
+        "Each statement sees a new commit",
+        "It takes no row locks"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3866,
+      "type": "text",
+      "text": "What is write skew?",
+      "options": [
+        "Two inserts of the same key",
+        "Two transactions read an overlapping predicate and each writes so that together they break an invariant both of them held alone",
+        "A ROLLBACK after COMMIT",
+        "A deadlock of two updates of one row"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3867,
+      "type": "text",
+      "text": "Which level catches write skew?",
+      "options": [
+        "Read Committed",
+        "Repeatable Read",
+        "Serializable",
+        "Read Uncommitted"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3868,
+      "type": "text",
+      "text": "What does SQLSTATE 40001 mean?",
+      "options": [
+        "A deadlock",
+        "A unique violation",
+        "The transaction is aborted because of an earlier error",
+        "Serialization failed. The transaction has to be retried"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3869,
+      "type": "text",
+      "text": "Does a reader block a writer in PostgreSQL?",
+      "options": [
+        "No. The reader looks at an old row version, and the writer creates a new one",
+        "Yes. Every SELECT takes an ExclusiveLock",
+        "Yes, but only in Read Committed",
+        "Yes, until the reader commits"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3870,
+      "type": "text",
+      "text": "Where do dead row versions come from?",
+      "options": [
+        "From a BRIN index",
+        "From UPDATE and DELETE: the old version stays until VACUUM removes it",
+        "From SELECT",
+        "From a released SAVEPOINT"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3871,
+      "type": "text",
+      "text": "What is the danger of idle in transaction?",
+      "options": [
+        "It aborts other sessions at once",
+        "It turns WAL off",
+        "It holds a snapshot, so VACUUM cannot remove versions that snapshot can still see",
+        "It puts the database into recovery"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3872,
+      "type": "text",
+      "text": "Does PostgreSQL escalate row locks into a table lock?",
+      "options": [
+        "Yes, after 100 rows",
+        "Yes, after deadlock_timeout",
+        "Yes, in Serializable",
+        "No. A thousand FOR UPDATE locks stay row locks"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3873,
+      "type": "text",
+      "text": "How does pg_advisory_xact_lock differ from pg_advisory_lock?",
+      "options": [
+        "The transaction-scoped lock ends with the transaction. The session lock stays until it is unlocked or the session ends",
+        "Both are released at COMMIT",
+        "A session lock cannot be taken twice",
+        "The transaction lock shows up as a table row"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3874,
+      "type": "text",
+      "text": "Why is FOR UPDATE OF b illegal on the outer side of a LEFT JOIN?",
+      "options": [
+        "An outer join is forbidden inside a transaction",
+        "The right side may have no row, so there is nothing to lock",
+        "FOR UPDATE works with only one table in FROM",
+        "b has to be a temporary table"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3875,
+      "type": "text",
+      "text": "When is a DEFERRABLE INITIALLY DEFERRED constraint checked?",
+      "options": [
+        "Before every statement",
+        "At INSERT time, even inside a transaction",
+        "At the end of the transaction",
+        "Only during VACUUM"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3876,
+      "type": "text",
+      "text": "What should an application do on 40001?",
+      "options": [
+        "Treat the transaction as successful",
+        "Retry the same UPDATE without a new transaction",
+        "Turn Serializable off forever",
+        "Roll back and retry the whole transaction"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3877,
+      "type": "boolean",
+      "text": "Repeatable Read sees someone else’s COMMIT in the next SELECT of the same transaction.",
+      "correct": false
+    },
+    {
+      "id": 3878,
+      "type": "boolean",
+      "text": "Serializable can abort a transaction with 40001 even when the rows did not deadlock.",
+      "correct": true
+    },
+    {
+      "id": 3879,
+      "type": "boolean",
+      "text": "A plain SELECT blocks an UPDATE of the same row.",
+      "correct": false
+    },
+    {
+      "id": 3880,
+      "type": "boolean",
+      "text": "VACUUM is needed because UPDATE leaves the old row version behind.",
+      "correct": true
+    },
+    {
+      "id": 3881,
+      "type": "boolean",
+      "text": "idle in transaction releases its snapshot while the session is idle.",
+      "correct": false
+    },
+    {
+      "id": 3882,
+      "type": "boolean",
+      "text": "PostgreSQL turns many row locks into one table lock.",
+      "correct": false
+    },
+    {
+      "id": 3883,
+      "type": "boolean",
+      "text": "pg_advisory_xact_lock is released on both COMMIT and ROLLBACK.",
+      "correct": true
+    },
+    {
+      "id": 3884,
+      "type": "boolean",
+      "text": "FOR UPDATE can target the nullable side of an outer join.",
+      "correct": false
+    },
+    {
+      "id": 3885,
+      "type": "boolean",
+      "text": "A DEFERRABLE INITIALLY DEFERRED constraint may be violated in the middle of a transaction if it holds again at COMMIT.",
+      "correct": true
+    },
+    {
+      "id": 3886,
+      "type": "boolean",
+      "text": "Retrying 40001 means continuing the remaining statements in the same transaction.",
+      "correct": false
+    },
+    {
+      "id": 3887,
+      "type": "boolean",
+      "text": "A live row that was not deleted has xmax 0.",
+      "correct": true
+    },
+    {
+      "id": 3888,
+      "type": "boolean",
+      "text": "Every foreign key is deferred by default.",
+      "correct": false
+    },
+    {
+      "id": 3889,
+      "type": "recall",
+      "text": "What SQLSTATE does a serialization failure use?",
+      "answer": "40001."
+    },
+    {
+      "id": 3890,
+      "type": "recall",
+      "text": "Which isolation level is required to catch write skew?",
+      "answer": "Serializable."
+    },
+    {
+      "id": 3891,
+      "type": "recall",
+      "text": "Does a reader block a writer?",
+      "answer": "No. MVCC gives the reader an old version."
+    },
+    {
+      "id": 3892,
+      "type": "recall",
+      "text": "Who removes dead row versions?",
+      "answer": "VACUUM."
+    },
+    {
+      "id": 3893,
+      "type": "recall",
+      "text": "What does idle in transaction hold?",
+      "answer": "The transaction snapshot, so VACUUM cannot clean versions that snapshot can still see."
+    },
+    {
+      "id": 3894,
+      "type": "recall",
+      "text": "Does PostgreSQL escalate row locks?",
+      "answer": "No."
+    },
+    {
+      "id": 3895,
+      "type": "recall",
+      "text": "When is pg_advisory_xact_lock released?",
+      "answer": "At the end of the transaction."
+    },
+    {
+      "id": 3896,
+      "type": "recall",
+      "text": "When is pg_advisory_lock released if you never unlock it?",
+      "answer": "When the session ends."
+    },
+    {
+      "id": 3897,
+      "type": "recall",
+      "text": "Why is FOR UPDATE OF the outer side of an OUTER JOIN forbidden?",
+      "answer": "Some rows of that side have no match, so there is nothing to lock."
+    },
+    {
+      "id": 3898,
+      "type": "recall",
+      "text": "When is an INITIALLY DEFERRED constraint checked?",
+      "answer": "At the end of the transaction."
+    },
+    {
+      "id": 3899,
+      "type": "recall",
+      "text": "What should an application do after 40001?",
+      "answer": "Retry the transaction from the start."
+    },
+    {
+      "id": 3900,
+      "type": "recall",
+      "text": "What does a row’s xmin store?",
+      "answer": "The id of the transaction that created the row."
+    }
+  ]
+}

@@ -1,0 +1,608 @@
+{
+  "stack": "sql",
+  "topic": "transactions",
+  "level": "junior",
+  "locale": "en",
+  "questions": [
+    {
+      "id": 3721,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nBEGIN;\nINSERT INTO t VALUES (1);\nROLLBACK;\nSELECT count(*) FROM t;",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "NULL"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3722,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nBEGIN;\nINSERT INTO t VALUES (1), (2);\nCOMMIT;\nSELECT count(*) FROM t;",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3723,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nINSERT INTO t VALUES (1);\nBEGIN;\nUPDATE t SET n = 9;\nROLLBACK;\nSELECT n FROM t;",
+      "options": [
+        "9",
+        "0",
+        "1",
+        "NULL"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3724,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nBEGIN;\nINSERT INTO t VALUES (1);\nCOMMIT;\nBEGIN;\nINSERT INTO t VALUES (2);\nROLLBACK;\nSELECT sum(n) FROM t;",
+      "options": [
+        "3",
+        "2",
+        "0",
+        "1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3725,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nINSERT INTO t VALUES (1);\nBEGIN;\nDROP TABLE t;\nROLLBACK;\nSELECT count(*) FROM t;",
+      "options": [
+        "1",
+        "0",
+        "NULL",
+        "2"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3726,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nINSERT INTO t VALUES (1), (2);\nBEGIN;\nTRUNCATE t;\nROLLBACK;\nSELECT count(*) FROM t;",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "NULL"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3727,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE SEQUENCE s;\nBEGIN;\nSELECT nextval('s');\nROLLBACK;\nSELECT nextval('s');",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "3"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3728,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int CHECK (n > 0));\nDO $$\nBEGIN\n  INSERT INTO t VALUES (1), (-1);\nEXCEPTION WHEN check_violation THEN\n  NULL;\nEND $$;\nSELECT count(*) FROM t;",
+      "options": [
+        "1",
+        "2",
+        "-1",
+        "0"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3729,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nINSERT INTO t VALUES (1), (2);\nBEGIN;\nDELETE FROM t;\nCOMMIT;\nSELECT count(*) FROM t;",
+      "options": [
+        "0",
+        "2",
+        "1",
+        "NULL"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3730,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nBEGIN;\nINSERT INTO t VALUES (4);\nSELECT n FROM t;\nCOMMIT;",
+      "options": [
+        "0",
+        "4",
+        "1",
+        "NULL"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3731,
+      "type": "code",
+      "language": "sql",
+      "text": "BEGIN;\nCREATE TEMP TABLE t (n int) ON COMMIT DROP;\nINSERT INTO t VALUES (1);\nCOMMIT;\nSELECT count(*) FROM pg_class WHERE relname = 't';",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "NULL"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3732,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TEMP TABLE t (n int) ON COMMIT DELETE ROWS;\nBEGIN;\nINSERT INTO t VALUES (1), (2);\nCOMMIT;\nSELECT count(*) FROM t;",
+      "options": [
+        "2",
+        "1",
+        "NULL",
+        "0"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3733,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nBEGIN;\nINSERT INTO t VALUES (1);\nROLLBACK;\nINSERT INTO t VALUES (3);\nSELECT n FROM t;",
+      "options": [
+        "3",
+        "1",
+        "0",
+        "4"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3734,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE p (id int PRIMARY KEY);\nCREATE TABLE c (pid int REFERENCES p (id));\nCREATE TABLE r (ok int);\nINSERT INTO r VALUES (0);\nDO $$\nBEGIN\n  INSERT INTO c VALUES (1);\n  UPDATE r SET ok = 1;\nEXCEPTION WHEN foreign_key_violation THEN\n  UPDATE r SET ok = 2;\nEND $$;\nSELECT ok FROM r;",
+      "options": [
+        "0",
+        "2",
+        "1",
+        "3"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3735,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE p (id int PRIMARY KEY);\nCREATE TABLE c (pid int REFERENCES p (id));\nBEGIN;\nINSERT INTO p VALUES (1);\nINSERT INTO c VALUES (1);\nCOMMIT;\nSELECT count(*) FROM c;",
+      "options": [
+        "0",
+        "2",
+        "1",
+        "NULL"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3736,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nBEGIN;\nLOCK TABLE t IN ACCESS SHARE MODE;\nSELECT CASE WHEN count(*) >= 1 THEN 1 ELSE 0 END\nFROM pg_locks\nWHERE relation = 't'::regclass\n  AND mode = 'AccessShareLock'\n  AND pid = pg_backend_pid();\nCOMMIT;",
+      "options": [
+        "0",
+        "2",
+        "NULL",
+        "1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3737,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nBEGIN;\nLOCK TABLE t IN ACCESS SHARE MODE;\nCOMMIT;\nSELECT CASE WHEN count(*) >= 1 THEN 1 ELSE 0 END\nFROM pg_locks\nWHERE relation = 't'::regclass\n  AND mode = 'AccessShareLock'\n  AND pid = pg_backend_pid();",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "NULL"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3738,
+      "type": "code",
+      "language": "sql",
+      "text": "SHOW deadlock_timeout;",
+      "options": [
+        "0",
+        "1s",
+        "1min",
+        "10s"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3739,
+      "type": "code",
+      "language": "sql",
+      "text": "SHOW transaction_read_only;",
+      "options": [
+        "on",
+        "1",
+        "off",
+        "true"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3740,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nINSERT INTO t VALUES (1);\nDO $$\nBEGIN\n  INSERT INTO t VALUES ('x');\nEXCEPTION WHEN invalid_text_representation THEN\n  NULL;\nEND $$;\nSELECT count(*) FROM t;",
+      "options": [
+        "0",
+        "2",
+        "NULL",
+        "1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3741,
+      "type": "code",
+      "language": "sql",
+      "text": "BEGIN;\nSET LOCAL statement_timeout = '1min';\nCOMMIT;\nSHOW statement_timeout;",
+      "options": [
+        "0",
+        "1min",
+        "1s",
+        "NULL"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3742,
+      "type": "code",
+      "language": "sql",
+      "text": "SET statement_timeout = '1min';\nSHOW statement_timeout;",
+      "options": [
+        "0",
+        "1min",
+        "1s",
+        "off"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3743,
+      "type": "code",
+      "language": "sql",
+      "text": "SHOW default_transaction_isolation;",
+      "options": [
+        "serializable",
+        "repeatable read",
+        "read committed",
+        "read uncommitted"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3744,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nBEGIN;\nINSERT INTO t VALUES (8);\nABORT;\nSELECT count(*) FROM t;",
+      "options": [
+        "8",
+        "1",
+        "NULL",
+        "0"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3745,
+      "type": "text",
+      "text": "What does atomicity of a transaction mean?",
+      "options": [
+        "Either all of its changes are kept, or none are",
+        "A transaction always lasts one millisecond",
+        "It sees other transactions’ uncommitted rows",
+        "Only switching the server off can stop it"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3746,
+      "type": "text",
+      "text": "What does durability of a committed transaction mean?",
+      "options": [
+        "The data lives only until the session restarts",
+        "After COMMIT the data survives a process crash",
+        "The next SELECT can undo COMMIT",
+        "The data is written only in the client’s memory"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3747,
+      "type": "text",
+      "text": "What does PostgreSQL do when you never wrote BEGIN?",
+      "options": [
+        "It keeps every statement of the session in one transaction",
+        "It forbids INSERT",
+        "Each statement is its own transaction and commits immediately",
+        "Each statement rolls back"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3748,
+      "type": "text",
+      "text": "Whom does PostgreSQL abort in a deadlock?",
+      "options": [
+        "Both transactions",
+        "Neither: both wait forever",
+        "Only the one that started earlier",
+        "One of them. The other can continue"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3749,
+      "type": "text",
+      "text": "What does consistency check at COMMIT?",
+      "options": [
+        "Constraints that must hold by the end of the transaction",
+        "Only row order",
+        "Only that an index exists",
+        "Only superuser rights"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3750,
+      "type": "text",
+      "text": "What is isolation about, before naming a level?",
+      "options": [
+        "It speeds up every SELECT",
+        "It stops concurrent transactions from seeing each other’s work half-done",
+        "It turns WAL off",
+        "It makes every query read-only"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3751,
+      "type": "text",
+      "text": "How long does a LOCK TABLE lock last?",
+      "options": [
+        "Until the end of the statement, even inside an explicit transaction",
+        "One millisecond",
+        "Until the end of the transaction",
+        "Until VACUUM"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3752,
+      "type": "text",
+      "text": "Does a sequence nextval roll back?",
+      "options": [
+        "Yes, together with the INSERT",
+        "Yes, but only on ROLLBACK TO SAVEPOINT",
+        "Yes, when the sequence is OWNED BY a column",
+        "No. The value is already consumed"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3753,
+      "type": "text",
+      "text": "Does DROP TABLE take part in a PostgreSQL transaction?",
+      "options": [
+        "Yes. ROLLBACK brings the table back",
+        "No. DROP always commits immediately",
+        "Only when the table is empty",
+        "Only in repeatable read"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3754,
+      "type": "text",
+      "text": "Can TRUNCATE be rolled back?",
+      "options": [
+        "No, TRUNCATE is always autocommit",
+        "Yes",
+        "Only when the table has no index",
+        "Only TRUNCATE ... CASCADE"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3755,
+      "type": "text",
+      "text": "What happens to SET LOCAL at the end of the transaction?",
+      "options": [
+        "The value becomes permanent for the database",
+        "The value is copied into postgresql.conf",
+        "It stops applying. It lasted only for that transaction",
+        "It turns on for every session"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3756,
+      "type": "text",
+      "text": "What is ABORT equivalent to?",
+      "options": [
+        "COMMIT",
+        "SAVEPOINT",
+        "BEGIN",
+        "ROLLBACK"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3757,
+      "type": "boolean",
+      "text": "Without BEGIN, each successful statement commits on its own.",
+      "correct": true
+    },
+    {
+      "id": 3758,
+      "type": "boolean",
+      "text": "ROLLBACK undoes transactions that were already committed earlier.",
+      "correct": false
+    },
+    {
+      "id": 3759,
+      "type": "boolean",
+      "text": "In a deadlock PostgreSQL aborts one transaction, not necessarily both.",
+      "correct": true
+    },
+    {
+      "id": 3760,
+      "type": "boolean",
+      "text": "An INSERT that includes a row violating CHECK keeps the other rows of that same INSERT.",
+      "correct": false
+    },
+    {
+      "id": 3761,
+      "type": "boolean",
+      "text": "A temporary table defined ON COMMIT DROP survives COMMIT.",
+      "correct": false
+    },
+    {
+      "id": 3762,
+      "type": "boolean",
+      "text": "ON COMMIT DELETE ROWS clears the temporary table’s rows at COMMIT.",
+      "correct": true
+    },
+    {
+      "id": 3763,
+      "type": "boolean",
+      "text": "Another transaction’s uncommitted row is visible in read committed.",
+      "correct": false
+    },
+    {
+      "id": 3764,
+      "type": "boolean",
+      "text": "LOCK TABLE is held until the end of the transaction.",
+      "correct": true
+    },
+    {
+      "id": 3765,
+      "type": "boolean",
+      "text": "nextval is undone by ROLLBACK.",
+      "correct": false
+    },
+    {
+      "id": 3766,
+      "type": "boolean",
+      "text": "DROP TABLE can be rolled back in PostgreSQL.",
+      "correct": true
+    },
+    {
+      "id": 3767,
+      "type": "boolean",
+      "text": "A session starts read-only by default.",
+      "correct": false
+    },
+    {
+      "id": 3768,
+      "type": "boolean",
+      "text": "SET without LOCAL survives the transaction and stays as a session setting.",
+      "correct": true
+    },
+    {
+      "id": 3769,
+      "type": "recall",
+      "text": "Which four properties make up ACID?",
+      "answer": "Atomicity, consistency, isolation, and durability."
+    },
+    {
+      "id": 3770,
+      "type": "recall",
+      "text": "Which isolation level is the PostgreSQL default?",
+      "answer": "Read committed."
+    },
+    {
+      "id": 3771,
+      "type": "recall",
+      "text": "Which command aborts the current transaction?",
+      "answer": "ROLLBACK. ABORT is a synonym."
+    },
+    {
+      "id": 3772,
+      "type": "recall",
+      "text": "Which command saves the current transaction?",
+      "answer": "COMMIT."
+    },
+    {
+      "id": 3773,
+      "type": "recall",
+      "text": "Can a transaction see its own INSERT that is not committed yet?",
+      "answer": "Yes."
+    },
+    {
+      "id": 3774,
+      "type": "recall",
+      "text": "What does a deadlock do to one of the transactions?",
+      "answer": "Aborts it with an error. The other one can continue."
+    },
+    {
+      "id": 3775,
+      "type": "recall",
+      "text": "What is the default deadlock_timeout?",
+      "answer": "1s."
+    },
+    {
+      "id": 3776,
+      "type": "recall",
+      "text": "Does TRUNCATE roll back?",
+      "answer": "Yes."
+    },
+    {
+      "id": 3777,
+      "type": "recall",
+      "text": "What happens to the rows of a temporary table defined ON COMMIT DELETE ROWS?",
+      "answer": "They are deleted at COMMIT. The table itself stays."
+    },
+    {
+      "id": 3778,
+      "type": "recall",
+      "text": "When is a LOCK TABLE lock released?",
+      "answer": "At the end of the transaction, on COMMIT or ROLLBACK."
+    },
+    {
+      "id": 3779,
+      "type": "recall",
+      "text": "Does a foreign key allow an insert when the parent row was inserted in the same transaction and is not committed yet?",
+      "answer": "Yes. The transaction sees its own rows."
+    },
+    {
+      "id": 3780,
+      "type": "recall",
+      "text": "How does SET LOCAL differ from SET?",
+      "answer": "SET LOCAL lasts until the end of the transaction. SET stays as a session setting."
+    }
+  ]
+}

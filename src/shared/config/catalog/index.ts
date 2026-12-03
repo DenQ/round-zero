@@ -117,7 +117,32 @@ export const catalog = [
       },
     ],
   },
-  { slug: 'sql', labelKey: 'catalog.stacks.sql', topics: [] },
+  {
+    slug: 'sql',
+    labelKey: 'catalog.stacks.sql',
+    topics: [
+      {
+        slug: 'sql',
+        labelKey: 'catalog.topics.sql',
+        levels: PACK_LEVELS,
+      },
+      {
+        slug: 'indexes',
+        labelKey: 'catalog.topics.indexes',
+        levels: PACK_LEVELS,
+      },
+      {
+        slug: 'transactions',
+        labelKey: 'catalog.topics.transactions',
+        levels: PACK_LEVELS,
+      },
+      {
+        slug: 'windows',
+        labelKey: 'catalog.topics.windows',
+        levels: PACK_LEVELS,
+      },
+    ],
+  },
   {
     slug: 'nest',
     labelKey: 'catalog.stacks.nest',

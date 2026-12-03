@@ -1,0 +1,608 @@
+{
+  "stack": "sql",
+  "topic": "transactions",
+  "level": "middle",
+  "locale": "ru",
+  "questions": [
+    {
+      "id": 3781,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nBEGIN;\nINSERT INTO t VALUES (1);\nSAVEPOINT s;\nINSERT INTO t VALUES (2);\nROLLBACK TO SAVEPOINT s;\nCOMMIT;\nSELECT sum(n) FROM t;",
+      "options": [
+        "1",
+        "3",
+        "2",
+        "0"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3782,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nBEGIN;\nINSERT INTO t VALUES (1);\nSAVEPOINT s;\nINSERT INTO t VALUES (2);\nRELEASE SAVEPOINT s;\nCOMMIT;\nSELECT count(*) FROM t;",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3783,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nBEGIN;\nINSERT INTO t VALUES (1);\nSAVEPOINT s;\nINSERT INTO t VALUES (2);\nROLLBACK TO SAVEPOINT s;\nINSERT INTO t VALUES (3);\nCOMMIT;\nSELECT sum(n) FROM t;",
+      "options": [
+        "6",
+        "3",
+        "4",
+        "1"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3784,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nBEGIN;\nINSERT INTO t VALUES (1);\nSAVEPOINT a;\nINSERT INTO t VALUES (2);\nSAVEPOINT b;\nINSERT INTO t VALUES (4);\nROLLBACK TO SAVEPOINT b;\nCOMMIT;\nSELECT sum(n) FROM t;",
+      "options": [
+        "7",
+        "1",
+        "4",
+        "3"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3785,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nINSERT INTO t VALUES (1);\nBEGIN;\nSAVEPOINT s;\nUPDATE t SET n = 5;\nROLLBACK TO SAVEPOINT s;\nCOMMIT;\nSELECT n FROM t;",
+      "options": [
+        "1",
+        "5",
+        "0",
+        "NULL"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3786,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nBEGIN;\nINSERT INTO t VALUES (1);\nSAVEPOINT s;\nINSERT INTO t VALUES (2);\nSAVEPOINT s;\nINSERT INTO t VALUES (4);\nROLLBACK TO SAVEPOINT s;\nCOMMIT;\nSELECT sum(n) FROM t;",
+      "options": [
+        "7",
+        "3",
+        "1",
+        "4"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3787,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (ts timestamptz);\nBEGIN;\nINSERT INTO t VALUES (now());\nSELECT pg_sleep(0.05);\nINSERT INTO t VALUES (now());\nCOMMIT;\nSELECT count(DISTINCT ts) FROM t;",
+      "options": [
+        "2",
+        "0",
+        "1",
+        "NULL"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3788,
+      "type": "code",
+      "language": "sql",
+      "text": "BEGIN;\nSELECT (now() = transaction_timestamp())::int;\nCOMMIT;",
+      "options": [
+        "0",
+        "2",
+        "NULL",
+        "1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3789,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (id int PRIMARY KEY);\nINSERT INTO t VALUES (1);\nBEGIN;\nSELECT id FROM t WHERE id = 1 FOR UPDATE;\nSELECT count(*) FROM pg_locks\nWHERE locktype = 'tuple' AND mode = 'ForUpdateLock' AND pid = pg_backend_pid();\nCOMMIT;",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "NULL"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3790,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (id int PRIMARY KEY);\nINSERT INTO t VALUES (1);\nBEGIN;\nSELECT id FROM t WHERE id = 1 FOR SHARE;\nSELECT count(*) FROM pg_locks\nWHERE locktype = 'tuple' AND mode = 'ForShareLock' AND pid = pg_backend_pid();\nCOMMIT;",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "NULL"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3791,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (id int PRIMARY KEY);\nINSERT INTO t VALUES (1);\nBEGIN;\nSELECT id FROM t WHERE id = 1 FOR NO KEY UPDATE;\nSELECT count(*) FROM pg_locks\nWHERE locktype = 'tuple' AND mode = 'ForNoKeyUpdateLock' AND pid = pg_backend_pid();\nCOMMIT;",
+      "options": [
+        "0",
+        "2",
+        "1",
+        "NULL"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3792,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (id int PRIMARY KEY);\nINSERT INTO t VALUES (1);\nBEGIN;\nSELECT id FROM t WHERE id = 1 FOR KEY SHARE;\nSELECT count(*) FROM pg_locks\nWHERE locktype = 'tuple' AND mode = 'ForKeyShareLock' AND pid = pg_backend_pid();\nCOMMIT;",
+      "options": [
+        "0",
+        "2",
+        "NULL",
+        "1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3793,
+      "type": "code",
+      "language": "sql",
+      "text": "BEGIN TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;\nSHOW transaction_isolation;\nCOMMIT;",
+      "options": [
+        "read committed",
+        "read uncommitted",
+        "repeatable read",
+        "serializable"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3794,
+      "type": "code",
+      "language": "sql",
+      "text": "BEGIN ISOLATION LEVEL REPEATABLE READ;\nSHOW transaction_isolation;\nCOMMIT;",
+      "options": [
+        "read committed",
+        "repeatable read",
+        "serializable",
+        "read uncommitted"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3795,
+      "type": "code",
+      "language": "sql",
+      "text": "BEGIN ISOLATION LEVEL SERIALIZABLE;\nSHOW transaction_isolation;\nCOMMIT;",
+      "options": [
+        "read committed",
+        "repeatable read",
+        "serializable",
+        "read uncommitted"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3796,
+      "type": "code",
+      "language": "sql",
+      "text": "START TRANSACTION READ ONLY;\nSHOW transaction_read_only;\nCOMMIT;",
+      "options": [
+        "off",
+        "0",
+        "false",
+        "on"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3797,
+      "type": "code",
+      "language": "sql",
+      "text": "SHOW lock_timeout;",
+      "options": [
+        "0",
+        "1s",
+        "1min",
+        "off"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3798,
+      "type": "code",
+      "language": "sql",
+      "text": "BEGIN;\nSET LOCAL lock_timeout = '1s';\nSHOW lock_timeout;\nCOMMIT;",
+      "options": [
+        "0",
+        "1s",
+        "1min",
+        "off"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3799,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nINSERT INTO t VALUES (1);\nBEGIN;\nTRUNCATE t;\nSELECT CASE WHEN count(*) >= 1 THEN 1 ELSE 0 END\nFROM pg_locks\nWHERE relation = 't'::regclass AND mode = 'AccessExclusiveLock' AND pid = pg_backend_pid();\nROLLBACK;",
+      "options": [
+        "0",
+        "2",
+        "1",
+        "NULL"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3800,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nINSERT INTO t VALUES (1);\nBEGIN;\nUPDATE t SET n = n;\nSELECT CASE WHEN count(*) >= 1 THEN 1 ELSE 0 END\nFROM pg_locks\nWHERE relation = 't'::regclass AND mode = 'RowExclusiveLock' AND pid = pg_backend_pid();\nROLLBACK;",
+      "options": [
+        "0",
+        "2",
+        "NULL",
+        "1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3801,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nBEGIN;\nLOCK TABLE t IN SHARE MODE;\nSELECT CASE WHEN count(*) >= 1 THEN 1 ELSE 0 END\nFROM pg_locks\nWHERE relation = 't'::regclass AND mode = 'ShareLock' AND pid = pg_backend_pid();\nCOMMIT;",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "NULL"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3802,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (id int);\nINSERT INTO t VALUES (1), (2);\nBEGIN;\nSELECT count(*) FROM (SELECT id FROM t FOR UPDATE SKIP LOCKED) s;\nCOMMIT;",
+      "options": [
+        "0",
+        "2",
+        "1",
+        "NULL"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3803,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (id int PRIMARY KEY);\nINSERT INTO t VALUES (7);\nBEGIN;\nSELECT id FROM t WHERE id = 7 FOR UPDATE NOWAIT;\nCOMMIT;",
+      "options": [
+        "0",
+        "1",
+        "7",
+        "NULL"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3804,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (id int PRIMARY KEY);\nINSERT INTO t VALUES (1), (2), (3);\nBEGIN;\nSELECT id FROM t FOR UPDATE;\nSELECT count(*) FROM pg_locks\nWHERE locktype = 'tuple' AND mode = 'ForUpdateLock' AND pid = pg_backend_pid();\nCOMMIT;",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "3"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3805,
+      "type": "text",
+      "text": "Что такое потерянное обновление?",
+      "options": [
+        "Две транзакции прочитали одно значение и обе записали своё, одна запись затёрла другую",
+        "ROLLBACK удалил закоммиченные данные",
+        "COMMIT записал строку дважды",
+        "Индекс не обновился после VACUUM"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3806,
+      "type": "text",
+      "text": "Чем FOR UPDATE отличается от обычного SELECT в гонке двух писателей?",
+      "options": [
+        "Ничем",
+        "Он берёт блокировку строки, второй писатель ждёт, а не читает устаревшее значение для своей записи",
+        "Он делает транзакцию только для чтения",
+        "Он отключает изоляцию"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3807,
+      "type": "text",
+      "text": "Чем NOWAIT отличается от обычного ожидания блокировки?",
+      "options": [
+        "Он ждёт дольше deadlock_timeout",
+        "Он пропускает занятые строки и возвращает остальные",
+        "Он сразу падает с ошибкой, если строка уже заблокирована",
+        "Он снимает чужую блокировку"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3808,
+      "type": "text",
+      "text": "Что делает FOR UPDATE SKIP LOCKED?",
+      "options": [
+        "Ждёт все занятые строки",
+        "Падает, если занята хотя бы одна строка",
+        "Блокирует таблицу целиком",
+        "Возвращает только свободные строки и блокирует их"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3809,
+      "type": "text",
+      "text": "Какой снимок видит оператор в Read Committed?",
+      "options": [
+        "Снимок на начало этого оператора. Следующий оператор той же транзакции может увидеть чужой новый COMMIT",
+        "Снимок на начало транзакции до самого COMMIT",
+        "Чужие незафиксированные строки",
+        "Только строки своей сессии за всё время её жизни"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3810,
+      "type": "text",
+      "text": "Что можно делать после ошибки внутри явной транзакции?",
+      "options": [
+        "Сразу следующий INSERT",
+        "Только ROLLBACK, либо ROLLBACK TO SAVEPOINT, если точка была до ошибки",
+        "Только COMMIT",
+        "Ничего, сессию надо закрыть"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3811,
+      "type": "text",
+      "text": "Чему равен SQLSTATE aborted-транзакции, если слать в неё новые команды?",
+      "options": [
+        "40001",
+        "40P01",
+        "25P02",
+        "23505"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3812,
+      "type": "text",
+      "text": "Зачем SAVEPOINT?",
+      "options": [
+        "Чтобы зафиксировать часть транзакции для других сессий",
+        "Чтобы ускорить COMMIT",
+        "Чтобы отключить блокировки",
+        "Чтобы откатить кусок транзакции и продолжить её"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3813,
+      "type": "text",
+      "text": "Чем FOR SHARE мягче FOR UPDATE?",
+      "options": [
+        "Несколько FOR SHARE совместимы, а FOR UPDATE с ними конфликтует на записи",
+        "FOR SHARE блокирует даже SELECT без блокировки",
+        "FOR SHARE нельзя снять до перезапуска сервера",
+        "FOR SHARE удаляет строку"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3814,
+      "type": "text",
+      "text": "Повторяется ли now() внутри одной транзакции?",
+      "options": [
+        "Нет, каждый вызов читает часы",
+        "Да. now() и transaction_timestamp() не двигаются до конца транзакции",
+        "Да, но только в serializable",
+        "Да, но только если нет pg_sleep"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3815,
+      "type": "text",
+      "text": "Что делает PostgreSQL с запросом уровня READ UNCOMMITTED?",
+      "options": [
+        "Разрешает грязное чтение",
+        "Падает с ошибкой",
+        "Выполняет его как Read Committed",
+        "Повышает его до Serializable"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3816,
+      "type": "text",
+      "text": "Какую блокировку таблицы берёт TRUNCATE?",
+      "options": [
+        "AccessShareLock",
+        "RowShareLock",
+        "ShareLock",
+        "AccessExclusiveLock"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3817,
+      "type": "boolean",
+      "text": "Read Committed берёт один снимок на всю транзакцию.",
+      "correct": false
+    },
+    {
+      "id": 3818,
+      "type": "boolean",
+      "text": "FOR UPDATE помогает не потерять обновление, потому что второй писатель ждёт блокировку.",
+      "correct": true
+    },
+    {
+      "id": 3819,
+      "type": "boolean",
+      "text": "NOWAIT возвращает занятые строки без блокировки.",
+      "correct": false
+    },
+    {
+      "id": 3820,
+      "type": "boolean",
+      "text": "SKIP LOCKED молча пропускает уже заблокированные строки.",
+      "correct": true
+    },
+    {
+      "id": 3821,
+      "type": "boolean",
+      "text": "После ошибки в явной транзакции следующий INSERT выполнится.",
+      "correct": false
+    },
+    {
+      "id": 3822,
+      "type": "boolean",
+      "text": "SAVEPOINT виден другим сессиям как уже закоммиченные строки.",
+      "correct": false
+    },
+    {
+      "id": 3823,
+      "type": "boolean",
+      "text": "Повторный SAVEPOINT с тем же именем заменяет предыдущую точку.",
+      "correct": true
+    },
+    {
+      "id": 3824,
+      "type": "boolean",
+      "text": "now() внутри одной транзакции меняется после pg_sleep.",
+      "correct": false
+    },
+    {
+      "id": 3825,
+      "type": "boolean",
+      "text": "READ UNCOMMITTED в PostgreSQL на самом деле работает как Read Committed.",
+      "correct": true
+    },
+    {
+      "id": 3826,
+      "type": "boolean",
+      "text": "FOR KEY SHARE конфликтует с обычным SELECT.",
+      "correct": false
+    },
+    {
+      "id": 3827,
+      "type": "boolean",
+      "text": "SHARE-блокировка таблицы конфликтует с записью.",
+      "correct": true
+    },
+    {
+      "id": 3828,
+      "type": "boolean",
+      "text": "lock_timeout по умолчанию заставляет ждать блокировку, а не падать сразу.",
+      "correct": true
+    },
+    {
+      "id": 3829,
+      "type": "recall",
+      "text": "Какой SQLSTATE у команды, которую прислали в уже aborted транзакцию?",
+      "answer": "25P02."
+    },
+    {
+      "id": 3830,
+      "type": "recall",
+      "text": "Какой SQLSTATE у дедлока?",
+      "answer": "40P01."
+    },
+    {
+      "id": 3831,
+      "type": "recall",
+      "text": "Чем SKIP LOCKED отличается от NOWAIT?",
+      "answer": "SKIP LOCKED пропускает занятые строки. NOWAIT в этом случае завершается ошибкой."
+    },
+    {
+      "id": 3832,
+      "type": "recall",
+      "text": "Какой снимок у следующего оператора в Read Committed?",
+      "answer": "Новый, на начало этого оператора."
+    },
+    {
+      "id": 3833,
+      "type": "recall",
+      "text": "Что возвращает now() на протяжении транзакции?",
+      "answer": "Одно и то же время, время начала транзакции."
+    },
+    {
+      "id": 3834,
+      "type": "recall",
+      "text": "Какая команда откатывает транзакцию до точки сохранения?",
+      "answer": "ROLLBACK TO SAVEPOINT."
+    },
+    {
+      "id": 3835,
+      "type": "recall",
+      "text": "Видят ли другие сессии строки, откат которых ещё возможен через SAVEPOINT?",
+      "answer": "Нет. Пока нет COMMIT, чужие сессии этих строк не видят."
+    },
+    {
+      "id": 3836,
+      "type": "recall",
+      "text": "Какую блокировку строки берёт SELECT FOR UPDATE?",
+      "answer": "ForUpdateLock."
+    },
+    {
+      "id": 3837,
+      "type": "recall",
+      "text": "Какую блокировку строки берёт SELECT FOR KEY SHARE?",
+      "answer": "ForKeyShareLock."
+    },
+    {
+      "id": 3838,
+      "type": "recall",
+      "text": "Во что PostgreSQL превращает READ UNCOMMITTED?",
+      "answer": "В Read Committed."
+    },
+    {
+      "id": 3839,
+      "type": "recall",
+      "text": "Какой lock_timeout по умолчанию?",
+      "answer": "0. Ждать без ограничения по времени."
+    },
+    {
+      "id": 3840,
+      "type": "recall",
+      "text": "Какая блокировка таблицы у UPDATE?",
+      "answer": "RowExclusiveLock."
+    }
+  ]
+}
