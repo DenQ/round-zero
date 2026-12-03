@@ -1,0 +1,408 @@
+{
+  "stack": "sql",
+  "topic": "windows",
+  "level": "middle",
+  "locale": "ru",
+  "questions": [
+    {
+      "id": 3941,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT s FROM (\n  SELECT id, sum(n) OVER (ORDER BY id ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) AS s\n  FROM (VALUES (1, 10), (2, 20), (3, 30)) v(id, n)\n) t WHERE id = 3;",
+      "options": [
+        "50",
+        "30",
+        "60",
+        "20"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3942,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT s FROM (\n  SELECT n, sum(n) OVER (ORDER BY n) AS s\n  FROM (VALUES (1), (2), (2)) v(n)\n) t WHERE n = 2 LIMIT 1;",
+      "options": [
+        "2",
+        "5",
+        "4",
+        "1"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3943,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT x FROM (\n  SELECT id, lag(n) OVER (ORDER BY id) AS x\n  FROM (VALUES (1, 10), (2, 20), (3, 40)) v(id, n)\n) t WHERE id = 3;",
+      "options": [
+        "40",
+        "10",
+        "20",
+        "NULL"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3944,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT x FROM (\n  SELECT id, lead(n) OVER (ORDER BY id) AS x\n  FROM (VALUES (1, 10), (2, 20), (3, 40)) v(id, n)\n) t WHERE id = 1;",
+      "options": [
+        "10",
+        "40",
+        "NULL",
+        "20"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3945,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT x FROM (\n  SELECT id, lag(n, 1, 0) OVER (ORDER BY id) AS x\n  FROM (VALUES (1, 10), (2, 20)) v(id, n)\n) t WHERE id = 1;",
+      "options": [
+        "0",
+        "10",
+        "NULL",
+        "20"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3946,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT x FROM (\n  SELECT id, first_value(n) OVER (ORDER BY id) AS x\n  FROM (VALUES (1, 10), (2, 20), (3, 40)) v(id, n)\n) t WHERE id = 3;",
+      "options": [
+        "40",
+        "10",
+        "20",
+        "3"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3947,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT x FROM (\n  SELECT id, nth_value(n, 2) OVER (ORDER BY id) AS x\n  FROM (VALUES (1, 10), (2, 20), (3, 40)) v(id, n)\n) t WHERE id = 3;",
+      "options": [
+        "10",
+        "40",
+        "20",
+        "NULL"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3948,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT x FROM (\n  SELECT id, nth_value(n, 2) OVER (ORDER BY id) AS x\n  FROM (VALUES (1, 10), (2, 20), (3, 40)) v(id, n)\n) t WHERE id = 1;",
+      "options": [
+        "10",
+        "20",
+        "2",
+        "NULL"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3949,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT max(bucket) FROM (\n  SELECT ntile(2) OVER (ORDER BY n) AS bucket\n  FROM (VALUES (1), (2), (3), (4)) v(n)\n) t;",
+      "options": [
+        "2",
+        "4",
+        "1",
+        "0"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3950,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT s FROM (\n  SELECT n, sum(n) OVER w AS s\n  FROM (VALUES (1), (2), (3)) v(n)\n  WINDOW w AS (ORDER BY n)\n) t ORDER BY n DESC LIMIT 1;",
+      "options": [
+        "3",
+        "6",
+        "1",
+        "5"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3951,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT x FROM (\n  SELECT id, lag(n, 2) OVER (ORDER BY id) AS x\n  FROM (VALUES (1, 10), (2, 20), (3, 40)) v(id, n)\n) t WHERE id = 3;",
+      "options": [
+        "20",
+        "40",
+        "10",
+        "NULL"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3952,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT x FROM (\n  SELECT id, last_value(n) OVER (ORDER BY id) AS x\n  FROM (VALUES (1, 10), (2, 20), (3, 40)) v(id, n)\n) t WHERE id = 1;",
+      "options": [
+        "40",
+        "20",
+        "NULL",
+        "10"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3953,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT x FROM (\n  SELECT id, last_value(n) OVER (\n    ORDER BY id ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING\n  ) AS x\n  FROM (VALUES (1, 10), (2, 20), (3, 40)) v(id, n)\n) t WHERE id = 1;",
+      "options": [
+        "40",
+        "10",
+        "20",
+        "NULL"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3954,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT s FROM (\n  SELECT n, sum(n) OVER (ORDER BY n ROWS BETWEEN CURRENT ROW AND CURRENT ROW) AS s\n  FROM (VALUES (1), (2), (3)) v(n)\n) t WHERE n = 2;",
+      "options": [
+        "6",
+        "2",
+        "3",
+        "1"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3955,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM (\n  SELECT ntile(3) OVER (ORDER BY n) AS bucket\n  FROM (VALUES (1), (2), (3), (4), (5), (6)) v(n)\n) t WHERE bucket = 1;",
+      "options": [
+        "3",
+        "1",
+        "2",
+        "6"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3956,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM (\n  SELECT lag(n) OVER (ORDER BY n) AS prev\n  FROM (VALUES (1), (2), (3)) v(n)\n) t WHERE prev IS NOT NULL;",
+      "options": [
+        "3",
+        "1",
+        "0",
+        "2"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3957,
+      "type": "text",
+      "text": "Какой кадр у окна с ORDER BY, если кадр не написан?",
+      "options": [
+        "От начала раздела до текущей строки, RANGE, и равные ORDER BY входят вместе",
+        "Только текущая строка",
+        "Вся таблица, включая строки после текущей",
+        "Кадр без ORDER BY запрещён"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3958,
+      "type": "text",
+      "text": "Чем ROWS отличается от RANGE?",
+      "options": [
+        "Ничем",
+        "ROWS считает физические строки, RANGE собирает равных соседей по значению ORDER BY",
+        "RANGE считает строки, ROWS сравнивает значения",
+        "ROWS нельзя сочетать с ORDER BY"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3959,
+      "type": "text",
+      "text": "Почему last_value(n) OVER (ORDER BY id) на первой строке не равен последней строке раздела?",
+      "options": [
+        "last_value всегда NULL",
+        "last_value запрещён с ORDER BY",
+        "Кадр по умолчанию кончается на текущей строке, поэтому «последнее» значение — она сама",
+        "Первая строка не входит в окно"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3960,
+      "type": "text",
+      "text": "Что делает именованное WINDOW?",
+      "options": [
+        "Материализует таблицу",
+        "Заменяет PARTITION BY на GROUP BY",
+        "Считает окно дважды с разными кадрами",
+        "Даёт определение окна имя, чтобы несколько функций сослались на него"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3961,
+      "type": "text",
+      "text": "Что вернёт lag на первой строке, если запасное значение не задано?",
+      "options": [
+        "NULL",
+        "0",
+        "Значение этой же строки",
+        "Ошибку"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3962,
+      "type": "text",
+      "text": "Как ntile(k) делит строки?",
+      "options": [
+        "Кладёт все строки в корзину 1",
+        "На k как можно более ровных корзин в порядке ORDER BY",
+        "По одной строке в корзину, остальные отбрасывает",
+        "Случайно"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3963,
+      "type": "text",
+      "text": "Когда nth_value(n, 2) на текущей строке равен NULL?",
+      "options": [
+        "Никогда",
+        "Только если во всей таблице одна строка",
+        "Когда в кадре этой строки нет второй позиции",
+        "Когда ORDER BY пропущен у любого окна"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3964,
+      "type": "text",
+      "text": "Какой аргумент lag задаёт, на сколько строк назад смотреть?",
+      "options": [
+        "Первый",
+        "Четвёртый",
+        "Его нет, lag всегда берёт предыдущую строку",
+        "Второй. Третий — значение, если такой строки нет"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3965,
+      "type": "boolean",
+      "text": "Кадр по умолчанию у ORDER BY включает равных соседей RANGE, а не одну физическую строку.",
+      "correct": true
+    },
+    {
+      "id": 3966,
+      "type": "boolean",
+      "text": "ROWS BETWEEN 1 PRECEDING AND CURRENT ROW при ничьей берёт все равные значения.",
+      "correct": false
+    },
+    {
+      "id": 3967,
+      "type": "boolean",
+      "text": "last_value без расширения кадра до конца раздела на первой строке возвращает её саму.",
+      "correct": true
+    },
+    {
+      "id": 3968,
+      "type": "boolean",
+      "text": "lag без третьего аргумента на первой строке возвращает 0.",
+      "correct": false
+    },
+    {
+      "id": 3969,
+      "type": "boolean",
+      "text": "Именованное окно можно передать нескольким функциям в одном SELECT.",
+      "correct": true
+    },
+    {
+      "id": 3970,
+      "type": "boolean",
+      "text": "ntile(2) на четырёх строках может вернуть номер корзины 3.",
+      "correct": false
+    },
+    {
+      "id": 3971,
+      "type": "boolean",
+      "text": "lead смотрит на следующую строку в порядке окна.",
+      "correct": true
+    },
+    {
+      "id": 3972,
+      "type": "boolean",
+      "text": "nth_value считает позиции с нуля.",
+      "correct": false
+    },
+    {
+      "id": 3973,
+      "type": "recall",
+      "text": "Какой кадр подразумевается у sum(n) OVER (ORDER BY n)?",
+      "answer": "RANGE от начала раздела до текущей строки, вместе с равными n."
+    },
+    {
+      "id": 3974,
+      "type": "recall",
+      "text": "Что RANGE собирает вместе, а ROWS нет?",
+      "answer": "ROWS шагает по строкам. RANGE собирает соседей с тем же значением ORDER BY."
+    },
+    {
+      "id": 3975,
+      "type": "recall",
+      "text": "Почему last_value с одним ORDER BY легко читает не конец раздела?",
+      "answer": "Кадр кончается на текущей строке."
+    },
+    {
+      "id": 3976,
+      "type": "recall",
+      "text": "Что возвращает lag на первой строке без запаса?",
+      "answer": "NULL."
+    },
+    {
+      "id": 3977,
+      "type": "recall",
+      "text": "На сколько корзин делит ntile(k)?",
+      "answer": "На k, как можно ровнее."
+    },
+    {
+      "id": 3978,
+      "type": "recall",
+      "text": "Как зовут конструкцию WINDOW w AS (...)?",
+      "answer": "Чтобы дать окну имя и сослаться на него из OVER w."
+    },
+    {
+      "id": 3979,
+      "type": "recall",
+      "text": "Какие три аргумента бывают у lag?",
+      "answer": "Выражение, смещение и запасное значение."
+    },
+    {
+      "id": 3980,
+      "type": "recall",
+      "text": "С какой позиции считает nth_value?",
+      "answer": "С 1."
+    }
+  ]
+}

@@ -1,0 +1,608 @@
+{
+  "stack": "sql",
+  "topic": "indexes",
+  "level": "senior",
+  "locale": "ru",
+  "questions": [
+    {
+      "id": 3661,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (id int PRIMARY KEY, n int);\nINSERT INTO t VALUES (1, 1);\nUPDATE t SET n = 2 WHERE id = 1;\nSELECT n_tup_hot_upd FROM pg_stat_xact_user_tables WHERE relname = 't';",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "NULL"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3662,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (id int PRIMARY KEY, n int);\nINSERT INTO t VALUES (1, 1);\nUPDATE t SET id = 2 WHERE id = 1;\nSELECT n_tup_hot_upd FROM pg_stat_xact_user_tables WHERE relname = 't';",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "NULL"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3663,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (id int PRIMARY KEY, active int);\nCREATE INDEX ON t (id) WHERE active = 1;\nINSERT INTO t VALUES (1, 1);\nUPDATE t SET active = 0 WHERE id = 1;\nSELECT n_tup_hot_upd FROM pg_stat_xact_user_tables WHERE relname = 't';",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "NULL"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3664,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (id int PRIMARY KEY, email text);\nCREATE INDEX ON t ((lower(email)));\nINSERT INTO t VALUES (1, 'A');\nUPDATE t SET email = 'B' WHERE id = 1;\nSELECT n_tup_hot_upd FROM pg_stat_xact_user_tables WHERE relname = 't';",
+      "options": [
+        "1",
+        "2",
+        "NULL",
+        "0"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3665,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nCREATE TABLE r (ok int);\nINSERT INTO r VALUES (0);\nDO $$\nBEGIN\n  EXECUTE 'CREATE INDEX CONCURRENTLY t_n ON t (n)';\n  UPDATE r SET ok = 1;\nEXCEPTION\n  WHEN active_sql_transaction OR feature_not_supported THEN\n    UPDATE r SET ok = 2;\nEND $$;\nSELECT ok FROM r;",
+      "options": [
+        "2",
+        "1",
+        "0",
+        "3"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3666,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (id int PRIMARY KEY);\nCREATE INDEX ON t (id);\nSELECT count(*) FROM pg_index i\nJOIN pg_class c ON c.oid = i.indrelid\nWHERE c.relname = 't';",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3667,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t AS SELECT g AS n FROM generate_series(1, 2000) g;\nANALYZE t;\nSELECT CASE WHEN correlation > 0.9 THEN 1 ELSE 0 END\nFROM pg_stats\nWHERE tablename = 't' AND attname = 'n';",
+      "options": [
+        "0",
+        "NULL",
+        "1",
+        "2"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3668,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t AS SELECT g AS n FROM generate_series(1, 1000) g;\nANALYZE t;\nSELECT CASE WHEN n_distinct >= 100 OR n_distinct < 0 THEN 1 ELSE 0 END\nFROM pg_stats\nWHERE tablename = 't' AND attname = 'n';",
+      "options": [
+        "0",
+        "1000",
+        "NULL",
+        "1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3669,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t AS SELECT 7 AS n FROM generate_series(1, 1000);\nANALYZE t;\nSELECT CASE WHEN n_distinct = 1 THEN 1 ELSE 0 END\nFROM pg_stats\nWHERE tablename = 't' AND attname = 'n';",
+      "options": [
+        "1",
+        "0",
+        "1000",
+        "7"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3670,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nCREATE INDEX t_n_idx ON t (n) WITH (fillfactor = 70);\nSELECT split_part(c.reloptions[1], '=', 2)\nFROM pg_class c\nWHERE c.relname = 't_n_idx';",
+      "options": [
+        "90",
+        "70",
+        "100",
+        "10"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3671,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nCREATE INDEX t_n_idx ON t (n);\nSELECT count(*) FROM pg_class WHERE relname = 't_n_idx' AND reloptions IS NULL;",
+      "options": [
+        "0",
+        "2",
+        "1",
+        "NULL"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3672,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (id int PRIMARY KEY, n int);\nINSERT INTO t VALUES (1, 10);\nCLUSTER t USING t_pkey;\nSELECT i.indisclustered::int\nFROM pg_index i\nJOIN pg_class c ON c.oid = i.indrelid\nWHERE c.relname = 't' AND i.indisprimary;",
+      "options": [
+        "0",
+        "2",
+        "NULL",
+        "1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3673,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nCREATE INDEX t_n_idx ON t (n);\nSELECT relkind FROM pg_class WHERE relname = 't_n_idx';",
+      "options": [
+        "i",
+        "r",
+        "I",
+        "v"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3674,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT amcanorder::int FROM pg_am WHERE amname = 'btree';",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "NULL"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3675,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT amcanorder::int FROM pg_am WHERE amname = 'hash';",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "NULL"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3676,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT amcanunique::int FROM pg_am WHERE amname = 'brin';",
+      "options": [
+        "1",
+        "2",
+        "NULL",
+        "0"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3677,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT amcanunique::int FROM pg_am WHERE amname = 'btree';",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "NULL"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3678,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT amcaninclude::int FROM pg_am WHERE amname = 'btree';",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "NULL"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3679,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT amcanmulticol::int FROM pg_am WHERE amname = 'hash';",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "NULL"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3680,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT amcanorder::int FROM pg_am WHERE amname = 'gin';",
+      "options": [
+        "1",
+        "2",
+        "NULL",
+        "0"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3681,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM pg_am WHERE amname = 'spgist';",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "6"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3682,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM pg_am\nWHERE amname IN ('btree', 'hash', 'gin', 'gist', 'brin', 'spgist');",
+      "options": [
+        "4",
+        "6",
+        "5",
+        "8"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3683,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT amcanbackward::int FROM pg_am WHERE amname = 'btree';",
+      "options": [
+        "0",
+        "2",
+        "1",
+        "NULL"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3684,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM pg_am WHERE amname = 'bloom';",
+      "options": [
+        "1",
+        "6",
+        "2",
+        "0"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3685,
+      "type": "text",
+      "text": "Что означает indisvalid = false?",
+      "options": [
+        "Индекс не используют для запросов, его нужно удалить или перестроить",
+        "Индекс быстрее обычного",
+        "Индекс уникален",
+        "Таблица пуста"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3686,
+      "type": "text",
+      "text": "Почему CREATE INDEX CONCURRENTLY нельзя запустить внутри транзакции?",
+      "options": [
+        "Он пишет только в память",
+        "Он строится в несколько фазах и должен фиксировать их отдельно, не блокируя запись на всё время",
+        "В транзакции запрещены любые индексы",
+        "CONCURRENTLY работает только с hash"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3687,
+      "type": "text",
+      "text": "Чем вреден второй индекс по тем же столбцам?",
+      "options": [
+        "Запросы начинают возвращать другие строки",
+        "Первичный ключ снимается",
+        "Запись платит за оба индекса, а чтению второй почти ничего не даёт",
+        "Таблица перестаёт проходить ANALYZE"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3688,
+      "type": "text",
+      "text": "Когда обновление может пройти как HOT?",
+      "options": [
+        "Когда меняется первичный ключ",
+        "Когда новая версия не влезает на страницу",
+        "Когда индекс выражен через random()",
+        "Когда не меняются индексируемые столбцы и выражения, и новая версия помещается на ту же страницу"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3689,
+      "type": "text",
+      "text": "Зачем у кучи fillfactor меньше 100 на таблице с частыми UPDATE?",
+      "options": [
+        "Чтобы на странице осталось место для HOT-версии",
+        "Чтобы запретить индексы",
+        "Чтобы DELETE не оставлял мёртвых строк",
+        "Чтобы отключить VACUUM"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3690,
+      "type": "text",
+      "text": "О чём говорит correlation близкая к 1?",
+      "options": [
+        "В столбце одно значение",
+        "Значения в куче лежат почти в порядке индекса, диапазон заденет меньше страниц",
+        "Индекс невалиден",
+        "Статистики нет"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3691,
+      "type": "text",
+      "text": "Чем lossy bitmap отличается от точной?",
+      "options": [
+        "Она хранит только уникальные ключи",
+        "Она не бывает у Bitmap Heap Scan",
+        "Она помечает целые страницы, поэтому кучу приходится перепроверять",
+        "Она заменяет индекс"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3692,
+      "type": "text",
+      "text": "Что делает REINDEX с раздутым индексом?",
+      "options": [
+        "Ничего, пока не будет VACUUM FULL таблицы",
+        "Удаляет таблицу",
+        "Помечает индекс невалидным навсегда",
+        "Строит его заново и убирает мёртвые записи"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3693,
+      "type": "text",
+      "text": "Поддерживает ли CLUSTER порядок кучи после следующих записей?",
+      "options": [
+        "Нет. Это разовая перезапись, новые строки порядок не сохраняют",
+        "Да, до DROP INDEX",
+        "Да, если индекс уникальный",
+        "Да, CLUSTER включает триггер на INSERT"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3694,
+      "type": "text",
+      "text": "Чем n_distinct в pg_stats не является?",
+      "options": [
+        "Оценкой числа различных значений",
+        "Живым счётчиком, который UPDATE меняет сразу",
+        "Результатом ANALYZE",
+        "Числом, которое планировщик читает как статистику"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3695,
+      "type": "text",
+      "text": "Когда мёртвые записи уходят из индекса?",
+      "options": [
+        "В тот же миг, что и DELETE",
+        "При COMMIT",
+        "Когда VACUUM или перестройка индекса их вычистит",
+        "Никогда"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3696,
+      "type": "text",
+      "text": "Какой statistics target стоит по умолчанию?",
+      "options": [
+        "10",
+        "1000",
+        "1",
+        "100"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3697,
+      "type": "boolean",
+      "text": "CREATE INDEX CONCURRENTLY можно выполнить внутри BEGIN.",
+      "correct": false
+    },
+    {
+      "id": 3698,
+      "type": "boolean",
+      "text": "Индекс с indisvalid = false всё равно выбирается для запросов.",
+      "correct": false
+    },
+    {
+      "id": 3699,
+      "type": "boolean",
+      "text": "HOT-обновление может менять столбец, который входит в ключ индекса.",
+      "correct": false
+    },
+    {
+      "id": 3700,
+      "type": "boolean",
+      "text": "Изменение столбца, который есть только в предикате частичного индекса, мешает HOT.",
+      "correct": true
+    },
+    {
+      "id": 3701,
+      "type": "boolean",
+      "text": "Два одинаковых индекса меняют результат SELECT.",
+      "correct": false
+    },
+    {
+      "id": 3702,
+      "type": "boolean",
+      "text": "Высокая correlation означает, что куча физически близка к порядку индекса.",
+      "correct": true
+    },
+    {
+      "id": 3703,
+      "type": "boolean",
+      "text": "Lossy bitmap может захватить лишние строки, и Recheck их отсеет.",
+      "correct": true
+    },
+    {
+      "id": 3704,
+      "type": "boolean",
+      "text": "CLUSTER сохраняет порядок таблицы навсегда.",
+      "correct": false
+    },
+    {
+      "id": 3705,
+      "type": "boolean",
+      "text": "REINDEX CONCURRENTLY можно запустить внутри блока транзакции.",
+      "correct": false
+    },
+    {
+      "id": 3706,
+      "type": "boolean",
+      "text": "ANALYZE записывает n_distinct как живой счётчик строк.",
+      "correct": false
+    },
+    {
+      "id": 3707,
+      "type": "boolean",
+      "text": "DELETE сразу вычищает запись из индекса, VACUUM для этого не нужен.",
+      "correct": false
+    },
+    {
+      "id": 3708,
+      "type": "boolean",
+      "text": "Диапазон по B-tree дешевле, когда correlation высокая.",
+      "correct": true
+    },
+    {
+      "id": 3709,
+      "type": "recall",
+      "text": "Что делать с индексом, у которого indisvalid = false?",
+      "answer": "Удалить его или перестроить. Для запросов он не годится."
+    },
+    {
+      "id": 3710,
+      "type": "recall",
+      "text": "Какие два условия нужны HOT-обновлению?",
+      "answer": "Нельзя менять то, от чего зависит индекс, и новая версия должна поместиться на ту же страницу кучи."
+    },
+    {
+      "id": 3711,
+      "type": "recall",
+      "text": "Что такое раздувание индекса?",
+      "answer": "Мёртвые записи, которые остаются в индексе, пока их не вычистит VACUUM или перестройка."
+    },
+    {
+      "id": 3712,
+      "type": "recall",
+      "text": "Что запоминает lossy bitmap?",
+      "answer": "Целые страницы, а не указатель на каждую подходящую строку."
+    },
+    {
+      "id": 3713,
+      "type": "recall",
+      "text": "Какая команда один раз переписывает кучу в порядке индекса?",
+      "answer": "CLUSTER."
+    },
+    {
+      "id": 3714,
+      "type": "recall",
+      "text": "Какая команда перестраивает сам индекс?",
+      "answer": "REINDEX."
+    },
+    {
+      "id": 3715,
+      "type": "recall",
+      "text": "В каком диапазоне лежит correlation?",
+      "answer": "От -1 до 1."
+    },
+    {
+      "id": 3716,
+      "type": "recall",
+      "text": "Меняет ли лишний одинаковый индекс результат запроса?",
+      "answer": "Нет. Меняется только цена записи и место."
+    },
+    {
+      "id": 3717,
+      "type": "recall",
+      "text": "Может ли BRIN быть уникальным индексом?",
+      "answer": "Нет."
+    },
+    {
+      "id": 3718,
+      "type": "recall",
+      "text": "Почему CONCURRENTLY строится дольше обычного CREATE INDEX?",
+      "answer": "Он идёт в несколько фаз и не держит блокировку записи всё это время."
+    },
+    {
+      "id": 3719,
+      "type": "recall",
+      "text": "Откуда планировщик берёт correlation и n_distinct?",
+      "answer": "Из статистики ANALYZE, которую показывает pg_stats."
+    },
+    {
+      "id": 3720,
+      "type": "recall",
+      "text": "Какой relkind у индекса в pg_class?",
+      "answer": "i."
+    }
+  ]
+}

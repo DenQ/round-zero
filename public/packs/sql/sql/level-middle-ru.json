@@ -1,0 +1,808 @@
+{
+  "stack": "sql",
+  "topic": "sql",
+  "level": "middle",
+  "locale": "ru",
+  "questions": [
+    {
+      "id": 3341,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM (VALUES (1), (2)) a(id)\nRIGHT JOIN (VALUES (2), (3), (4)) b(id) ON a.id = b.id;",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "1"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3342,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM (VALUES (1), (2)) a(id)\nFULL JOIN (VALUES (2), (3)) b(id) ON a.id = b.id;",
+      "options": [
+        "2",
+        "3",
+        "1",
+        "4"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3343,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM (VALUES (1), (2)) a(id)\nCROSS JOIN (VALUES (7), (8), (9)) b(id);",
+      "options": [
+        "2",
+        "3",
+        "6",
+        "5"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3344,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM (VALUES (1), (2), (3)) a(n)\nJOIN (VALUES (1), (2), (3)) b(n) ON a.n < b.n;",
+      "options": [
+        "1",
+        "6",
+        "9",
+        "3"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3345,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM (VALUES (1), (2), (3)) a(id)\nLEFT JOIN (VALUES (2)) b(id) ON a.id = b.id\nWHERE b.id IS NULL;",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "0"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3346,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM (VALUES (1), (2), (3)) a(id)\nLEFT JOIN (VALUES (2, 1)) b(id, flag) ON a.id = b.id\nWHERE b.flag = 1;",
+      "options": [
+        "3",
+        "1",
+        "2",
+        "0"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3347,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM (VALUES (1), (2), (3)) a(id)\nWHERE EXISTS (\n  SELECT 1 FROM (VALUES (2), (2)) b(id) WHERE b.id = a.id\n);",
+      "options": [
+        "0",
+        "2",
+        "1",
+        "3"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3348,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM (VALUES (1), (2), (3)) a(id)\nWHERE NOT EXISTS (\n  SELECT 1 FROM (VALUES (2)) b(id) WHERE b.id = a.id\n);",
+      "options": [
+        "3",
+        "1",
+        "0",
+        "2"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3349,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM (VALUES (1), (2), (3)) v(n)\nWHERE n NOT IN (2, NULL);",
+      "options": [
+        "0",
+        "2",
+        "1",
+        "3"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3350,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM (VALUES (1), (2), (3), (4)) a(n)\nWHERE (\n  SELECT count(*) FROM (VALUES (1), (2), (3), (4)) b(n) WHERE b.n > a.n\n) = 1;",
+      "options": [
+        "2",
+        "1",
+        "0",
+        "4"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3351,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FILTER (WHERE n > 2) FROM (VALUES (1), (2), (3), (4)) v(n);",
+      "options": [
+        "4",
+        "1",
+        "2",
+        "3"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3352,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT n FROM (\n  SELECT DISTINCT ON (g) g, n\n  FROM (VALUES (1, 10), (1, 30), (2, 5)) v(g, n)\n  ORDER BY g, n DESC\n) s\nWHERE g = 1;",
+      "options": [
+        "10",
+        "5",
+        "1",
+        "30"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3353,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT n FROM (VALUES (NULL), (2), (5)) v(n) ORDER BY n DESC LIMIT 1;",
+      "options": [
+        "NULL",
+        "5",
+        "2",
+        "0"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3354,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (n int);\nINSERT INTO t VALUES (1), (2);\nUPDATE t SET n = n * 10 WHERE n = 2 RETURNING n;",
+      "options": [
+        "2",
+        "20",
+        "10",
+        "1"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3355,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (id int PRIMARY KEY, n int);\nINSERT INTO t VALUES (1, 10);\nINSERT INTO t VALUES (1, 99) ON CONFLICT (id) DO NOTHING;\nSELECT n FROM t;",
+      "options": [
+        "99",
+        "0",
+        "10",
+        "1"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3356,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE t (id int PRIMARY KEY, n int);\nINSERT INTO t VALUES (1, 10);\nINSERT INTO t VALUES (1, 99) ON CONFLICT (id) DO UPDATE SET n = EXCLUDED.n;\nSELECT n FROM t;",
+      "options": [
+        "10",
+        "1",
+        "0",
+        "99"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3357,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE a (id int, n int);\nCREATE TABLE b (id int, n int);\nINSERT INTO a VALUES (1, 0), (2, 0);\nINSERT INTO b VALUES (1, 5), (2, 7);\nUPDATE a SET n = b.n FROM b WHERE a.id = b.id;\nSELECT sum(n) FROM a;",
+      "options": [
+        "12",
+        "0",
+        "5",
+        "7"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3358,
+      "type": "code",
+      "language": "sql",
+      "text": "CREATE TABLE a (id int);\nCREATE TABLE b (id int);\nINSERT INTO a VALUES (1), (2), (3);\nINSERT INTO b VALUES (2), (3);\nDELETE FROM a USING b WHERE a.id = b.id;\nSELECT count(*) FROM a;",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3359,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM (\n  SELECT n FROM (VALUES (1), (2), (3), (3)) v(n)\n  EXCEPT\n  SELECT n FROM (VALUES (2), (2)) w(n)\n) s;",
+      "options": [
+        "1",
+        "3",
+        "2",
+        "4"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3360,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM (\n  SELECT n FROM (VALUES (1), (2), (2), (3)) v(n)\n  EXCEPT ALL\n  SELECT n FROM (VALUES (2)) w(n)\n) s;",
+      "options": [
+        "1",
+        "2",
+        "4",
+        "3"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3361,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM (\n  SELECT n FROM (VALUES (1), (2), (2), (3)) v(n)\n  INTERSECT\n  SELECT n FROM (VALUES (2), (2), (4)) w(n)\n) s;",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3362,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM (\n  SELECT n FROM (VALUES (1), (2), (2), (3)) v(n)\n  INTERSECT ALL\n  SELECT n FROM (VALUES (2), (2), (2)) w(n)\n) s;",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "0"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3363,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM (VALUES (1, NULL), (NULL, NULL), (1, 1), (1, 2)) v(a, b)\nWHERE a IS DISTINCT FROM b;",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "4"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3364,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM (VALUES (1), (2), (3)) v(n)\nWHERE n = ANY(ARRAY[2, 3, 9]);",
+      "options": [
+        "0",
+        "1",
+        "3",
+        "2"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3365,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM (VALUES (1), (2), (3)) v(n)\nWHERE n >= ALL(ARRAY[1, 2]);",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "0"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3366,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM (VALUES (1), (2), (3), (4), (5)) v(n)\nWHERE n BETWEEN SYMMETRIC 4 AND 2;",
+      "options": [
+        "1",
+        "3",
+        "2",
+        "5"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3367,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM (VALUES ('Cat'), ('car'), ('dog')) v(s)\nWHERE s ILIKE 'ca%';",
+      "options": [
+        "1",
+        "3",
+        "2",
+        "0"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3368,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM (\n  SELECT 1\n  UNION\n  SELECT 2\n  INTERSECT\n  SELECT 2\n) s;",
+      "options": [
+        "1",
+        "3",
+        "0",
+        "2"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3369,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT coalesce(nullif(4, 4), 7);",
+      "options": [
+        "7",
+        "4",
+        "0",
+        "NULL"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3370,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM (VALUES (1, 2), (1, 3), (2, 2)) v(a, b)\nWHERE (a, b) = (1, 2);",
+      "options": [
+        "2",
+        "1",
+        "0",
+        "3"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3371,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(a.id) FROM (VALUES (1), (2)) a(id)\nFULL JOIN (VALUES (2), (3)) b(id) ON a.id = b.id;",
+      "options": [
+        "3",
+        "1",
+        "2",
+        "0"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3372,
+      "type": "code",
+      "language": "sql",
+      "text": "SELECT count(*) FROM (VALUES (1), (2), (NULL)) v(n)\nWHERE n IN (1, NULL);",
+      "options": [
+        "0",
+        "2",
+        "3",
+        "1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3373,
+      "type": "text",
+      "text": "Как ORDER BY обязан начинаться у DISTINCT ON (g, k)?",
+      "options": [
+        "С выражений g, k в том же порядке",
+        "С любого столбца, лишь бы он был в SELECT",
+        "ORDER BY запрещён вместе с DISTINCT ON",
+        "С агрегата по g"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3374,
+      "type": "text",
+      "text": "Чем цель конфликта отличается у DO UPDATE и DO NOTHING?",
+      "options": [
+        "Обе формы запрещают указывать столбец",
+        "DO UPDATE требует цель, DO NOTHING может обойтись без неё",
+        "DO NOTHING требует цель, DO UPDATE может обойтись без неё",
+        "Цель нужна только если в таблице нет первичного ключа, и тогда она обязательна для обеих форм"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3375,
+      "type": "text",
+      "text": "Что такое EXCLUDED в ON CONFLICT DO UPDATE?",
+      "options": [
+        "Строка, которая уже лежит в таблице",
+        "Строка из предыдущей транзакции",
+        "Строка, которую пытались вставить",
+        "Пустая строка, если конфликт случился"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3376,
+      "type": "text",
+      "text": "Что сделает UPDATE FROM, если одной строке цели подошло несколько строк источника?",
+      "options": [
+        "Обновит цель один раз для каждой строки источника",
+        "Завершится ошибкой cardinality_violation",
+        "Пропустит такую строку цели",
+        "Обновит цель один раз, но какая строка источника победит, не гарантировано"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3377,
+      "type": "text",
+      "text": "По каким столбцам соединяет NATURAL JOIN?",
+      "options": [
+        "По всем столбцам с одинаковыми именами",
+        "Только по первичным ключам",
+        "По столбцам одного типа, даже если имена разные",
+        "Ни по каким: это синоним CROSS JOIN"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3378,
+      "type": "text",
+      "text": "Сколько раз столбец id попадёт в результат JOIN ... USING (id)?",
+      "options": [
+        "Дважды, с именами таблиц",
+        "Один раз",
+        "Ни разу: USING оставляет только неключевые столбцы",
+        "Столько раз, сколько совпавших строк"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3379,
+      "type": "text",
+      "text": "Чему равно сравнение n = ALL(пустой массив int)?",
+      "options": [
+        "NULL",
+        "Ложь для любого n",
+        "Истина: нет элемента, который нарушил бы сравнение",
+        "Ошибка"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3380,
+      "type": "text",
+      "text": "На что влияет FILTER у одного агрегата в списке SELECT?",
+      "options": [
+        "Все агрегаты этого запроса",
+        "Предложение WHERE",
+        "GROUP BY",
+        "Только этот агрегат"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3381,
+      "type": "text",
+      "text": "Коммутативен ли EXCEPT?",
+      "options": [
+        "Нет. A EXCEPT B и B EXCEPT A — разные результаты",
+        "Да, как UNION",
+        "Да, но только EXCEPT ALL",
+        "Да, если в обоих входах нет дублей"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3382,
+      "type": "text",
+      "text": "Что может читать коррелированный подзапрос?",
+      "options": [
+        "Только свои собственные таблицы",
+        "Столбцы текущей строки внешнего запроса",
+        "Только константы из WITH",
+        "Результат ORDER BY внешнего запроса"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3383,
+      "type": "text",
+      "text": "Какие значения входит в generate_series(start, stop, step) при положительном шаге?",
+      "options": [
+        "Только start",
+        "start и все числа до stop, даже между шагами",
+        "start и каждый шаг, который не перешагнул stop",
+        "Все числа строго меньше stop"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3384,
+      "type": "text",
+      "text": "Чему равно NULL IS NOT DISTINCT FROM NULL?",
+      "options": [
+        "NULL",
+        "Ложь",
+        "Ошибка",
+        "Истина"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3385,
+      "type": "text",
+      "text": "Сколько раз можно прочитать один нерекурсивный CTE?",
+      "options": [
+        "Несколько раз в одном операторе",
+        "Только один раз",
+        "Только из рекурсивной части",
+        "Только если написать MATERIALIZED"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 3386,
+      "type": "text",
+      "text": "Что нужно, чтобы соединить таблицу саму с собой?",
+      "options": [
+        "Два одинаковых первичных ключа",
+        "Два псевдонима этой таблицы",
+        "Ключевое слово SELF",
+        "Предварительный DISTINCT"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 3387,
+      "type": "text",
+      "text": "Когда строка (a, b) IS NULL истинна?",
+      "options": [
+        "Когда хотя бы одно поле NULL",
+        "Когда a равно b",
+        "Когда оба поля NULL",
+        "Никогда: IS NULL применим только к столбцу"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 3388,
+      "type": "text",
+      "text": "Какую версию строки показывает RETURNING у UPDATE?",
+      "options": [
+        "Строку до SET",
+        "Число обновлённых строк",
+        "Только столбцы из WHERE",
+        "Строку после присваивания"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 3389,
+      "type": "boolean",
+      "text": "FULL JOIN двух пустых входов возвращает одну строку из NULL.",
+      "correct": false
+    },
+    {
+      "id": 3390,
+      "type": "boolean",
+      "text": "Запись FROM a, b — это перекрёстное соединение.",
+      "correct": true
+    },
+    {
+      "id": 3391,
+      "type": "boolean",
+      "text": "EXISTS ложно, если подзапрос вернул строку со значением NULL.",
+      "correct": false
+    },
+    {
+      "id": 3392,
+      "type": "boolean",
+      "text": "Условие n IN (SELECT 1 WHERE false) истинно для n = 1.",
+      "correct": false
+    },
+    {
+      "id": 3393,
+      "type": "boolean",
+      "text": "ON CONFLICT DO NOTHING глушит нарушение CHECK.",
+      "correct": false
+    },
+    {
+      "id": 3394,
+      "type": "boolean",
+      "text": "Скобки могут заставить UNION выполниться раньше INTERSECT.",
+      "correct": true
+    },
+    {
+      "id": 3395,
+      "type": "boolean",
+      "text": "INTERSECT коммутативен.",
+      "correct": true
+    },
+    {
+      "id": 3396,
+      "type": "boolean",
+      "text": "Предикат IS DISTINCT FROM может вернуть NULL.",
+      "correct": false
+    },
+    {
+      "id": 3397,
+      "type": "boolean",
+      "text": "n BETWEEN 4 AND 2 совпадает с n BETWEEN SYMMETRIC 4 AND 2.",
+      "correct": false
+    },
+    {
+      "id": 3398,
+      "type": "boolean",
+      "text": "Одна строка справа может дать несколько строк RIGHT JOIN, если слева несколько совпадений.",
+      "correct": true
+    },
+    {
+      "id": 3399,
+      "type": "boolean",
+      "text": "UPDATE FROM вставляет в цель строки, которых там не было.",
+      "correct": false
+    },
+    {
+      "id": 3400,
+      "type": "boolean",
+      "text": "Поздний CTE в одном WITH может читать более ранний CTE.",
+      "correct": true
+    },
+    {
+      "id": 3401,
+      "type": "boolean",
+      "text": "Сравнение (a, b) = (1, NULL) находит строку, где b равен NULL.",
+      "correct": false
+    },
+    {
+      "id": 3402,
+      "type": "boolean",
+      "text": "position('b' in 'abc') возвращает 0.",
+      "correct": false
+    },
+    {
+      "id": 3403,
+      "type": "boolean",
+      "text": "INSERT INTO t DEFAULT VALUES вставляет одну строку из значений по умолчанию.",
+      "correct": true
+    },
+    {
+      "id": 3404,
+      "type": "boolean",
+      "text": "Скалярный подзапрос, который не вернул строк, даёт 0.",
+      "correct": false
+    },
+    {
+      "id": 3405,
+      "type": "recall",
+      "text": "Сколько строк даст CROSS JOIN таблицы из 4 строк и таблицы из 5 строк?",
+      "answer": "20."
+    },
+    {
+      "id": 3406,
+      "type": "recall",
+      "text": "Что будет, если скалярный подзапрос вернёт две строки?",
+      "answer": "Ошибка: скалярный подзапрос должен вернуть не больше одной строки."
+    },
+    {
+      "id": 3407,
+      "type": "recall",
+      "text": "Какое соединение сохраняет несовпавшие строки с обеих сторон?",
+      "answer": "FULL JOIN."
+    },
+    {
+      "id": 3408,
+      "type": "recall",
+      "text": "Что ON CONFLICT DO UPDATE указывает целью конфликта?",
+      "answer": "Уникальный индекс или уникальное ограничение."
+    },
+    {
+      "id": 3409,
+      "type": "recall",
+      "text": "Что изменится в NATURAL JOIN, если в обе таблицы добавить столбец с одним именем?",
+      "answer": "Новый столбец тоже войдёт в условие соединения."
+    },
+    {
+      "id": 3410,
+      "type": "recall",
+      "text": "Что делает INSERT ... ON CONFLICT DO UPDATE, если конфликта нет?",
+      "answer": "Вставляет строку."
+    },
+    {
+      "id": 3411,
+      "type": "recall",
+      "text": "Что возвращает DELETE ... RETURNING?",
+      "answer": "Удалённые строки."
+    },
+    {
+      "id": 3412,
+      "type": "recall",
+      "text": "Где по умолчанию оказываются NULL при ORDER BY n ASC?",
+      "answer": "В конце: NULLS LAST."
+    },
+    {
+      "id": 3413,
+      "type": "recall",
+      "text": "Что возвращает INSERT ... RETURNING?",
+      "answer": "Вставленные строки."
+    },
+    {
+      "id": 3414,
+      "type": "recall",
+      "text": "Через какое имя DO UPDATE читает уже хранящуюся строку?",
+      "answer": "Через имя целевой таблицы."
+    },
+    {
+      "id": 3415,
+      "type": "recall",
+      "text": "Обязан ли выполниться нерекурсивный CTE, который состоит из SELECT и на который никто не сослался?",
+      "answer": "Нет. У такого CTE нет обязательного побочного эффекта, и планировщик может его отбросить."
+    },
+    {
+      "id": 3416,
+      "type": "recall",
+      "text": "Чему в стандарте SQL соответствует LIMIT 1?",
+      "answer": "FETCH FIRST 1 ROW ONLY."
+    },
+    {
+      "id": 3417,
+      "type": "recall",
+      "text": "Кроме ORDER BY, где PostgreSQL ещё принимает псевдоним из списка SELECT?",
+      "answer": "В GROUP BY."
+    },
+    {
+      "id": 3418,
+      "type": "recall",
+      "text": "Чему равно (1, NULL) IS NOT NULL?",
+      "answer": "Ложь. IS NOT NULL для строки истинен, только когда все поля не NULL."
+    },
+    {
+      "id": 3419,
+      "type": "recall",
+      "text": "Как записать антисоединение через LEFT JOIN?",
+      "answer": "LEFT JOIN и WHERE по ключу правой стороны IS NULL."
+    },
+    {
+      "id": 3420,
+      "type": "recall",
+      "text": "Сколько копий значения вычитает EXCEPT ALL?",
+      "answer": "Столько, сколько раз это значение встретилось справа, не больше."
+    }
+  ]
+}
