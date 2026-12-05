@@ -18,4 +18,5 @@ export type RatingLevel = {
   level: number
   intoLevel: number
   needForNext: number
+  maxed: boolean
 }

@@ -43,8 +43,31 @@
     }
   },
   "header": {
-    "rating": "{{level}} · {{score}}",
-    "ratingLabel": "Level {{level}}, {{score}} points"
+    "rating": "{{name}} · {{score}}",
+    "ratingLabel": "{{name}}, {{place}}, {{score}} points",
+    "ranks": {
+      "rookie": "Rookie",
+      "apprentice": "Apprentice",
+      "practitioner": "Practitioner",
+      "experienced": "Experienced",
+      "veteran": "Veteran",
+      "master": "Master",
+      "grandmaster": "Grandmaster",
+      "legend": "Legend"
+    },
+    "ratingMenu": {
+      "place": "Level {{current}} of {{total}}",
+      "progress": "{{current}} of {{need}} to {{next}}",
+      "maxed": "Highest rank",
+      "range": "Growth period",
+      "week": "Week",
+      "month": "Month",
+      "year": "Year",
+      "gainedWeek": "{{value}} this week",
+      "gainedMonth": "{{value}} this month",
+      "gainedYear": "{{value}} this year",
+      "point": "{{date}}: {{score}}"
+    }
   },
   "settings": {
     "title": "Settings",
@@ -54,7 +77,7 @@
     "ratingTitle": "Rating",
     "points": "A correct answer scores by pack level: junior +1, middle +2, senior +3.",
     "streak": "The multiplier is how many days in a row you played before today. Seven days in a row before today multiply the answer by 7. Yesterday only is ×1. A gap yesterday is also ×1.",
-    "levels": "Level 0 is under 1000 points. Each next threshold doubles: 2000, 4000, 8000, 16000, 32000.",
+    "levels": "Eight ranks: Rookie from 0, Apprentice from 1,000, Practitioner from 3,000, Experienced from 7,000, Veteran from 15,000, Master from 31,000, Grandmaster from 63,000, Legend from 127,000.",
     "resetTitle": "Statistics",
     "resetDescription": "Reset deletes activity, points, and rating history on this device.",
     "reset": "Reset all statistics",
