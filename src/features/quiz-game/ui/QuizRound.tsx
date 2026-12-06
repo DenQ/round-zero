@@ -1,10 +1,10 @@
-import Alert from '@mui/material/Alert'
 import Stack from '@mui/material/Stack'
 import { useTranslation } from 'react-i18next'
 import type { ActivityPackRef } from '@entities/activity'
 import { isQuestionCorrect, QuestionCard, type Question } from '@entities/question'
 import { FlagCrookedQuestionButton } from '@features/flag-crooked-question'
-import { packLevelLabel, packTopicLabel } from '@shared/lib/packs'
+import { packLabel } from '@shared/lib/packs'
+import { usePackNavVisible } from '@shared/lib/nav/PackNavVisibleContext'
 import { useTimerSettings } from '../model/timer-settings'
 import { useQuestionTimer } from '../model/useQuestionTimer'
 import { GameHeader } from './GameHeader'
@@ -19,7 +19,6 @@ type QuizRoundProps = {
   total: number
   selectedIndex: number | null
   revealed: boolean
-  timedOut: boolean
   reviewing: boolean
   correctCount: number
   incorrectCount: number
@@ -41,7 +40,6 @@ export function QuizRound({
   total,
   selectedIndex,
   revealed,
-  timedOut,
   reviewing,
   correctCount,
   incorrectCount,
@@ -53,6 +51,7 @@ export function QuizRound({
   onExpire,
 }: QuizRoundProps) {
   const { t } = useTranslation()
+  const packNavVisible = usePackNavVisible()
   const timerSettings = useTimerSettings()
   const timer = useQuestionTimer({
     questionKey: frontierQuestionId,
@@ -87,19 +86,12 @@ export function QuizRound({
       <QuestionCard
         question={question}
         index={step}
-        topicLabel={packTopicLabel(pack, t)}
-        levelLabel={packLevelLabel(pack, t)}
+        contextLabel={packNavVisible ? undefined : packLabel(pack, t)}
         selectedIndex={selectedIndex}
         revealed={revealed}
         onSelect={onSelect}
         headerEnd={<FlagCrookedQuestionButton question={question} pack={pack} />}
       />
-
-      {revealed ? (
-        <Alert severity={isCorrect ? 'success' : 'error'}>
-          {isCorrect ? t('quiz.game.correct') : timedOut ? t('quiz.game.timedOut') : t('quiz.game.incorrect')}
-        </Alert>
-      ) : null}
     </Stack>
   )
 }

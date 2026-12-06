@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Outlet, useLocation } from 'react-router-dom'
 import { clearResumeIntentIfLeft } from '@entities/saved-game'
+import { PackNavVisibleProvider } from '@shared/lib/nav/PackNavVisibleContext'
 import { AppHeader } from './AppHeader'
 import { AppSidebar } from './AppSidebar'
 import { MobileNavSheet } from './MobileNavSheet'
@@ -53,9 +54,13 @@ export function AppLayout() {
         onOpen={() => setMobileOpen(true)}
         onClose={() => setMobileOpen(false)}
       />
-      <Box component="main" sx={{ flexGrow: 1, p: 3, minWidth: 0 }}>
+      <Box component="main" sx={{ flexGrow: 1, minWidth: 0, px: { xs: 2, md: 4 }, pb: 6 }}>
         <Toolbar />
-        <Outlet />
+        <Box sx={{ maxWidth: 720, width: '100%', mx: 'auto', pt: { xs: 2, md: 4 } }}>
+          <PackNavVisibleProvider visible={isDesktop && desktopOpen}>
+            <Outlet />
+          </PackNavVisibleProvider>
+        </Box>
       </Box>
     </Box>
   )

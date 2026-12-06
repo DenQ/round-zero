@@ -37,8 +37,8 @@ export function getActivityLevelRange(level: ActivityLevel): ActivityLevelRange 
   return LEVEL_RANGES[level]
 }
 
-const LIGHT_LEVELS = ['#e8eef5', '#c5ddf5', '#7eb6e8', '#3b82c4', '#1a4f8b'] as const
-const DARK_LEVELS = ['#2d333b', '#122a4a', '#1d4e89', '#2b7bc1', '#5eb0f0'] as const
+const LIGHT_LEVELS = ['#e7e3da', '#c9c3b6', '#8e887c', '#4e4a44', '#161513'] as const
+const DARK_LEVELS = ['#2a2824', '#45423c', '#6f6a62', '#b7b1a6', '#f3f0e8'] as const
 
 export function getActivityLevelColor(level: ActivityLevel, mode: 'light' | 'dark'): string {
   return mode === 'dark' ? DARK_LEVELS[level] : LIGHT_LEVELS[level]

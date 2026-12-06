@@ -30,7 +30,6 @@ export function QuizGame({ questions, pack }: QuizGameProps) {
         total={game.total}
         selectedIndex={game.selectedIndex}
         revealed={game.revealed}
-        timedOut={game.timedOut}
         reviewing={game.reviewing}
         correctCount={game.correctCount}
         incorrectCount={game.incorrectCount}
@@ -68,7 +67,6 @@ export function QuizGame({ questions, pack }: QuizGameProps) {
       pool={game.pool}
       poolMode={game.poolMode}
       onPoolModeChange={game.setPoolMode}
-      roundSize={game.roundSize}
       resolvedRoundSize={game.resolvedRoundSize}
       onRoundSizeChange={game.setRoundSize}
       typeFilter={game.typeFilter}

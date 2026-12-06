@@ -17,26 +17,24 @@ type RoundResultProps = {
 
 export function RoundResult({ pack, score, total, onReplay, canReplay, onBackToPack }: RoundResultProps) {
   const { t } = useTranslation()
-  const missed = total - score
 
   return (
-    <Stack spacing={3} sx={{ alignItems: 'center', py: 4 }}>
-      <Typography variant="h4" component="h1">
-        {t('quiz.game.resultTitle')}
-      </Typography>
-      <PackContext pack={pack} />
-
-      <Stack spacing={0.5} sx={{ alignItems: 'center' }}>
-        <Typography variant="h2" component="p" sx={{ fontVariantNumeric: 'tabular-nums' }}>
+    <Stack spacing={4} sx={{ alignItems: 'center', py: 6 }}>
+      <Stack spacing={1} sx={{ alignItems: 'center' }}>
+        <Typography
+          component="p"
+          sx={{
+            fontSize: 'clamp(4.5rem, 14vw, 6rem)',
+            fontWeight: 500,
+            lineHeight: 1,
+            letterSpacing: '-0.04em',
+            fontVariantNumeric: 'tabular-nums',
+          }}
+        >
           {score}
         </Typography>
-        <Typography color="text.secondary">{t('quiz.game.resultPoints')}</Typography>
-        <Typography>{t('quiz.game.resultScore', { score, total })}</Typography>
-      </Stack>
-
-      <Stack direction="row" spacing={4}>
-        <Stat label={t('quiz.game.correct')} value={score} />
-        <Stat label={t('quiz.game.incorrect')} value={missed} />
+        <Typography color="text.secondary">{t('quiz.game.resultScore', { score, total })}</Typography>
+        <PackContext pack={pack} />
       </Stack>
 
       <Stack direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap', justifyContent: 'center' }}>
@@ -53,19 +51,6 @@ export function RoundResult({ pack, score, total, onReplay, canReplay, onBackToP
           {t('quiz.game.backToPack')}
         </Button>
       </Stack>
-    </Stack>
-  )
-}
-
-function Stat({ label, value }: { label: string; value: number }) {
-  return (
-    <Stack spacing={0.25} sx={{ alignItems: 'center', minWidth: 96 }}>
-      <Typography variant="h5" component="p" sx={{ fontVariantNumeric: 'tabular-nums' }}>
-        {value}
-      </Typography>
-      <Typography variant="body2" color="text.secondary">
-        {label}
-      </Typography>
     </Stack>
   )
 }

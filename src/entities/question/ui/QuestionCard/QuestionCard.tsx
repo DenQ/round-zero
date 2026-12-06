@@ -1,7 +1,4 @@
 import type { ReactNode } from 'react'
-import Card from '@mui/material/Card'
-import CardContent from '@mui/material/CardContent'
-import Chip from '@mui/material/Chip'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 import { useTranslation } from 'react-i18next'
@@ -11,12 +8,12 @@ import type { Question } from '../../model/types'
 import styles from './QuestionCard.module.css'
 
 const OPTION_LABELS = ['A', 'B', 'C', 'D'] as const
+const SHORT_OPTION_LENGTH = 24
 
 type QuestionCardProps = {
   question: Question
   index: number
-  topicLabel?: string
-  levelLabel?: string
+  contextLabel?: string
   selectedIndex?: number | null
   revealed?: boolean
   onSelect?: (optionIndex: number) => void
@@ -26,8 +23,7 @@ type QuestionCardProps = {
 export function QuestionCard({
   question,
   index,
-  topicLabel,
-  levelLabel,
+  contextLabel,
   selectedIndex = null,
   revealed = false,
   onSelect,
@@ -36,55 +32,60 @@ export function QuestionCard({
   const { t } = useTranslation()
 
   return (
-    <Card variant="outlined" component="article">
-      <CardContent>
+    <article>
+      <Stack
+        direction="row"
+        spacing={1}
+        sx={{ mb: 2, alignItems: 'center', justifyContent: 'space-between' }}
+      >
         <Stack
           direction="row"
-          spacing={1}
-          sx={{ mb: 1.5, alignItems: 'center', justifyContent: 'space-between' }}
+          spacing={1.5}
+          useFlexGap
+          sx={{ alignItems: 'baseline', flexWrap: 'wrap', minWidth: 0 }}
         >
-          <Stack direction="row" spacing={1} sx={{ alignItems: 'center', flexWrap: 'wrap', minWidth: 0 }}>
-            <Typography variant="subtitle2" color="text.secondary">
-              {t('quiz.question', { n: index + 1 })}
+          <Typography variant="body2" color="text.secondary">
+            {t('quiz.question', { n: index + 1 })}
+          </Typography>
+          {contextLabel ? (
+            <Typography variant="body2" color="text.secondary">
+              {contextLabel}
             </Typography>
-            {question.type === 'code' && question.language ? (
-              <Chip size="small" label={question.language.toUpperCase()} />
-            ) : null}
-            {topicLabel ? <Chip size="small" variant="outlined" label={topicLabel} /> : null}
-            {levelLabel ? <Chip size="small" variant="outlined" label={levelLabel} /> : null}
-          </Stack>
-          {headerEnd ? (
-            <Stack sx={{ flexShrink: 0, ml: 1 }}>{headerEnd}</Stack>
+          ) : question.type === 'code' && question.language ? (
+            <Typography variant="body2" color="text.secondary" sx={{ letterSpacing: '0.04em' }}>
+              {question.language.toUpperCase()}
+            </Typography>
           ) : null}
         </Stack>
+        {headerEnd ? <Stack sx={{ flexShrink: 0 }}>{headerEnd}</Stack> : null}
+      </Stack>
 
-        {question.type === 'code' ? (
-          <CodeBlock code={question.text} language={question.language} />
-        ) : (
-          <Typography variant="body1" className={styles.prompt}>
-            {question.text}
+      {question.type === 'code' ? (
+        <CodeBlock code={question.text} language={question.language} />
+      ) : (
+        <Typography component="p" className={styles.prompt} sx={{ fontSize: '1.25rem', lineHeight: 1.45 }}>
+          {question.text}
+        </Typography>
+      )}
+
+      <QuestionActions
+        question={question}
+        selectedIndex={selectedIndex}
+        revealed={revealed}
+        onSelect={onSelect}
+      />
+
+      {question.type === 'recall' && revealed ? (
+        <div className={styles.answer}>
+          <Typography variant="subtitle2" color="text.secondary">
+            {t('quiz.game.answer')}
           </Typography>
-        )}
-
-        <QuestionActions
-          question={question}
-          selectedIndex={selectedIndex}
-          revealed={revealed}
-          onSelect={onSelect}
-        />
-
-        {question.type === 'recall' && revealed ? (
-          <div className={styles.answer}>
-            <Typography variant="subtitle2" color="text.secondary">
-              {t('quiz.game.answer')}
-            </Typography>
-            <Typography variant="body1" className={styles.answerText}>
-              {question.answer}
-            </Typography>
-          </div>
-        ) : null}
-      </CardContent>
-    </Card>
+          <Typography variant="body1" className={styles.answerText}>
+            {question.answer}
+          </Typography>
+        </div>
+      ) : null}
+    </article>
   )
 }
 
@@ -102,9 +103,10 @@ function QuestionActions({
   const { t } = useTranslation()
   const correctIndex = getQuestionCorrectIndex(question)
   const options = questionOptions(question, t)
+  const grid = usesOptionGrid(question.type, options)
 
   return (
-    <ul className={styles.options}>
+    <ul className={grid ? `${styles.options} ${styles.optionsGrid}` : styles.options}>
       {options.map((option, optionIndex) => {
         if (!onSelect) {
           return (
@@ -152,6 +154,17 @@ function questionOptions(
     label: OPTION_LABELS[optionIndex],
     text,
   }))
+}
+
+function usesOptionGrid(
+  type: Question['type'],
+  options: { text: string }[],
+): boolean {
+  if (type === 'boolean' || type === 'recall') {
+    return false
+  }
+
+  return options.every((option) => option.text.trim().length <= SHORT_OPTION_LENGTH && !option.text.includes('\n'))
 }
 
 function optionStatus(

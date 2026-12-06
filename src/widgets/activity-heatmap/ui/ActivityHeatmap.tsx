@@ -1,5 +1,4 @@
 import Box from '@mui/material/Box'
-import Paper from '@mui/material/Paper'
 import Stack from '@mui/material/Stack'
 import Tooltip from '@mui/material/Tooltip'
 import Typography from '@mui/material/Typography'
@@ -61,7 +60,7 @@ export function ActivityHeatmap() {
   }, [weeks.length])
 
   return (
-    <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, minWidth: 0 }}>
+    <Box sx={{ minWidth: 0 }}>
       <Stack spacing={1.5} sx={{ minWidth: 0 }}>
         <Stack spacing={0.25}>
           <Typography variant="subtitle1" component="h2" sx={{ fontWeight: 600 }}>
@@ -117,9 +116,12 @@ export function ActivityHeatmap() {
                     lineHeight: `${cell}px`,
                     fontSize: 10,
                     overflow: 'hidden',
+                    whiteSpace: 'nowrap',
                   }}
                 >
-                  {WEEKDAY_LABELS.has(weekday) ? t(`home.activity.weekdays.${weekday}`) : ''}
+                  {WEEKDAY_LABELS.has(weekday) && cell >= 14
+                    ? t(`home.activity.weekdays.${weekday}`)
+                    : ''}
                 </Typography>
                 {weeks.map((week) => (
                   <HeatmapCell
@@ -173,7 +175,7 @@ export function ActivityHeatmap() {
           locale={locale}
         />
       </Stack>
-    </Paper>
+    </Box>
   )
 }
 
@@ -225,7 +227,7 @@ function HeatmapCell({
           borderRadius: '2px',
           bgcolor: getActivityLevelColor(level, mode),
           boxShadow: selected
-            ? `0 0 0 ${RING}px ${mode === 'dark' ? '#f0f6fc' : '#1f2328'}`
+            ? `0 0 0 ${RING}px ${mode === 'dark' ? '#f3f0e8' : '#161513'}`
             : cellShadow(mode),
           cursor: 'pointer',
           display: 'block',
@@ -381,5 +383,5 @@ function cellLabel(day: HeatmapDay, locale: string, t: TFunction) {
 }
 
 function cellShadow(mode: 'light' | 'dark'): string {
-  return mode === 'dark' ? 'inset 0 0 0 1px rgba(255, 255, 255, 0.05)' : 'inset 0 0 0 1px rgba(27, 31, 36, 0.06)'
+  return mode === 'dark' ? 'inset 0 0 0 1px rgba(243, 240, 232, 0.06)' : 'inset 0 0 0 1px rgba(22, 21, 19, 0.06)'
 }

@@ -27,10 +27,7 @@ export function AppHeader({ menuExpanded, menuLabel, onToggleMenu }: AppHeaderPr
   const settingsLabel = t('nav.settings')
 
   return (
-    <AppBar
-      position="fixed"
-      sx={{ zIndex: (theme) => theme.zIndex.drawer + 1 }}
-    >
+    <AppBar position="fixed" sx={{ zIndex: (theme) => theme.zIndex.drawer + 1 }}>
       <Toolbar>
         <Tooltip title={menuLabel}>
           <IconButton
@@ -49,7 +46,7 @@ export function AppHeader({ menuExpanded, menuLabel, onToggleMenu }: AppHeaderPr
           noWrap
           component={Link}
           to="/"
-          sx={{ color: 'inherit', textDecoration: 'none' }}
+          sx={{ color: 'inherit', textDecoration: 'none', fontWeight: 500, letterSpacing: '-0.02em' }}
         >
           {t('app.title')}
         </Typography>

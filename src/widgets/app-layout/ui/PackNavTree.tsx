@@ -170,7 +170,9 @@ function LevelLink({
       sx={{
         pl: 5,
         '&.active': {
-          bgcolor: 'action.selected',
+          bgcolor: 'transparent',
+          boxShadow: (theme) => `inset 2px 0 0 ${theme.palette.text.primary}`,
+          '& .MuiListItemText-primary': { fontWeight: 600 },
         },
       }}
     >
