@@ -31,6 +31,7 @@ type GameHeaderProps = {
   pauseEnabled: boolean
   canGoBack: boolean
   canGoNext: boolean
+  dense?: boolean
   onTogglePause: () => void
   onBack: () => void
   onNext: () => void
@@ -49,6 +50,7 @@ export function GameHeader({
   pauseEnabled,
   canGoBack,
   canGoNext,
+  dense = false,
   onTogglePause,
   onBack,
   onNext,
@@ -65,13 +67,13 @@ export function GameHeader({
   return (
     <Stack
       component="header"
-      direction="row"
-      spacing={compact ? 1 : 2}
+      direction={dense ? 'column' : 'row'}
+      spacing={dense ? 0.5 : compact ? 1 : 2}
       useFlexGap
       sx={{
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        flexWrap: 'wrap',
+        alignItems: dense ? 'stretch' : 'center',
+        justifyContent: dense ? 'flex-start' : 'space-between',
+        flexWrap: dense ? 'nowrap' : 'wrap',
         rowGap: compact ? 0.5 : 1,
       }}
     >
@@ -109,7 +111,8 @@ export function GameHeader({
         ) : null}
       </Stack>
       <RoundControls
-        compact={compact}
+        compact={compact || dense}
+        alignEnd={!dense}
         remainingMs={remainingMs}
         timerPhase={timerPhase}
         timerMode={timerMode}
@@ -133,6 +136,7 @@ function useCompactHeader(): boolean {
 
 function RoundControls({
   compact,
+  alignEnd,
   remainingMs,
   timerPhase,
   timerMode,
@@ -144,6 +148,7 @@ function RoundControls({
   onNext,
 }: {
   compact: boolean
+  alignEnd: boolean
   remainingMs: number
   timerPhase: QuestionTimerPhase
   timerMode: 'main' | 'penalty'
@@ -161,7 +166,11 @@ function RoundControls({
   const nextLabel = t('quiz.game.next')
 
   return (
-    <Stack direction="row" spacing={compact ? 0.25 : 1} sx={{ alignItems: 'center', ml: 'auto' }}>
+    <Stack
+      direction="row"
+      spacing={compact ? 0.25 : 1}
+      sx={{ alignItems: 'center', ml: alignEnd ? 'auto' : 0 }}
+    >
       <Typography
         variant="body1"
         aria-label={timeLabel}

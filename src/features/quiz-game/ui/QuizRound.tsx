@@ -3,11 +3,14 @@ import { useTranslation } from 'react-i18next'
 import type { ActivityPackRef } from '@entities/activity'
 import { isQuestionCorrect, QuestionCard, type Question } from '@entities/question'
 import { FlagCrookedQuestionButton } from '@features/flag-crooked-question'
+import { useContentWide } from '@shared/lib/layout/ContentWideContext'
 import { packLabel } from '@shared/lib/packs'
 import { usePackNavVisible } from '@shared/lib/nav/PackNavVisibleContext'
+import { useRoundLayout } from '../model/round-layout'
 import { useTimerSettings } from '../model/timer-settings'
 import { useQuestionTimer } from '../model/useQuestionTimer'
 import { GameHeader } from './GameHeader'
+import styles from './QuizRound.module.css'
 
 type QuizRoundProps = {
   pack: ActivityPackRef
@@ -52,6 +55,9 @@ export function QuizRound({
 }: QuizRoundProps) {
   const { t } = useTranslation()
   const packNavVisible = usePackNavVisible()
+  const { layout } = useRoundLayout()
+  const split = layout === 'split'
+  useContentWide(split)
   const timerSettings = useTimerSettings()
   const timer = useQuestionTimer({
     questionKey: frontierQuestionId,
@@ -62,36 +68,74 @@ export function QuizRound({
     onExpire,
   })
   const isCorrect = selectedIndex !== null && isQuestionCorrect(question, selectedIndex)
+  const contextLabel = packNavVisible ? undefined : packLabel(pack, t)
+  const header = (
+    <GameHeader
+      questionId={question.id}
+      step={step}
+      total={total}
+      correctCount={correctCount}
+      incorrectCount={incorrectCount}
+      pendingCorrect={!reviewing && revealed ? isCorrect : null}
+      remainingMs={timer.remainingMs}
+      timerPhase={timer.phase}
+      timerMode={timer.mode}
+      pauseEnabled={timerSettings.pauseEnabled}
+      canGoBack={canGoBack}
+      canGoNext={canGoNext}
+      dense={split}
+      onTogglePause={timer.togglePause}
+      onBack={onBack}
+      onNext={onNext}
+    />
+  )
+
+  if (!split) {
+    return (
+      <Stack spacing={2}>
+        {header}
+        <QuestionCard
+          question={question}
+          index={step}
+          contextLabel={contextLabel}
+          selectedIndex={selectedIndex}
+          revealed={revealed}
+          onSelect={onSelect}
+          headerEnd={<FlagCrookedQuestionButton question={question} pack={pack} />}
+        />
+      </Stack>
+    )
+  }
 
   return (
-    <Stack spacing={2}>
-      <GameHeader
-        questionId={question.id}
-        step={step}
-        total={total}
-        correctCount={correctCount}
-        incorrectCount={incorrectCount}
-        pendingCorrect={!reviewing && revealed ? isCorrect : null}
-        remainingMs={timer.remainingMs}
-        timerPhase={timer.phase}
-        timerMode={timer.mode}
-        pauseEnabled={timerSettings.pauseEnabled}
-        canGoBack={canGoBack}
-        canGoNext={canGoNext}
-        onTogglePause={timer.togglePause}
-        onBack={onBack}
-        onNext={onNext}
-      />
-
-      <QuestionCard
-        question={question}
-        index={step}
-        contextLabel={packNavVisible ? undefined : packLabel(pack, t)}
-        selectedIndex={selectedIndex}
-        revealed={revealed}
-        onSelect={onSelect}
-        headerEnd={<FlagCrookedQuestionButton question={question} pack={pack} />}
-      />
-    </Stack>
+    <div className={styles.round}>
+      <div className={styles.split}>
+        <div className={styles.body}>
+          <QuestionCard question={question} index={step} part="body" />
+        </div>
+        <div className={styles.side}>
+          <div className={styles.heading}>
+            <QuestionCard
+              question={question}
+              index={step}
+              part="prompt"
+              contextLabel={contextLabel}
+              headerEnd={<FlagCrookedQuestionButton question={question} pack={pack} />}
+            />
+          </div>
+          <div className={styles.controls}>{header}</div>
+          <div className={styles.answers}>
+            <QuestionCard
+              question={question}
+              index={step}
+              part="answers"
+              selectedIndex={selectedIndex}
+              revealed={revealed}
+              onSelect={onSelect}
+            />
+          </div>
+        </div>
+      </div>
+    </div>
   )
 }

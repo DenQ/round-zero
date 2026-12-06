@@ -13,6 +13,7 @@ const SHORT_OPTION_LENGTH = 24
 type QuestionCardProps = {
   question: Question
   index: number
+  part?: 'all' | 'prompt' | 'body' | 'answers'
   contextLabel?: string
   selectedIndex?: number | null
   revealed?: boolean
@@ -23,6 +24,7 @@ type QuestionCardProps = {
 export function QuestionCard({
   question,
   index,
+  part = 'all',
   contextLabel,
   selectedIndex = null,
   revealed = false,
@@ -30,13 +32,51 @@ export function QuestionCard({
   headerEnd,
 }: QuestionCardProps) {
   const { t } = useTranslation()
+  const answers = (
+    <>
+      <QuestionActions
+        question={question}
+        selectedIndex={selectedIndex}
+        revealed={revealed}
+        onSelect={onSelect}
+        tight={part === 'answers'}
+      />
+      {question.type === 'recall' && revealed ? (
+        <div className={styles.answer}>
+          <Typography variant="subtitle2" color="text.secondary">
+            {t('quiz.game.answer')}
+          </Typography>
+          <Typography variant="body1" className={styles.answerText}>
+            {question.answer}
+          </Typography>
+        </div>
+      ) : null}
+    </>
+  )
+
+  if (part === 'answers') {
+    return answers
+  }
+
+  const body =
+    question.type === 'code' ? (
+      <CodeBlock code={question.text} language={question.language} />
+    ) : (
+      <Typography component="p" className={styles.prompt} sx={{ fontSize: '1.25rem', lineHeight: 1.45 }}>
+        {question.text}
+      </Typography>
+    )
+
+  if (part === 'body') {
+    return body
+  }
 
   return (
     <article>
       <Stack
         direction="row"
         spacing={1}
-        sx={{ mb: 2, alignItems: 'center', justifyContent: 'space-between' }}
+        sx={{ mb: part === 'prompt' ? 0 : 2, alignItems: 'center', justifyContent: 'space-between' }}
       >
         <Stack
           direction="row"
@@ -60,31 +100,9 @@ export function QuestionCard({
         {headerEnd ? <Stack sx={{ flexShrink: 0 }}>{headerEnd}</Stack> : null}
       </Stack>
 
-      {question.type === 'code' ? (
-        <CodeBlock code={question.text} language={question.language} />
-      ) : (
-        <Typography component="p" className={styles.prompt} sx={{ fontSize: '1.25rem', lineHeight: 1.45 }}>
-          {question.text}
-        </Typography>
-      )}
+      {part === 'prompt' ? null : body}
 
-      <QuestionActions
-        question={question}
-        selectedIndex={selectedIndex}
-        revealed={revealed}
-        onSelect={onSelect}
-      />
-
-      {question.type === 'recall' && revealed ? (
-        <div className={styles.answer}>
-          <Typography variant="subtitle2" color="text.secondary">
-            {t('quiz.game.answer')}
-          </Typography>
-          <Typography variant="body1" className={styles.answerText}>
-            {question.answer}
-          </Typography>
-        </div>
-      ) : null}
+      {part === 'all' ? answers : null}
     </article>
   )
 }
@@ -94,19 +112,28 @@ function QuestionActions({
   selectedIndex,
   revealed,
   onSelect,
+  tight = false,
 }: {
   question: Question
   selectedIndex: number | null
   revealed: boolean
   onSelect?: (optionIndex: number) => void
+  tight?: boolean
 }) {
   const { t } = useTranslation()
   const correctIndex = getQuestionCorrectIndex(question)
   const options = questionOptions(question, t)
   const grid = usesOptionGrid(question.type, options)
+  const className = [
+    styles.options,
+    grid ? styles.optionsGrid : '',
+    tight ? styles.optionsTight : '',
+  ]
+    .filter(Boolean)
+    .join(' ')
 
   return (
-    <ul className={grid ? `${styles.options} ${styles.optionsGrid}` : styles.options}>
+    <ul className={className}>
       {options.map((option, optionIndex) => {
         if (!onSelect) {
           return (

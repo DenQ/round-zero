@@ -53,6 +53,10 @@
   cursor: default;
 }
 
+.optionsTight {
+  margin-top: 0;
+}
+
 .optionsGrid {
   flex-direction: row;
   flex-wrap: wrap;
@@ -77,6 +81,23 @@
 .optionsGrid .optionButton:hover:not(:disabled) {
   border-color: currentColor;
   background: var(--option-hover);
+}
+
+@container round (min-width: 960px) {
+  .optionsGrid {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+
+  .optionsGrid .optionItem,
+  .optionsGrid .option {
+    flex: 1 1 auto;
+  }
+
+  .optionsGrid .option,
+  .optionsGrid .optionButton {
+    height: auto;
+  }
 }
 
 .optionButton.optionCorrect,
