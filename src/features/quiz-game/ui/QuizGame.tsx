@@ -35,7 +35,9 @@ export function QuizGame({ questions, pack }: QuizGameProps) {
         incorrectCount={game.incorrectCount}
         canGoBack={game.canGoBack}
         canGoNext={game.canGoNext}
+        canUndo={game.canUndo}
         onSelect={game.select}
+        onUndo={game.undo}
         onBack={game.back}
         onNext={game.next}
         onExpire={game.expire}
