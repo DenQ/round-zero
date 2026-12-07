@@ -34,6 +34,7 @@ export function useQuestionTimer({
   const durationRef = useRef(durationMs)
   const pauseEnabledRef = useRef(pauseEnabled)
   const questionKeyRef = useRef<number | null>(null)
+  const wasActiveRef = useRef(false)
   const clockRef = useRef<Clock>({
     mode: 'main',
     remainingMs: durationMs,
@@ -53,6 +54,8 @@ export function useQuestionTimer({
 
   useLayoutEffect(() => {
     durationRef.current = durationMs
+    const resuming = active && !wasActiveRef.current
+    wasActiveRef.current = active
 
     if (questionKey === null) {
       return
@@ -70,6 +73,10 @@ export function useQuestionTimer({
     }
 
     if (questionKeyRef.current === questionKey && clockRef.current.deadline !== 0) {
+      const clock = clockRef.current
+      if (resuming && !clock.paused) {
+        clock.deadline = performance.now() + clock.remainingMs
+      }
       return
     }
 

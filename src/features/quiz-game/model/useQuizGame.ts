@@ -145,6 +145,15 @@ export function useQuizGame(questions: Question[], pack: ActivityPackRef) {
     [commit],
   )
 
+  const undo = useCallback(() => {
+    const current = stateRef.current
+    if (current.phase !== 'playing' || current.view !== current.step || current.selectedIndex === null) {
+      return
+    }
+
+    commit({ ...current, selectedIndex: null })
+  }, [commit])
+
   const back = useCallback(() => {
     const current = stateRef.current
     if (current.phase !== 'playing' || current.view <= 0) {
@@ -281,7 +290,9 @@ export function useQuizGame(questions: Question[], pack: ActivityPackRef) {
     incorrectCount: tally.incorrect,
     canGoBack: state.view > 0,
     canGoNext: reviewing || state.selectedIndex !== null || state.expired,
+    canUndo: !reviewing && state.selectedIndex !== null,
     select,
+    undo,
     back,
     next,
     expire,

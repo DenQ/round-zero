@@ -3,6 +3,7 @@ import ArrowBackIcon from '@mui/icons-material/ArrowBack'
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
 import PauseIcon from '@mui/icons-material/Pause'
 import PlayArrowIcon from '@mui/icons-material/PlayArrow'
+import UndoIcon from '@mui/icons-material/Undo'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
 import IconButton from '@mui/material/IconButton'
@@ -31,8 +32,10 @@ type GameHeaderProps = {
   pauseEnabled: boolean
   canGoBack: boolean
   canGoNext: boolean
+  canUndo: boolean
   dense?: boolean
   onTogglePause: () => void
+  onUndo: () => void
   onBack: () => void
   onNext: () => void
 }
@@ -50,8 +53,10 @@ export function GameHeader({
   pauseEnabled,
   canGoBack,
   canGoNext,
+  canUndo,
   dense = false,
   onTogglePause,
+  onUndo,
   onBack,
   onNext,
 }: GameHeaderProps) {
@@ -119,7 +124,9 @@ export function GameHeader({
         pauseEnabled={pauseEnabled}
         canGoBack={canGoBack}
         canGoNext={canGoNext}
+        canUndo={canUndo}
         onTogglePause={onTogglePause}
+        onUndo={onUndo}
         onBack={onBack}
         onNext={onNext}
       />
@@ -143,7 +150,9 @@ function RoundControls({
   pauseEnabled,
   canGoBack,
   canGoNext,
+  canUndo,
   onTogglePause,
+  onUndo,
   onBack,
   onNext,
 }: {
@@ -155,7 +164,9 @@ function RoundControls({
   pauseEnabled: boolean
   canGoBack: boolean
   canGoNext: boolean
+  canUndo: boolean
   onTogglePause: () => void
+  onUndo: () => void
   onBack: () => void
   onNext: () => void
 }) {
@@ -195,6 +206,13 @@ function RoundControls({
               {paused ? <PlayArrowIcon /> : <PauseIcon />}
             </IconButton>
           </span>
+        </Tooltip>
+      ) : null}
+      {canUndo ? (
+        <Tooltip title={t('quiz.game.undo')} arrow>
+          <IconButton aria-label={t('quiz.game.undo')} onClick={onUndo}>
+            <UndoIcon />
+          </IconButton>
         </Tooltip>
       ) : null}
       <Tooltip title={t('quiz.game.back')} arrow>

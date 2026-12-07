@@ -27,7 +27,9 @@ type QuizRoundProps = {
   incorrectCount: number
   canGoBack: boolean
   canGoNext: boolean
+  canUndo: boolean
   onSelect: (optionIndex: number) => void
+  onUndo: () => void
   onBack: () => void
   onNext: () => void
   onExpire: () => void
@@ -48,7 +50,9 @@ export function QuizRound({
   incorrectCount,
   canGoBack,
   canGoNext,
+  canUndo,
   onSelect,
+  onUndo,
   onBack,
   onNext,
   onExpire,
@@ -83,8 +87,10 @@ export function QuizRound({
       pauseEnabled={timerSettings.pauseEnabled}
       canGoBack={canGoBack}
       canGoNext={canGoNext}
+      canUndo={canUndo}
       dense={split}
       onTogglePause={timer.togglePause}
+      onUndo={onUndo}
       onBack={onBack}
       onNext={onNext}
     />

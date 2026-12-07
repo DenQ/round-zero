@@ -188,6 +188,7 @@
       "penalty": "penalty",
       "pause": "Pause",
       "resume": "Resume timer",
+      "undo": "Undo answer",
       "back": "Previous question",
       "next": "Next",
       "timedOut": "Time is up",
