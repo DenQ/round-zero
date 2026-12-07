@@ -2,10 +2,12 @@ import Box from '@mui/material/Box'
 import Toolbar from '@mui/material/Toolbar'
 import { useTheme } from '@mui/material/styles'
 import useMediaQuery from '@mui/material/useMediaQuery'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Outlet, useLocation } from 'react-router-dom'
 import { clearResumeIntentIfLeft } from '@entities/saved-game'
+import { ContentWideProvider } from '@shared/lib/layout/ContentWideContext'
+import { PackNavVisibleProvider } from '@shared/lib/nav/PackNavVisibleContext'
 import { AppHeader } from './AppHeader'
 import { AppSidebar } from './AppSidebar'
 import { MobileNavSheet } from './MobileNavSheet'
@@ -22,6 +24,10 @@ export function AppLayout() {
   const [desktopOpen, setDesktopOpen] = useState(true)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [layoutIsDesktop, setLayoutIsDesktop] = useState(isDesktop)
+  const [contentWide, setContentWide] = useState(false)
+  const setWide = useCallback((wide: boolean) => {
+    setContentWide(wide)
+  }, [])
 
   if (layoutIsDesktop !== isDesktop) {
     setLayoutIsDesktop(isDesktop)
@@ -53,9 +59,22 @@ export function AppLayout() {
         onOpen={() => setMobileOpen(true)}
         onClose={() => setMobileOpen(false)}
       />
-      <Box component="main" sx={{ flexGrow: 1, p: 3, minWidth: 0 }}>
+      <Box component="main" sx={{ flexGrow: 1, minWidth: 0, px: { xs: 2, md: 4 }, pb: 6 }}>
         <Toolbar />
-        <Outlet />
+        <Box
+          sx={{
+            maxWidth: contentWide ? 1200 : 720,
+            width: '100%',
+            mx: 'auto',
+            pt: { xs: 2, md: 4 },
+          }}
+        >
+          <ContentWideProvider onChange={setWide}>
+            <PackNavVisibleProvider visible={isDesktop && desktopOpen}>
+              <Outlet />
+            </PackNavVisibleProvider>
+          </ContentWideProvider>
+        </Box>
       </Box>
     </Box>
   )

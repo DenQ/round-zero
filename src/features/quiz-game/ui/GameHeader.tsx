@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import ArrowBackIcon from '@mui/icons-material/ArrowBack'
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
 import PauseIcon from '@mui/icons-material/Pause'
 import PlayArrowIcon from '@mui/icons-material/PlayArrow'
 import Box from '@mui/material/Box'
@@ -8,6 +9,8 @@ import IconButton from '@mui/material/IconButton'
 import Stack from '@mui/material/Stack'
 import Tooltip from '@mui/material/Tooltip'
 import Typography from '@mui/material/Typography'
+import { useTheme } from '@mui/material/styles'
+import useMediaQuery from '@mui/material/useMediaQuery'
 import { useTranslation } from 'react-i18next'
 import { useActivity, type QuestionAttempt } from '@entities/activity'
 import { formatQuestionTime, type QuestionTimerPhase } from '../model/useQuestionTimer'
@@ -28,6 +31,7 @@ type GameHeaderProps = {
   pauseEnabled: boolean
   canGoBack: boolean
   canGoNext: boolean
+  dense?: boolean
   onTogglePause: () => void
   onBack: () => void
   onNext: () => void
@@ -46,6 +50,7 @@ export function GameHeader({
   pauseEnabled,
   canGoBack,
   canGoNext,
+  dense = false,
   onTogglePause,
   onBack,
   onNext,
@@ -57,54 +62,57 @@ export function GameHeader({
   const pending = pendingAttempt(questionId, pendingCorrect, pendingStamp)
   const log = (pending ? [...history, pending] : history).slice(-LOG_LIMIT)
   const locale = i18n.language.startsWith('ru') ? 'ru' : 'en'
+  const compact = useCompactHeader()
 
   return (
     <Stack
       component="header"
-      direction="row"
-      spacing={1.5}
+      direction={dense ? 'column' : 'row'}
+      spacing={dense ? 0.5 : compact ? 1 : 2}
+      useFlexGap
       sx={{
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        flexWrap: 'wrap',
-        px: 2,
-        py: 1.25,
-        border: '1px solid',
-        borderColor: 'divider',
-        borderRadius: 1,
+        alignItems: dense ? 'stretch' : 'center',
+        justifyContent: dense ? 'flex-start' : 'space-between',
+        flexWrap: dense ? 'nowrap' : 'wrap',
+        rowGap: compact ? 0.5 : 1,
       }}
     >
       <Stack
         direction="row"
-        spacing={1.5}
+        spacing={compact ? 1 : 2}
+        useFlexGap
         aria-live="polite"
-        sx={{ alignItems: 'center', flexWrap: 'wrap', minWidth: 0 }}
+        sx={{ alignItems: 'center', flexWrap: 'wrap', minWidth: 0, color: 'text.secondary' }}
       >
-      <Typography variant="body1" sx={{ fontVariantNumeric: 'tabular-nums' }}>
-        {t('quiz.game.progress', { current: step + 1, total })}
-      </Typography>
-      <Separator />
-      <Typography variant="body1" sx={{ fontVariantNumeric: 'tabular-nums' }}>
-        {t('quiz.game.headerScore', {
-          correct: correctCount,
-          errors: t('quiz.game.errorCount', { count: incorrectCount }),
-        })}
-      </Typography>
-      {log.length > 0 ? (
-        <>
-          <Separator />
-          <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center' }}>
-            <Typography variant="body1">{t('quiz.game.log')}:</Typography>
-            <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center' }}>
-              {log.map((attempt, index) => (
-                <AttemptMark key={`${attempt.at}-${index}`} attempt={attempt} locale={locale} />
-              ))}
-            </Stack>
+        <Typography
+          variant="body2"
+          aria-label={t('quiz.game.progress', { current: step + 1, total })}
+          sx={{ fontVariantNumeric: 'tabular-nums', color: 'text.primary' }}
+        >
+          {formatCount(step + 1)} / {formatCount(total)}
+        </Typography>
+        <Typography variant="body2" sx={{ fontVariantNumeric: 'tabular-nums' }}>
+          {t('quiz.game.headerScore', {
+            correct: correctCount,
+            errors: t('quiz.game.errorCount', { count: incorrectCount }),
+          })}
+        </Typography>
+        {log.length > 0 ? (
+          <Stack
+            direction="row"
+            spacing={0.5}
+            aria-label={t('quiz.game.log')}
+            sx={{ alignItems: 'center' }}
+          >
+            {log.map((attempt, index) => (
+              <AttemptMark key={`${attempt.at}-${index}`} attempt={attempt} locale={locale} />
+            ))}
           </Stack>
-        </>
-      ) : null}
+        ) : null}
       </Stack>
       <RoundControls
+        compact={compact || dense}
+        alignEnd={!dense}
         remainingMs={remainingMs}
         timerPhase={timerPhase}
         timerMode={timerMode}
@@ -119,7 +127,16 @@ export function GameHeader({
   )
 }
 
+function useCompactHeader(): boolean {
+  const theme = useTheme()
+  const isNarrow = useMediaQuery(theme.breakpoints.down('md'), { noSsr: true })
+  const isPortrait = useMediaQuery('(orientation: portrait)', { noSsr: true })
+  return isNarrow && isPortrait
+}
+
 function RoundControls({
+  compact,
+  alignEnd,
   remainingMs,
   timerPhase,
   timerMode,
@@ -130,6 +147,8 @@ function RoundControls({
   onBack,
   onNext,
 }: {
+  compact: boolean
+  alignEnd: boolean
   remainingMs: number
   timerPhase: QuestionTimerPhase
   timerMode: 'main' | 'penalty'
@@ -144,9 +163,14 @@ function RoundControls({
   const paused = timerPhase === 'paused'
   const penalty = timerMode === 'penalty'
   const timeLabel = t('quiz.game.timeLeft', { time: formatQuestionTime(remainingMs) })
+  const nextLabel = t('quiz.game.next')
 
   return (
-    <Stack direction="row" spacing={1} sx={{ alignItems: 'center', ml: 'auto' }}>
+    <Stack
+      direction="row"
+      spacing={compact ? 0.25 : 1}
+      sx={{ alignItems: 'center', ml: alignEnd ? 'auto' : 0 }}
+    >
       <Typography
         variant="body1"
         aria-label={timeLabel}
@@ -180,9 +204,19 @@ function RoundControls({
           </IconButton>
         </span>
       </Tooltip>
-      <Button variant="contained" onClick={onNext} disabled={!canGoNext}>
-        {t('quiz.game.next')}
-      </Button>
+      {compact ? (
+        <Tooltip title={nextLabel} arrow>
+          <span>
+            <IconButton aria-label={nextLabel} onClick={onNext} disabled={!canGoNext}>
+              <ArrowForwardIcon />
+            </IconButton>
+          </span>
+        </Tooltip>
+      ) : (
+        <Button variant="text" color="inherit" onClick={onNext} disabled={!canGoNext}>
+          {nextLabel}
+        </Button>
+      )}
     </Stack>
   )
 }
@@ -205,12 +239,8 @@ function pendingAttempt(
   return { correct, at: stamp.current.at }
 }
 
-function Separator() {
-  return (
-    <Typography variant="body1" color="text.secondary" aria-hidden>
-      |
-    </Typography>
-  )
+function formatCount(value: number): string {
+  return String(value).padStart(2, '0')
 }
 
 function AttemptMark({ attempt, locale }: { attempt: QuestionAttempt; locale: string }) {
@@ -223,10 +253,10 @@ function AttemptMark({ attempt, locale }: { attempt: QuestionAttempt; locale: st
         role="img"
         aria-label={label}
         sx={{
-          width: 14,
-          height: 14,
-          borderRadius: '2px',
-          bgcolor: attempt.correct ? 'primary.main' : 'error.main',
+          width: 8,
+          height: 8,
+          borderRadius: '1px',
+          bgcolor: attempt.correct ? 'success.main' : 'error.main',
           display: 'inline-block',
           flexShrink: 0,
         }}

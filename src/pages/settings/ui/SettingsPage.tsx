@@ -9,11 +9,19 @@ import DialogContent from '@mui/material/DialogContent'
 import DialogContentText from '@mui/material/DialogContentText'
 import DialogTitle from '@mui/material/DialogTitle'
 import Stack from '@mui/material/Stack'
+import ToggleButton from '@mui/material/ToggleButton'
+import ToggleButtonGroup from '@mui/material/ToggleButtonGroup'
 import Typography from '@mui/material/Typography'
 import { clearActivity } from '@entities/activity'
 import { clearRating } from '@entities/rating'
 import { CrookedQuestionsSection } from '@features/flag-crooked-question'
-import { MAX_QUESTION_SECONDS, MIN_QUESTION_SECONDS, useTimerSettings } from '@features/quiz-game'
+import {
+  MAX_QUESTION_SECONDS,
+  MIN_QUESTION_SECONDS,
+  useRoundLayout,
+  useTimerSettings,
+  type RoundLayout,
+} from '@features/quiz-game'
 import { useTranslation } from 'react-i18next'
 
 export function SettingsPage() {
@@ -33,6 +41,7 @@ export function SettingsPage() {
       </Typography>
 
       <TimerSettings />
+      <RoundLayoutSettings />
 
       <Stack spacing={1}>
         <Typography variant="h6" component="h2">
@@ -72,6 +81,34 @@ export function SettingsPage() {
           </Button>
         </DialogActions>
       </Dialog>
+    </Stack>
+  )
+}
+
+function RoundLayoutSettings() {
+  const { t } = useTranslation()
+  const { layout, setLayout } = useRoundLayout()
+
+  return (
+    <Stack spacing={1}>
+      <Typography variant="h6" component="h2">
+        {t('settings.layoutTitle')}
+      </Typography>
+      <Typography color="text.secondary">{t('settings.layoutDescription')}</Typography>
+      <ToggleButtonGroup
+        exclusive
+        value={layout}
+        aria-label={t('settings.layout')}
+        onChange={(_event, value: RoundLayout | null) => {
+          if (value) {
+            setLayout(value)
+          }
+        }}
+        sx={{ alignSelf: 'flex-start' }}
+      >
+        <ToggleButton value="single">{t('settings.layoutSingle')}</ToggleButton>
+        <ToggleButton value="split">{t('settings.layoutSplit')}</ToggleButton>
+      </ToggleButtonGroup>
     </Stack>
   )
 }

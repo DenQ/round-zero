@@ -64,7 +64,7 @@ export function RatingMenu() {
           fontVariantNumeric: 'tabular-nums',
           textTransform: 'none',
           whiteSpace: 'nowrap',
-          '&:hover': { bgcolor: 'rgba(255,255,255,0.12)' },
+          '&:hover': { bgcolor: 'action.hover' },
         }}
       >
         {t('header.rating', { name, score: scoreLabel })}

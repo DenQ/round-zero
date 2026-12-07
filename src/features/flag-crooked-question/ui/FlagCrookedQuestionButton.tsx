@@ -27,8 +27,9 @@ export function FlagCrookedQuestionButton({ question, pack }: FlagCrookedQuestio
     <Tooltip title={label}>
       <IconButton
         size="small"
-        color={flagged ? 'warning' : 'default'}
+        color="inherit"
         aria-label={label}
+        sx={{ color: flagged ? 'text.primary' : 'text.secondary' }}
         aria-pressed={flagged}
         onClick={() => toggleCrookedQuestion(item)}
       >

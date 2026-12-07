@@ -1,0 +1,62 @@
+.round {
+  container-name: round;
+  container-type: inline-size;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'controls'
+    'heading'
+    'body'
+    'answers';
+  gap: 16px;
+}
+
+.side {
+  display: contents;
+}
+
+.controls {
+  grid-area: controls;
+  min-width: 0;
+}
+
+.heading {
+  grid-area: heading;
+  min-width: 0;
+}
+
+.body {
+  grid-area: body;
+  min-width: 0;
+}
+
+.answers {
+  grid-area: answers;
+  min-width: 0;
+}
+
+@container round (min-width: 960px) {
+  .split {
+    grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.85fr);
+    grid-template-areas: 'body side';
+    column-gap: 40px;
+    align-items: start;
+  }
+
+  .side {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    grid-area: side;
+    min-width: 0;
+  }
+
+  .body {
+    max-height: calc(100svh - 120px);
+    min-height: 0;
+    overflow: auto;
+  }
+}

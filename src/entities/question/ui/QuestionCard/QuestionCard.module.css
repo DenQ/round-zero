@@ -1,91 +1,135 @@
 .prompt {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.45;
   white-space: pre-wrap;
 }
 
 .options {
+  --option-rule: color-mix(in srgb, currentColor 28%, transparent);
+  --option-hover: color-mix(in srgb, currentColor 6%, transparent);
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 16px 0 0;
+  flex-direction: column;
+  margin: 28px 0 0;
   padding: 0;
   list-style: none;
+  border-top: 1px solid var(--option-rule);
 }
 
-.option {
+.option,
+.optionButton {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
-  flex: 1 1 12rem;
+  gap: 12px;
   box-sizing: border-box;
-  padding: 10px 12px;
-  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
-  border-radius: 8px;
-  background: color-mix(in srgb, currentColor 5%, transparent);
-  font-size: 0.875rem;
-  line-height: 1.4;
+  width: 100%;
+  margin: 0;
+  padding: 14px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--option-rule);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.45;
+  text-align: left;
 }
 
 .optionItem {
   display: flex;
-  flex: 1 1 12rem;
   min-width: 0;
 }
 
 .optionButton {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  flex: 1;
-  box-sizing: border-box;
-  width: 100%;
-  margin: 0;
-  padding: 10px 12px;
-  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
-  border-radius: 8px;
-  background: color-mix(in srgb, currentColor 5%, transparent);
-  color: inherit;
-  font: inherit;
-  font-size: 0.875rem;
-  line-height: 1.4;
-  text-align: left;
   cursor: pointer;
 }
 
 .optionButton:hover:not(:disabled) {
-  border-color: color-mix(in srgb, currentColor 40%, transparent);
+  background: var(--option-hover);
 }
 
 .optionButton:disabled {
   cursor: default;
 }
 
-.optionCorrect {
-  border-color: #2e7d32;
-  background: color-mix(in srgb, #2e7d32 18%, transparent);
+.optionsTight {
+  margin-top: 0;
 }
 
-.optionWrong {
-  border-color: #d32f2f;
-  background: color-mix(in srgb, #d32f2f 18%, transparent);
+.optionsGrid {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-top: 0;
+}
+
+.optionsGrid .optionItem,
+.optionsGrid .option {
+  display: flex;
+  flex: 1 1 9rem;
+}
+
+.optionsGrid .option,
+.optionsGrid .optionButton {
+  height: 100%;
+  border: 1px solid var(--option-rule);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+.optionsGrid .optionButton:hover:not(:disabled) {
+  border-color: currentColor;
+  background: var(--option-hover);
+}
+
+@container round (min-width: 960px) {
+  .optionsGrid {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+
+  .optionsGrid .optionItem,
+  .optionsGrid .option {
+    flex: 1 1 auto;
+  }
+
+  .optionsGrid .option,
+  .optionsGrid .optionButton {
+    height: auto;
+  }
+}
+
+.optionButton.optionCorrect,
+.option.optionCorrect {
+  border-color: var(--ink-correct, #2a6b4a);
+  background: color-mix(in srgb, var(--ink-correct, #2a6b4a) 12%, transparent);
+  color: var(--ink-correct, #2a6b4a);
+}
+
+.optionButton.optionWrong,
+.option.optionWrong {
+  border-color: var(--ink-wrong, #a34132);
+  background: color-mix(in srgb, var(--ink-wrong, #a34132) 12%, transparent);
+  color: var(--ink-wrong, #a34132);
 }
 
 .optionDimmed {
-  opacity: 0.55;
+  opacity: 0.4;
 }
 
 .optionLabel {
-  flex: 0 0 auto;
-  font-weight: 700;
-  opacity: 0.7;
+  flex: 0 0 1.25rem;
+  font-weight: 500;
+  opacity: 0.45;
 }
 
 .answer {
-  margin-top: 16px;
+  margin-top: 20px;
   max-height: 16rem;
   overflow: auto;
-  padding: 12px;
-  border-radius: 8px;
-  background: color-mix(in srgb, currentColor 6%, transparent);
+  padding-top: 12px;
+  border-top: 1px solid var(--option-rule, color-mix(in srgb, currentColor 28%, transparent));
 }
 
 .answerText {

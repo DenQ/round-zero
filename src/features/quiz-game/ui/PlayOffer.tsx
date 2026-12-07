@@ -1,8 +1,6 @@
 import PlayArrowIcon from '@mui/icons-material/PlayArrow'
-import Badge from '@mui/material/Badge'
 import Box from '@mui/material/Box'
 import IconButton from '@mui/material/IconButton'
-import LinearProgress from '@mui/material/LinearProgress'
 import Slider from '@mui/material/Slider'
 import Stack from '@mui/material/Stack'
 import ToggleButton from '@mui/material/ToggleButton'
@@ -17,13 +15,14 @@ import { areAllQuestionTypesSelected } from '../model/toggleQuestionTypes'
 import { SavedGameActions } from './SavedGameActions'
 
 const typeToggleSx = {
-  overflow: 'visible',
-  px: 1.5,
-} as const
-
-const typeBadgeSx = {
-  '& .MuiBadge-badge': {
-    pointerEvents: 'none',
+  border: 0,
+  borderRadius: 1,
+  px: 1.25,
+  color: 'text.secondary',
+  '&.Mui-selected': {
+    color: 'text.primary',
+    bgcolor: 'action.selected',
+    '&:hover': { bgcolor: 'action.selected' },
   },
 } as const
 
@@ -33,7 +32,6 @@ type PlayOfferProps = {
   pool: Question[]
   poolMode: QuizPoolMode
   onPoolModeChange: (mode: QuizPoolMode) => void
-  roundSize: RoundSize
   resolvedRoundSize: number
   onRoundSizeChange: (size: RoundSize) => void
   typeFilter: readonly QuestionType[]
@@ -50,7 +48,6 @@ export function PlayOffer({
   pool,
   poolMode,
   onPoolModeChange,
-  roundSize,
   resolvedRoundSize,
   onRoundSizeChange,
   typeFilter,
@@ -70,7 +67,6 @@ export function PlayOffer({
     activity,
   )
   const canPlay = pool.length > 0
-  const usingAll = roundSize === 'all' || resolvedRoundSize === pool.length
   const coverageLabel =
     stats.total === 0
       ? t('quiz.game.packSize', { count: 0 })
@@ -83,12 +79,9 @@ export function PlayOffer({
     stats.everWrong > 0
       ? t('quiz.game.packEverWrong', { n: stats.everWrong })
       : t('quiz.game.packNoMistakes')
-  const subtitle = usingAll
-    ? t('quiz.game.subtitleAll')
-    : t('quiz.game.subtitle', { count: resolvedRoundSize })
 
   return (
-    <Stack spacing={1.5} sx={{ alignItems: 'center', py: 2 }}>
+    <Stack spacing={3} sx={{ alignItems: 'center', py: 2 }}>
       <Box
         role="group"
         aria-label={t('quiz.game.typeFilter')}
@@ -96,9 +89,8 @@ export function PlayOffer({
           display: 'flex',
           flexWrap: 'wrap',
           justifyContent: 'center',
-          columnGap: 1.5,
-          rowGap: 2.5,
-          pt: 1,
+          columnGap: 0.5,
+          rowGap: 1,
           px: 1,
         }}
       >
@@ -129,8 +121,8 @@ export function PlayOffer({
           display: 'flex',
           flexWrap: 'wrap',
           justifyContent: 'center',
-          columnGap: 1.5,
-          rowGap: 2.5,
+          columnGap: 0.5,
+          rowGap: 1,
           px: 1,
         }}
       >
@@ -157,14 +149,14 @@ export function PlayOffer({
           disabled={!canPlay}
           aria-label={t('quiz.game.play')}
           sx={{
-            width: 112,
-            height: 112,
+            width: 88,
+            height: 88,
             bgcolor: 'primary.main',
             color: 'primary.contrastText',
             '&:hover': { bgcolor: 'primary.dark' },
           }}
         >
-          <PlayArrowIcon sx={{ fontSize: 64 }} />
+          <PlayArrowIcon sx={{ fontSize: 48 }} />
         </IconButton>
         {unfinished ? (
           <SavedGameActions
@@ -175,28 +167,6 @@ export function PlayOffer({
           />
         ) : null}
       </Stack>
-      <Typography variant="h6" component="p">
-        {t('quiz.game.title')}
-      </Typography>
-      <Stack spacing={0.75} sx={{ alignItems: 'center', width: 'min(100%, 22rem)', px: 2 }}>
-        <Typography color="text.secondary" sx={{ textAlign: 'center' }}>
-          {coverageLabel}
-        </Typography>
-        {stats.total > 0 ? (
-          <LinearProgress
-            variant="determinate"
-            value={stats.coveragePercent}
-            aria-label={t('quiz.game.packCoverage', { percent: stats.coveragePercent })}
-            sx={{ width: '100%', height: 8, borderRadius: 1 }}
-          />
-        ) : null}
-        <Typography color="text.secondary" sx={{ textAlign: 'center' }}>
-          {untouchedLabel} {mistakesLabel}
-        </Typography>
-      </Stack>
-      <Typography variant="body2" color="text.secondary" sx={{ textAlign: 'center' }}>
-        {subtitle}
-      </Typography>
       {pool.length > 0 ? (
         <Slider
           size="small"
@@ -217,6 +187,9 @@ export function PlayOffer({
           sx={{ width: 'min(100%, 22rem)', mx: 2 }}
         />
       ) : null}
+      <Typography variant="body2" color="text.secondary" sx={{ textAlign: 'center', maxWidth: '36rem' }}>
+        {coverageLabel} {untouchedLabel} {mistakesLabel}
+      </Typography>
     </Stack>
   )
 }
@@ -246,17 +219,18 @@ function TypeToggle({
   children: string
 }) {
   return (
-    <Badge badgeContent={count} color="primary" showZero max={999} overlap="rectangular" sx={typeBadgeSx}>
-      <ToggleButton
-        value={value}
-        selected={selected}
-        size="small"
-        onClick={onClick}
-        aria-label={`${children} ${count}`}
-        sx={typeToggleSx}
-      >
-        {children}
-      </ToggleButton>
-    </Badge>
+    <ToggleButton
+      value={value}
+      selected={selected}
+      size="small"
+      onClick={onClick}
+      aria-label={`${children} ${count}`}
+      sx={typeToggleSx}
+    >
+      {children}
+      <Box component="span" sx={{ ml: 0.75, fontVariantNumeric: 'tabular-nums' }}>
+        {count}
+      </Box>
+    </ToggleButton>
   )
 }
