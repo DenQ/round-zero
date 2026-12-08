@@ -23,6 +23,30 @@ SyntaxHighlighter.registerLanguage('tsx', tsx)
 SyntaxHighlighter.registerLanguage('go', go)
 SyntaxHighlighter.registerLanguage('sql', sql)
 
+type PrismLike = { languages: Record<string, unknown> }
+
+function redis(Prism: PrismLike) {
+  Prism.languages.redis = {
+    comment: {
+      pattern: /(^|\n)\s*#.*/,
+      lookbehind: true,
+      greedy: true,
+    },
+    string: {
+      pattern: /"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'/,
+      greedy: true,
+    },
+    number: /-?\b\d+(?:\.\d+)?\b/,
+    command: {
+      pattern: /(^|\n)\s*[A-Z][A-Z0-9]*/,
+      lookbehind: true,
+    },
+  }
+}
+
+redis.displayName = 'redis'
+SyntaxHighlighter.registerLanguage('redis', redis)
+
 const LANGUAGE_BY_ALIAS: Record<string, string> = {
   js: 'javascript',
   javascript: 'javascript',
@@ -33,6 +57,7 @@ const LANGUAGE_BY_ALIAS: Record<string, string> = {
   go: 'go',
   golang: 'go',
   sql: 'sql',
+  redis: 'redis',
 }
 
 const COPIED_MS = 2000

@@ -1,0 +1,308 @@
+{
+  "stack": "infra",
+  "topic": "redis",
+  "level": "middle",
+  "locale": "ru",
+  "questions": [
+    {
+      "id": 4041,
+      "type": "code",
+      "language": "redis",
+      "text": "SET n 1\nEXPIRE n 50\nPERSIST n\nTTL n",
+      "options": [
+        "-1",
+        "50",
+        "0",
+        "-2"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4042,
+      "type": "code",
+      "language": "redis",
+      "text": "SET k hello\nSETRANGE k 1 i",
+      "options": [
+        "1",
+        "5",
+        "4",
+        "6"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4043,
+      "type": "code",
+      "language": "redis",
+      "text": "RPUSH q a\nRPUSH q c\nLINSERT q BEFORE c b\nLLEN q",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "4"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4044,
+      "type": "code",
+      "language": "redis",
+      "text": "ZADD b 10 ada\nZADD b 30 ada\nZSCORE b ada",
+      "options": [
+        "10",
+        "40",
+        "20",
+        "30"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4045,
+      "type": "code",
+      "language": "redis",
+      "text": "SETBIT bits 0 1\nSETBIT bits 3 1\nBITCOUNT bits",
+      "options": [
+        "2",
+        "4",
+        "1",
+        "8"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4046,
+      "type": "code",
+      "language": "redis",
+      "text": "SET n 1\nMULTI\nINCR n\nDISCARD\nGET n",
+      "options": [
+        "2",
+        "1",
+        "0",
+        "3"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4047,
+      "type": "code",
+      "language": "redis",
+      "text": "SET n 1\nINCRBYFLOAT n 0.5",
+      "options": [
+        "1",
+        "2",
+        "1.5",
+        "0.5"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4048,
+      "type": "code",
+      "language": "redis",
+      "text": "RPUSH q a\nRPUSH q b\nRPUSH q c\nLINDEX q -1",
+      "options": [
+        "a",
+        "b",
+        "nil",
+        "c"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4049,
+      "type": "code",
+      "language": "redis",
+      "text": "HSET u n 2\nHINCRBY u n 3",
+      "options": [
+        "5",
+        "2",
+        "3",
+        "23"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4050,
+      "type": "code",
+      "language": "redis",
+      "text": "SET n 1 XX\nEXISTS n",
+      "options": [
+        "1",
+        "0",
+        "nil",
+        "2"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4051,
+      "type": "code",
+      "language": "redis",
+      "text": "SET n 7\nSET n 1 GET",
+      "options": [
+        "1",
+        "nil",
+        "7",
+        "8"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4052,
+      "type": "code",
+      "language": "redis",
+      "text": "SET n 12\nAPPEND n 3\nGET n",
+      "options": [
+        "15",
+        "12",
+        "3",
+        "123"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4053,
+      "type": "text",
+      "text": "Что делает политика noeviction, когда запись хочет занять больше памяти, чем maxmemory?",
+      "options": [
+        "Команда, которая увеличила бы память, завершается ошибкой",
+        "Redis удаляет LRU-ключ и повторяет запись",
+        "Клиент блокируется, пока память не освободится",
+        "Redis отклоняет все команды, включая чтение"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4054,
+      "type": "text",
+      "text": "Что именно хранит AOF?",
+      "options": [
+        "Снимок всех данных на момент времени",
+        "Последовательность команд записи",
+        "Только ключи со сроком жизни",
+        "Смещение реплики"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4055,
+      "type": "text",
+      "text": "Куда попадает сообщение PUBLISH, если на канале нет подписчиков?",
+      "options": [
+        "Ждёт, пока появится подписчик",
+        "Кладётся в список с именем канала",
+        "Никуда: оно нигде не сохраняется",
+        "Издатель получает ошибку"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4056,
+      "type": "text",
+      "text": "Что может вернуть чтение с реплики сразу после записи на мастер?",
+      "options": [
+        "Всегда только что записанное значение",
+        "Ошибку: реплика не обслуживает чтение",
+        "Значение только если клиент использовал MULTI",
+        "Устаревшее значение: репликация асинхронная"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4057,
+      "type": "text",
+      "text": "Что происходит с командами других клиентов, пока выполняется Lua-скрипт?",
+      "options": [
+        "Они ждут, пока скрипт закончится",
+        "Они выполняются параллельно на других ключах",
+        "Они отменяют скрипт при первом конфликте",
+        "Каждый redis.call для них — отдельная транзакция"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4058,
+      "type": "text",
+      "text": "Может ли другой клиент изменить ключ после вашего MULTI и до EXEC?",
+      "options": [
+        "Нет: MULTI блокирует ключ",
+        "Да: сам по себе MULTI ключ не сторожит",
+        "Нет: ключ заблокирован до DISCARD",
+        "Да, но только если ключ читают с реплики"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4059,
+      "type": "boolean",
+      "text": "Если ключ под WATCH изменили до EXEC, EXEC не выполнит транзакцию.",
+      "correct": true
+    },
+    {
+      "id": 4060,
+      "type": "boolean",
+      "text": "В режиме кластера один MULTI может изменить ключи из разных слотов.",
+      "correct": false
+    },
+    {
+      "id": 4061,
+      "type": "boolean",
+      "text": "BGSAVE пишет снимок в родительском процессе и блокирует все команды, пока файл не записан.",
+      "correct": false
+    },
+    {
+      "id": 4062,
+      "type": "boolean",
+      "text": "Запись стрима остаётся в стриме после чтения группой потребителей, пока её не обрежут или не удалят.",
+      "correct": true
+    },
+    {
+      "id": 4063,
+      "type": "boolean",
+      "text": "Политика allkeys-lru может вытеснить ключ, у которого нет срока жизни.",
+      "correct": true
+    },
+    {
+      "id": 4064,
+      "type": "boolean",
+      "text": "KEYS безопасно запускать на большой боевой базе: команда не блокирует сервер.",
+      "correct": false
+    },
+    {
+      "id": 4065,
+      "type": "recall",
+      "text": "Как называется политика maxmemory, которая вытесняет по приближённому LRU только ключи со сроком жизни?",
+      "answer": "volatile-lru"
+    },
+    {
+      "id": 4066,
+      "type": "recall",
+      "text": "Какой тип Redis — это журнал, у которого есть группы потребителей?",
+      "answer": "Stream"
+    },
+    {
+      "id": 4067,
+      "type": "recall",
+      "text": "Какая политика fsync у AOF сбрасывает данные примерно раз в секунду?",
+      "answer": "everysec"
+    },
+    {
+      "id": 4068,
+      "type": "recall",
+      "text": "Сколько хеш-слотов в Redis Cluster?",
+      "answer": "16384"
+    },
+    {
+      "id": 4069,
+      "type": "recall",
+      "text": "Что SCAN возвращает вместе с ключами, чтобы следующий вызов мог продолжиться?",
+      "answer": "Курсор."
+    },
+    {
+      "id": 4070,
+      "type": "recall",
+      "text": "Принимает ли реплика обычные записи по умолчанию?",
+      "answer": "Нет."
+    }
+  ]
+}

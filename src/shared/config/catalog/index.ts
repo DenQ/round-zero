@@ -176,6 +176,17 @@ export const catalog = [
       },
     ],
   },
+  {
+    slug: 'infra',
+    labelKey: 'catalog.stacks.infra',
+    topics: [
+      {
+        slug: 'redis',
+        labelKey: 'catalog.topics.redis',
+        levels: ['junior', 'middle'],
+      },
+    ],
+  },
 ] as const satisfies readonly CatalogStack[]
 
 export function getQuizPath(stack: PackStack, topic: string, level: PackLevel): string {

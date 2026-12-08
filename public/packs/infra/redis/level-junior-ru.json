@@ -1,0 +1,208 @@
+{
+  "stack": "infra",
+  "topic": "redis",
+  "level": "junior",
+  "locale": "ru",
+  "questions": [
+    {
+      "id": 4021,
+      "type": "code",
+      "language": "redis",
+      "text": "SET n 3\nINCR n",
+      "options": [
+        "4",
+        "3",
+        "5",
+        "2"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4022,
+      "type": "code",
+      "language": "redis",
+      "text": "SET n 1\nSET n 9\nGET n",
+      "options": [
+        "1",
+        "9",
+        "10",
+        "0"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4023,
+      "type": "code",
+      "language": "redis",
+      "text": "SET n 1\nSETNX n 9\nGET n",
+      "options": [
+        "9",
+        "0",
+        "1",
+        "2"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4024,
+      "type": "code",
+      "language": "redis",
+      "text": "SADD s a\nSADD s a\nSCARD s",
+      "options": [
+        "0",
+        "2",
+        "3",
+        "1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4025,
+      "type": "code",
+      "language": "redis",
+      "text": "SET n 10\nINCRBY n 5\nGET n",
+      "options": [
+        "15",
+        "10",
+        "5",
+        "16"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4026,
+      "type": "code",
+      "language": "redis",
+      "text": "LPUSH q a\nLPUSH q b\nLLEN q",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4027,
+      "type": "code",
+      "language": "redis",
+      "text": "HSET u name ada\nHSET u city berlin\nHLEN u",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "3"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4028,
+      "type": "code",
+      "language": "redis",
+      "text": "SET k hi\nAPPEND k !\nSTRLEN k",
+      "options": [
+        "2",
+        "1",
+        "4",
+        "3"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4029,
+      "type": "text",
+      "text": "Что будет, если вызвать LPUSH по ключу, в котором лежит строка?",
+      "options": [
+        "Ошибка: тип ключа не подходит команде",
+        "Строка превратится в список",
+        "Список сохранится рядом со строкой под тем же ключом",
+        "Команда молча ничего не сделает"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4030,
+      "type": "text",
+      "text": "Какая структура хранит каждый элемент один раз?",
+      "options": [
+        "Список",
+        "Множество",
+        "Строка",
+        "Хеш"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4031,
+      "type": "text",
+      "text": "Почему два одновременных INCR одного ключа не теряют обновление?",
+      "options": [
+        "Redis складывает такие INCR в один",
+        "Второй INCR записывает то же приращение поверх первого",
+        "Каждый INCR выполняется целиком до следующей команды",
+        "Клиент держит блокировку ключа на всё соединение"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4032,
+      "type": "text",
+      "text": "Что удаляет EXPIRE, когда время истекает?",
+      "options": [
+        "Только значение, имя ключа остаётся",
+        "Одно поле, если ключ — хеш",
+        "Ничего, пока ключ не прочитают, и тогда только значение",
+        "Ключ целиком"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4033,
+      "type": "boolean",
+      "text": "GET по отсутствующему ключу возвращает ошибку.",
+      "correct": false
+    },
+    {
+      "id": 4034,
+      "type": "boolean",
+      "text": "LPUSH и RPUSH добавляют элемент в один и тот же конец списка.",
+      "correct": false
+    },
+    {
+      "id": 4035,
+      "type": "boolean",
+      "text": "SELECT 0 и SELECT 1 видят одни и те же ключи.",
+      "correct": false
+    },
+    {
+      "id": 4036,
+      "type": "boolean",
+      "text": "EXPIRE по отсутствующему ключу создаёт этот ключ.",
+      "correct": false
+    },
+    {
+      "id": 4037,
+      "type": "recall",
+      "text": "Что вернёт TTL для ключа, который есть и у которого нет срока?",
+      "answer": "-1"
+    },
+    {
+      "id": 4038,
+      "type": "recall",
+      "text": "Какая команда удаляет одно поле хеша?",
+      "answer": "HDEL"
+    },
+    {
+      "id": 4039,
+      "type": "recall",
+      "text": "Какая команда возвращает и удаляет левый элемент списка?",
+      "answer": "LPOP"
+    },
+    {
+      "id": 4040,
+      "type": "recall",
+      "text": "Что вернёт EXISTS, если ключ есть?",
+      "answer": "1"
+    }
+  ]
+}

@@ -111,7 +111,8 @@
       "sql": "PostgreSQL",
       "nest": "Nest",
       "node": "Node.js",
-      "react": "React"
+      "react": "React",
+      "infra": "Инфра"
     },
     "topics": {
       "eventLoop": "Event Loop",
@@ -134,7 +135,8 @@
       "sql": "SQL",
       "indexes": "Индексы",
       "transactions": "Транзакции",
-      "windows": "Оконные функции"
+      "windows": "Оконные функции",
+      "redis": "Redis"
     },
     "levels": {
       "junior": "Junior",
