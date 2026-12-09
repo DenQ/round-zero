@@ -1,0 +1,208 @@
+{
+  "stack": "infra",
+  "topic": "kafka",
+  "level": "junior",
+  "locale": "en",
+  "questions": [
+    {
+      "id": 4071,
+      "type": "code",
+      "language": "kafka",
+      "text": "partitions: 3\ngroup.members: 5\nidle:",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4072,
+      "type": "code",
+      "language": "kafka",
+      "text": "committed.offset: 7\nnext.fetch:",
+      "options": [
+        "6",
+        "7",
+        "8",
+        "0"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4073,
+      "type": "code",
+      "language": "kafka",
+      "text": "log.records: 5\ncommitted.offset: 5\nrecords.left:",
+      "options": [
+        "0",
+        "4",
+        "1",
+        "5"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4074,
+      "type": "code",
+      "language": "kafka",
+      "text": "groups: 2\nrecords: 1\ndeliveries:",
+      "options": [
+        "2",
+        "1",
+        "0",
+        "3"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4075,
+      "type": "code",
+      "language": "kafka",
+      "text": "partitions: 6\nkey: user-7\nsends: 2\npartitions.used:",
+      "options": [
+        "2",
+        "6",
+        "1",
+        "0"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4076,
+      "type": "code",
+      "language": "kafka",
+      "text": "log.end: 10\nposition: 6\nlag:",
+      "options": [
+        "10",
+        "6",
+        "16",
+        "4"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4077,
+      "type": "code",
+      "language": "kafka",
+      "text": "first.offset: 4\nsame.partition.records: 3\nlast.offset:",
+      "options": [
+        "6",
+        "4",
+        "7",
+        "3"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4078,
+      "type": "code",
+      "language": "kafka",
+      "text": "log.records: 10\ncommitted: none\nauto.offset.reset: latest\nrecords.read:",
+      "options": [
+        "10",
+        "0",
+        "1",
+        "9"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4079,
+      "type": "text",
+      "text": "Where does Kafka guarantee record order?",
+      "options": [
+        "Inside one partition",
+        "Across the whole topic",
+        "Only inside one consumer group",
+        "Only for records with no key"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4080,
+      "type": "text",
+      "text": "How many consumers in one group can read one partition at the same time?",
+      "options": [
+        "All of them",
+        "One",
+        "One per broker",
+        "Two: a primary and a replica"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4081,
+      "type": "text",
+      "text": "What is a topic?",
+      "options": [
+        "The broker process",
+        "The offset a group has committed",
+        "A named stream split into partitions",
+        "A queue that deletes a record on ack"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4082,
+      "type": "text",
+      "text": "Where does the producer send a record?",
+      "options": [
+        "To any replica",
+        "Straight to the consumer",
+        "Only to the controller, which fans it out",
+        "To the leader of the partition"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4083,
+      "type": "boolean",
+      "text": "Consumers in different groups share one committed offset.",
+      "correct": false
+    },
+    {
+      "id": 4084,
+      "type": "boolean",
+      "text": "The partition count of a topic can be decreased.",
+      "correct": false
+    },
+    {
+      "id": 4085,
+      "type": "boolean",
+      "text": "One group stores an offset separately for each partition.",
+      "correct": true
+    },
+    {
+      "id": 4086,
+      "type": "boolean",
+      "text": "A follower accepts a produce request.",
+      "correct": false
+    },
+    {
+      "id": 4087,
+      "type": "recall",
+      "text": "What is a record's position in a partition called?",
+      "answer": "Offset."
+    },
+    {
+      "id": 4088,
+      "type": "recall",
+      "text": "Which acks value means the producer does not wait for a broker?",
+      "answer": "0"
+    },
+    {
+      "id": 4089,
+      "type": "recall",
+      "text": "Which broker coordinates a consumer group?",
+      "answer": "The group coordinator."
+    },
+    {
+      "id": 4090,
+      "type": "recall",
+      "text": "What removes old records from a normal topic?",
+      "answer": "Time or size retention."
+    }
+  ]
+}

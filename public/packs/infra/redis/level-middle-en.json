@@ -1,0 +1,308 @@
+{
+  "stack": "infra",
+  "topic": "redis",
+  "level": "middle",
+  "locale": "en",
+  "questions": [
+    {
+      "id": 4041,
+      "type": "code",
+      "language": "redis",
+      "text": "SET n 1\nEXPIRE n 50\nPERSIST n\nTTL n",
+      "options": [
+        "-1",
+        "50",
+        "0",
+        "-2"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4042,
+      "type": "code",
+      "language": "redis",
+      "text": "SET k hello\nSETRANGE k 1 i",
+      "options": [
+        "1",
+        "5",
+        "4",
+        "6"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4043,
+      "type": "code",
+      "language": "redis",
+      "text": "RPUSH q a\nRPUSH q c\nLINSERT q BEFORE c b\nLLEN q",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "4"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4044,
+      "type": "code",
+      "language": "redis",
+      "text": "ZADD b 10 ada\nZADD b 30 ada\nZSCORE b ada",
+      "options": [
+        "10",
+        "40",
+        "20",
+        "30"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4045,
+      "type": "code",
+      "language": "redis",
+      "text": "SETBIT bits 0 1\nSETBIT bits 3 1\nBITCOUNT bits",
+      "options": [
+        "2",
+        "4",
+        "1",
+        "8"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4046,
+      "type": "code",
+      "language": "redis",
+      "text": "SET n 1\nMULTI\nINCR n\nDISCARD\nGET n",
+      "options": [
+        "2",
+        "1",
+        "0",
+        "3"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4047,
+      "type": "code",
+      "language": "redis",
+      "text": "SET n 1\nINCRBYFLOAT n 0.5",
+      "options": [
+        "1",
+        "2",
+        "1.5",
+        "0.5"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4048,
+      "type": "code",
+      "language": "redis",
+      "text": "RPUSH q a\nRPUSH q b\nRPUSH q c\nLINDEX q -1",
+      "options": [
+        "a",
+        "b",
+        "nil",
+        "c"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4049,
+      "type": "code",
+      "language": "redis",
+      "text": "HSET u n 2\nHINCRBY u n 3",
+      "options": [
+        "5",
+        "2",
+        "3",
+        "23"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4050,
+      "type": "code",
+      "language": "redis",
+      "text": "SET n 1 XX\nEXISTS n",
+      "options": [
+        "1",
+        "0",
+        "nil",
+        "2"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4051,
+      "type": "code",
+      "language": "redis",
+      "text": "SET n 7\nSET n 1 GET",
+      "options": [
+        "1",
+        "nil",
+        "7",
+        "8"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4052,
+      "type": "code",
+      "language": "redis",
+      "text": "SET n 12\nAPPEND n 3\nGET n",
+      "options": [
+        "15",
+        "12",
+        "3",
+        "123"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4053,
+      "type": "text",
+      "text": "What does the noeviction policy do when a write needs more memory than maxmemory?",
+      "options": [
+        "The command that would use more memory fails with an error",
+        "Redis deletes the LRU key and retries the write",
+        "The client blocks until memory is free",
+        "Redis rejects every command, including reads"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4054,
+      "type": "text",
+      "text": "What does AOF store?",
+      "options": [
+        "A point-in-time snapshot of the whole dataset",
+        "The sequence of write commands",
+        "Only keys that have an expiry",
+        "The replica offset"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4055,
+      "type": "text",
+      "text": "Where does a PUBLISH message go when the channel has no subscribers?",
+      "options": [
+        "It waits until a subscriber appears",
+        "It is stored in a list named after the channel",
+        "Nowhere: it is not saved",
+        "The publisher gets an error"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4056,
+      "type": "text",
+      "text": "What can a read from a replica return right after a write to the master?",
+      "options": [
+        "Always the value just written",
+        "An error: a replica does not serve reads",
+        "The value only if the client used MULTI",
+        "A stale value: replication is asynchronous"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4057,
+      "type": "text",
+      "text": "What happens to other clients' commands while a Lua script runs?",
+      "options": [
+        "They wait until the script finishes",
+        "They run in parallel on other keys",
+        "They cancel the script at the first conflict",
+        "Each redis.call is a separate transaction to them"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4058,
+      "type": "text",
+      "text": "Can another client change a key after your MULTI and before EXEC?",
+      "options": [
+        "No: MULTI locks the key",
+        "Yes: MULTI by itself does not watch the key",
+        "No: the key stays locked until DISCARD",
+        "Yes, but only if the key is read from a replica"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4059,
+      "type": "boolean",
+      "text": "If a WATCHed key is modified before EXEC, EXEC does not run the transaction.",
+      "correct": true
+    },
+    {
+      "id": 4060,
+      "type": "boolean",
+      "text": "In cluster mode, one MULTI can change keys from different slots.",
+      "correct": false
+    },
+    {
+      "id": 4061,
+      "type": "boolean",
+      "text": "BGSAVE writes the snapshot in the parent process and blocks every command until the file is written.",
+      "correct": false
+    },
+    {
+      "id": 4062,
+      "type": "boolean",
+      "text": "A stream entry stays in the stream after a consumer group reads it, until it is trimmed or deleted.",
+      "correct": true
+    },
+    {
+      "id": 4063,
+      "type": "boolean",
+      "text": "The allkeys-lru policy can evict a key that has no expiry.",
+      "correct": true
+    },
+    {
+      "id": 4064,
+      "type": "boolean",
+      "text": "KEYS is safe to run on a large production database: the command does not block the server.",
+      "correct": false
+    },
+    {
+      "id": 4065,
+      "type": "recall",
+      "text": "What is the maxmemory policy that evicts, by approximate LRU, only keys that have an expiry?",
+      "answer": "volatile-lru"
+    },
+    {
+      "id": 4066,
+      "type": "recall",
+      "text": "Which Redis type is a log that has consumer groups?",
+      "answer": "Stream"
+    },
+    {
+      "id": 4067,
+      "type": "recall",
+      "text": "Which AOF fsync policy flushes about once a second?",
+      "answer": "everysec"
+    },
+    {
+      "id": 4068,
+      "type": "recall",
+      "text": "How many hash slots does Redis Cluster have?",
+      "answer": "16384"
+    },
+    {
+      "id": 4069,
+      "type": "recall",
+      "text": "What does SCAN return along with the keys so the next call can continue?",
+      "answer": "A cursor."
+    },
+    {
+      "id": 4070,
+      "type": "recall",
+      "text": "Does a replica accept ordinary writes by default?",
+      "answer": "No."
+    }
+  ]
+}

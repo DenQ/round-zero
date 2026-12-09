@@ -1,0 +1,208 @@
+{
+  "stack": "infra",
+  "topic": "kafka",
+  "level": "junior",
+  "locale": "ru",
+  "questions": [
+    {
+      "id": 4071,
+      "type": "code",
+      "language": "kafka",
+      "text": "partitions: 3\ngroup.members: 5\nidle:",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4072,
+      "type": "code",
+      "language": "kafka",
+      "text": "committed.offset: 7\nnext.fetch:",
+      "options": [
+        "6",
+        "7",
+        "8",
+        "0"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4073,
+      "type": "code",
+      "language": "kafka",
+      "text": "log.records: 5\ncommitted.offset: 5\nrecords.left:",
+      "options": [
+        "0",
+        "4",
+        "1",
+        "5"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4074,
+      "type": "code",
+      "language": "kafka",
+      "text": "groups: 2\nrecords: 1\ndeliveries:",
+      "options": [
+        "2",
+        "1",
+        "0",
+        "3"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4075,
+      "type": "code",
+      "language": "kafka",
+      "text": "partitions: 6\nkey: user-7\nsends: 2\npartitions.used:",
+      "options": [
+        "2",
+        "6",
+        "1",
+        "0"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4076,
+      "type": "code",
+      "language": "kafka",
+      "text": "log.end: 10\nposition: 6\nlag:",
+      "options": [
+        "10",
+        "6",
+        "16",
+        "4"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4077,
+      "type": "code",
+      "language": "kafka",
+      "text": "first.offset: 4\nsame.partition.records: 3\nlast.offset:",
+      "options": [
+        "6",
+        "4",
+        "7",
+        "3"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4078,
+      "type": "code",
+      "language": "kafka",
+      "text": "log.records: 10\ncommitted: none\nauto.offset.reset: latest\nrecords.read:",
+      "options": [
+        "10",
+        "0",
+        "1",
+        "9"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4079,
+      "type": "text",
+      "text": "Где Kafka гарантирует порядок записей?",
+      "options": [
+        "Внутри одной партиции",
+        "На весь топик сразу",
+        "Только внутри одной группы потребителей",
+        "Только у записей без ключа"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4080,
+      "type": "text",
+      "text": "Сколько потребителей одной группы могут одновременно читать одну партицию?",
+      "options": [
+        "Все",
+        "Один",
+        "По одному на каждый брокер",
+        "Два: основной и реплика"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4081,
+      "type": "text",
+      "text": "Что такое топик?",
+      "options": [
+        "Процесс брокера",
+        "Смещение, которое зафиксировала группа",
+        "Именованный поток, разбитый на партиции",
+        "Очередь, которая удаляет запись при подтверждении"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4082,
+      "type": "text",
+      "text": "Куда продюсер отправляет запись?",
+      "options": [
+        "На любую реплику",
+        "Потребителю напрямую",
+        "Только контроллеру, а он рассылает дальше",
+        "Лидеру партиции"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4083,
+      "type": "boolean",
+      "text": "Потребители разных групп делят одно зафиксированное смещение.",
+      "correct": false
+    },
+    {
+      "id": 4084,
+      "type": "boolean",
+      "text": "Число партиций топика можно уменьшить.",
+      "correct": false
+    },
+    {
+      "id": 4085,
+      "type": "boolean",
+      "text": "Одна группа хранит смещение отдельно по каждой партиции.",
+      "correct": true
+    },
+    {
+      "id": 4086,
+      "type": "boolean",
+      "text": "Фолловер принимает запрос на запись.",
+      "correct": false
+    },
+    {
+      "id": 4087,
+      "type": "recall",
+      "text": "Как называется позиция записи в партиции?",
+      "answer": "Оффсет."
+    },
+    {
+      "id": 4088,
+      "type": "recall",
+      "text": "Какое значение acks значит, что продюсер не ждёт ответа брокера?",
+      "answer": "0"
+    },
+    {
+      "id": 4089,
+      "type": "recall",
+      "text": "Какой брокер координирует группу потребителей?",
+      "answer": "Координатор группы."
+    },
+    {
+      "id": 4090,
+      "type": "recall",
+      "text": "Что удаляет старые записи обычного топика?",
+      "answer": "Хранение по времени или размеру."
+    }
+  ]
+}

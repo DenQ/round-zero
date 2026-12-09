@@ -1,0 +1,208 @@
+{
+  "stack": "infra",
+  "topic": "redis",
+  "level": "junior",
+  "locale": "en",
+  "questions": [
+    {
+      "id": 4021,
+      "type": "code",
+      "language": "redis",
+      "text": "SET n 3\nINCR n",
+      "options": [
+        "4",
+        "3",
+        "5",
+        "2"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4022,
+      "type": "code",
+      "language": "redis",
+      "text": "SET n 1\nSET n 9\nGET n",
+      "options": [
+        "1",
+        "9",
+        "10",
+        "0"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4023,
+      "type": "code",
+      "language": "redis",
+      "text": "SET n 1\nSETNX n 9\nGET n",
+      "options": [
+        "9",
+        "0",
+        "1",
+        "2"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4024,
+      "type": "code",
+      "language": "redis",
+      "text": "SADD s a\nSADD s a\nSCARD s",
+      "options": [
+        "0",
+        "2",
+        "3",
+        "1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4025,
+      "type": "code",
+      "language": "redis",
+      "text": "SET n 10\nINCRBY n 5\nGET n",
+      "options": [
+        "15",
+        "10",
+        "5",
+        "16"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4026,
+      "type": "code",
+      "language": "redis",
+      "text": "LPUSH q a\nLPUSH q b\nLLEN q",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4027,
+      "type": "code",
+      "language": "redis",
+      "text": "HSET u name ada\nHSET u city berlin\nHLEN u",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "3"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4028,
+      "type": "code",
+      "language": "redis",
+      "text": "SET k hi\nAPPEND k !\nSTRLEN k",
+      "options": [
+        "2",
+        "1",
+        "4",
+        "3"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4029,
+      "type": "text",
+      "text": "What happens if you call LPUSH on a key that holds a string?",
+      "options": [
+        "An error: the key type does not match the command",
+        "The string becomes a list",
+        "The list is stored beside the string under the same key",
+        "The command does nothing and reports no error"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4030,
+      "type": "text",
+      "text": "Which structure stores each member only once?",
+      "options": [
+        "List",
+        "Set",
+        "String",
+        "Hash"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4031,
+      "type": "text",
+      "text": "Why can't two concurrent INCR commands on one key lose an update?",
+      "options": [
+        "Redis folds those INCRs into one",
+        "The second INCR writes the same delta over the first",
+        "Each INCR runs to completion before the next command",
+        "The client holds a lock on the key for the whole connection"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4032,
+      "type": "text",
+      "text": "What does EXPIRE remove when the timeout elapses?",
+      "options": [
+        "Only the value, the key name stays",
+        "One field, if the key is a hash",
+        "Nothing until the key is read, and then only the value",
+        "The whole key"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4033,
+      "type": "boolean",
+      "text": "GET on a missing key returns an error.",
+      "correct": false
+    },
+    {
+      "id": 4034,
+      "type": "boolean",
+      "text": "LPUSH and RPUSH add an element to the same end of a list.",
+      "correct": false
+    },
+    {
+      "id": 4035,
+      "type": "boolean",
+      "text": "SELECT 0 and SELECT 1 see the same keys.",
+      "correct": false
+    },
+    {
+      "id": 4036,
+      "type": "boolean",
+      "text": "EXPIRE on a missing key creates that key.",
+      "correct": false
+    },
+    {
+      "id": 4037,
+      "type": "recall",
+      "text": "What does TTL return for a key that exists and has no expiry?",
+      "answer": "-1"
+    },
+    {
+      "id": 4038,
+      "type": "recall",
+      "text": "Which command deletes one field of a hash?",
+      "answer": "HDEL"
+    },
+    {
+      "id": 4039,
+      "type": "recall",
+      "text": "Which command returns and removes the leftmost list element?",
+      "answer": "LPOP"
+    },
+    {
+      "id": 4040,
+      "type": "recall",
+      "text": "What does EXISTS return when the key is present?",
+      "answer": "1"
+    }
+  ]
+}
