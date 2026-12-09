@@ -47,6 +47,22 @@ function redis(Prism: PrismLike) {
 redis.displayName = 'redis'
 SyntaxHighlighter.registerLanguage('redis', redis)
 
+function kafka(Prism: PrismLike) {
+  Prism.languages.kafka = {
+    comment: {
+      pattern: /(^|\n)\s*#.*/,
+      lookbehind: true,
+      greedy: true,
+    },
+    number: /-?\b\d+(?:\.\d+)?\b/,
+    keyword: /\b(?:all|none|latest|earliest|sticky|compact|on|off|yes|no|null)\b/,
+    property: /^[a-z0-9.-]+(?=:)/m,
+  }
+}
+
+kafka.displayName = 'kafka'
+SyntaxHighlighter.registerLanguage('kafka', kafka)
+
 const LANGUAGE_BY_ALIAS: Record<string, string> = {
   js: 'javascript',
   javascript: 'javascript',
@@ -58,6 +74,7 @@ const LANGUAGE_BY_ALIAS: Record<string, string> = {
   golang: 'go',
   sql: 'sql',
   redis: 'redis',
+  kafka: 'kafka',
 }
 
 const COPIED_MS = 2000

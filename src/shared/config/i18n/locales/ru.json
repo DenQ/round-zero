@@ -136,7 +136,8 @@
       "indexes": "Индексы",
       "transactions": "Транзакции",
       "windows": "Оконные функции",
-      "redis": "Redis"
+      "redis": "Redis",
+      "kafka": "Kafka"
     },
     "levels": {
       "junior": "Junior",

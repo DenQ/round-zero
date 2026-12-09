@@ -1,0 +1,308 @@
+{
+  "stack": "infra",
+  "topic": "kafka",
+  "level": "middle",
+  "locale": "ru",
+  "questions": [
+    {
+      "id": 4091,
+      "type": "code",
+      "language": "kafka",
+      "text": "acks: all\nmin.insync.replicas: 2\nisr: 1\naccepted:",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4092,
+      "type": "code",
+      "language": "kafka",
+      "text": "replication.factor: 3\ncaught.up.offline: 1\nisr:",
+      "options": [
+        "3",
+        "2",
+        "1",
+        "0"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4093,
+      "type": "code",
+      "language": "kafka",
+      "text": "processed: 1\ncommitted: no\nextra.deliveries:",
+      "options": [
+        "0",
+        "2",
+        "1",
+        "3"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4094,
+      "type": "code",
+      "language": "kafka",
+      "text": "commit.before.process: yes\ncrash.before.process: yes\nprocessed:",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "0"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4095,
+      "type": "code",
+      "language": "kafka",
+      "text": "compacted.keys: a b a\nkept:",
+      "options": [
+        "2",
+        "3",
+        "1",
+        "0"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4096,
+      "type": "code",
+      "language": "kafka",
+      "text": "idempotence: on\nbroker.wrote: 1\nretries: 3\ncopies:",
+      "options": [
+        "3",
+        "1",
+        "2",
+        "4"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4097,
+      "type": "code",
+      "language": "kafka",
+      "text": "assigned: 3\npolls: stopped\nrevoked:",
+      "options": [
+        "0",
+        "1",
+        "3",
+        "2"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4098,
+      "type": "code",
+      "language": "kafka",
+      "text": "acks: 1\nleader.acked: yes\nreplicated: no\nleader: lost\nsurviving:",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "0"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4099,
+      "type": "code",
+      "language": "kafka",
+      "text": "transaction.committed: 3\ntransaction.aborted: 2\nread_committed.visible:",
+      "options": [
+        "3",
+        "5",
+        "2",
+        "0"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4100,
+      "type": "code",
+      "language": "kafka",
+      "text": "partitioner: sticky\nkey: null\nbatch.records: 5\npartitions.in.batch:",
+      "options": [
+        "5",
+        "1",
+        "0",
+        "4"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4101,
+      "type": "code",
+      "language": "kafka",
+      "text": "isr: 3\nleader: offline\nunclean.election: off\neligible.leaders:",
+      "options": [
+        "3",
+        "0",
+        "2",
+        "1"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4102,
+      "type": "code",
+      "language": "kafka",
+      "text": "brokers: 3\nreplication.factor: 4\ncreated:",
+      "options": [
+        "1",
+        "3",
+        "4",
+        "0"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4103,
+      "type": "text",
+      "text": "Что делает ребаланс группы?",
+      "options": [
+        "Переназначает партиции участникам группы",
+        "Обнуляет смещения",
+        "Выбирает нового лидера партиции",
+        "Сжимает лог"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4104,
+      "type": "text",
+      "text": "Что такое tombstone в сжатом топике?",
+      "options": [
+        "Запись, которую потребитель не смог обработать",
+        "Запись с пустым значением, которая помечает ключ удалённым",
+        "Последнее смещение партиции",
+        "Реплика, вышедшая из ISR"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4105,
+      "type": "text",
+      "text": "Что само по себе даёт идемпотентность продюсера?",
+      "options": [
+        "Ровно одну обработку на стороне потребителя",
+        "Замену acks",
+        "Защиту от повторной записи при ретраях этого продюсера",
+        "Сохранность записи, если лидер умер до репликации"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4106,
+      "type": "text",
+      "text": "Чем рискует unclean leader election?",
+      "options": [
+        "Группу потребителей навсегда",
+        "Ключи при сжатии",
+        "Топик целиком",
+        "Записи, которые были только на старом лидере"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4107,
+      "type": "text",
+      "text": "Что такое high watermark партиции?",
+      "options": [
+        "Первое смещение, которого ещё нет на всех репликах из ISR. Потребитель читает только меньшие смещения",
+        "Последнее смещение, которое продюсер пытался отправить",
+        "Зафиксированное смещение группы",
+        "Начало лога"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4108,
+      "type": "text",
+      "text": "Что может случиться с ключом, если увеличить число партиций?",
+      "options": [
+        "Он навсегда останется на старой партиции",
+        "Он может уйти на новую партицию, и порядок со старой партицией уже не гарантирован",
+        "Смещения обнулятся",
+        "Группе придётся смениться"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4109,
+      "type": "boolean",
+      "text": "acks=all ждёт ответа от каждого брокера кластера.",
+      "correct": false
+    },
+    {
+      "id": 4110,
+      "type": "boolean",
+      "text": "Потребитель может сдвинуться назад и перечитать запись, пока она ещё хранится.",
+      "correct": true
+    },
+    {
+      "id": 4111,
+      "type": "boolean",
+      "text": "Уровень изоляции read_committed стоит по умолчанию.",
+      "correct": false
+    },
+    {
+      "id": 4112,
+      "type": "boolean",
+      "text": "Транзакция Kafka сама по себе делает запись в Postgres и запись в Kafka атомарными.",
+      "correct": false
+    },
+    {
+      "id": 4113,
+      "type": "boolean",
+      "text": "Если min.insync.replicas больше фактора репликации, запись с acks=all всё равно проходит.",
+      "correct": false
+    },
+    {
+      "id": 4114,
+      "type": "boolean",
+      "text": "По умолчанию группа хранит зафиксированные смещения в самом Kafka.",
+      "correct": true
+    },
+    {
+      "id": 4115,
+      "type": "recall",
+      "text": "Как называются реплики, которые успели за лидером?",
+      "answer": "ISR."
+    },
+    {
+      "id": 4116,
+      "type": "recall",
+      "text": "Какое значение acks ждёт всех реплик из ISR?",
+      "answer": "all"
+    },
+    {
+      "id": 4117,
+      "type": "recall",
+      "text": "Какую доставку даёт транзакционный consume-transform-produce внутри Kafka?",
+      "answer": "Ровно один раз."
+    },
+    {
+      "id": 4118,
+      "type": "recall",
+      "text": "Кто в кластере назначает лидеров партиций?",
+      "answer": "Контроллер."
+    },
+    {
+      "id": 4119,
+      "type": "recall",
+      "text": "Как называется первое смещение, которое ещё есть в партиции?",
+      "answer": "Log start offset."
+    },
+    {
+      "id": 4120,
+      "type": "recall",
+      "text": "Какая настройка топика задаёт, сколько времени хранить записи?",
+      "answer": "retention.ms"
+    }
+  ]
+}

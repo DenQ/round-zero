@@ -136,7 +136,8 @@
       "indexes": "Indexes",
       "transactions": "Transactions",
       "windows": "Window functions",
-      "redis": "Redis"
+      "redis": "Redis",
+      "kafka": "Kafka"
     },
     "levels": {
       "junior": "Junior",

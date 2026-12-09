@@ -185,6 +185,11 @@ export const catalog = [
         labelKey: 'catalog.topics.redis',
         levels: ['junior', 'middle'],
       },
+      {
+        slug: 'kafka',
+        labelKey: 'catalog.topics.kafka',
+        levels: ['junior', 'middle'],
+      },
     ],
   },
 ] as const satisfies readonly CatalogStack[]
