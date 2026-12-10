@@ -1,0 +1,208 @@
+{
+  "stack": "css",
+  "topic": "cascade",
+  "level": "senior",
+  "locale": "en",
+  "questions": [
+    {
+      "id": 4141,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  :not(div) { color: red }\n  span { color: green }\n</style>\n<span id=\"q\"></span>",
+      "options": [
+        "green",
+        "red",
+        "blue",
+        "black"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4142,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  :is(div, :where(#b)) { color: red }\n  div { color: green }\n</style>\n<div id=\"q\"></div>",
+      "options": [
+        "red",
+        "green",
+        "blue",
+        "black"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4143,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  @layer low {\n    #a { color: red }\n  }\n  @layer high {\n    .a { color: green }\n  }\n</style>\n<div id=\"a\" class=\"a\"></div>",
+      "options": [
+        "red",
+        "blue",
+        "green",
+        "black"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4144,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  @layer high {\n    .a { color: red !important }\n  }\n  #a { color: green }\n</style>\n<div id=\"a\" class=\"a\"></div>",
+      "options": [
+        "green",
+        "blue",
+        "black",
+        "red"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4145,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  .a { color: green }\n  :nth-child(n of .a) { color: red }\n</style>\n<div id=\"q\" class=\"a\"></div>",
+      "options": [
+        "red",
+        "green",
+        "blue",
+        "black"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4146,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  @layer base, top;\n  @layer base {\n    .x { color: red }\n  }\n  @layer top {\n    .x { color: blue }\n    .x { color: revert-layer }\n  }\n</style>\n<div id=\"q\" class=\"x\"></div>",
+      "options": [
+        "blue",
+        "red",
+        "green",
+        "black"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4147,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  body { color: green }\n  .a { color: red }\n  .a { all: unset }\n</style>\n<div id=\"q\" class=\"a\"></div>",
+      "options": [
+        "red",
+        "black",
+        "green",
+        "blue"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4148,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  body { color: green }\n  .a { --c: 10px; color: var(--c, red) }\n</style>\n<div id=\"q\" class=\"a\"></div>",
+      "options": [
+        "red",
+        "10px",
+        "black",
+        "green"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4149,
+      "type": "text",
+      "text": "Where do animation declarations sit in the cascade?",
+      "options": [
+        "Below author !important and above normal author rules",
+        "Above author !important",
+        "Below normal user-agent rules",
+        "At the same step as specificity"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4150,
+      "type": "text",
+      "text": "Why does one id beat any number of classes?",
+      "options": [
+        "Specificity is one number, and an id weighs 100",
+        "The tuple is compared component by component, so an id outweighs any number of classes",
+        "Classes only count up to ten",
+        "The shorter selector wins"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4151,
+      "type": "text",
+      "text": "When is the fallback in var(--c, red) used?",
+      "options": [
+        "When the substituted value is invalid for the property, such as 10px for color",
+        "Whenever a normal color declaration is also present",
+        "When the variable is unset or a cycle makes it invalid",
+        "Only inside an @layer"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4152,
+      "type": "text",
+      "text": "What does !important in a style attribute do against an author !important in a stylesheet?",
+      "options": [
+        "Loses to any id",
+        "Counts as specificity (1, 0, 0, 0)",
+        "Loses because the stylesheet comes later",
+        "Beats an author !important from a stylesheet"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4153,
+      "type": "boolean",
+      "text": "The all property resets custom properties.",
+      "correct": false
+    },
+    {
+      "id": 4154,
+      "type": "boolean",
+      "text": "A custom property is inherited by default.",
+      "correct": true
+    },
+    {
+      "id": 4155,
+      "type": "boolean",
+      "text": "revert-layer and revert roll a property back to the same place.",
+      "correct": false
+    },
+    {
+      "id": 4156,
+      "type": "boolean",
+      "text": "Transition declarations beat an author !important.",
+      "correct": true
+    },
+    {
+      "id": 4157,
+      "type": "recall",
+      "text": "What is the value of an unset, unregistered custom property?",
+      "answer": "The guaranteed-invalid value."
+    },
+    {
+      "id": 4158,
+      "type": "recall",
+      "text": "Which specificity component does a pseudo-element use?",
+      "answer": "The type component."
+    },
+    {
+      "id": 4159,
+      "type": "recall",
+      "text": "Where does revert-layer go if the previous layer has no value for the property?",
+      "answer": "To the previous origin."
+    },
+    {
+      "id": 4160,
+      "type": "recall",
+      "text": "Which specificity component does an attribute selector use?",
+      "answer": "The class component."
+    }
+  ]
+}

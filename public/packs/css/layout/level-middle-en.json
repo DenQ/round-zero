@@ -1,0 +1,208 @@
+{
+  "stack": "css",
+  "topic": "layout",
+  "level": "middle",
+  "locale": "en",
+  "questions": [
+    {
+      "id": 4161,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  .a { width: 100px; padding: 10px; box-sizing: content-box }\n</style>\n<div id=\"q\" class=\"a\"></div>",
+      "options": [
+        "100px",
+        "120px",
+        "80px",
+        "110px"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4162,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  .p { box-sizing: border-box; width: 200px; padding: 20px }\n  #q { width: 100% }\n</style>\n<div class=\"p\">\n  <div id=\"q\"></div>\n</div>",
+      "options": [
+        "200px",
+        "160px",
+        "240px",
+        "180px"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4163,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  .p { width: 200px }\n  .c { width: 50% }\n</style>\n<div class=\"p\">\n  <div id=\"q\" class=\"c\"></div>\n</div>",
+      "options": [
+        "200px",
+        "50px",
+        "100px",
+        "150px"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4164,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  .p { height: 200px }\n  .c { height: 50% }\n</style>\n<div class=\"p\">\n  <div id=\"q\" class=\"c\"></div>\n</div>",
+      "options": [
+        "200px",
+        "50px",
+        "0",
+        "100px"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4165,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  .row { display: flex; width: 300px }\n  .a { flex: 1 }\n  .b { flex: 2 }\n</style>\n<div class=\"row\">\n  <div class=\"a\"></div>\n  <div id=\"q\" class=\"b\"></div>\n</div>",
+      "options": [
+        "200px",
+        "100px",
+        "150px",
+        "300px"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4166,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  .row { display: flex; width: 200px }\n  .a { flex: 1 }\n  .b { width: 100px }\n</style>\n<div class=\"row\">\n  <div id=\"q\" class=\"a\"></div>\n  <div class=\"b\"></div>\n</div>",
+      "options": [
+        "200px",
+        "100px",
+        "0",
+        "50px"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4167,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  .row { display: flex; width: 300px }\n  .a { width: 100px; margin-left: auto }\n</style>\n<div class=\"row\">\n  <div id=\"q\" class=\"a\"></div>\n</div>",
+      "options": [
+        "0",
+        "100px",
+        "200px",
+        "auto"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4168,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  .p { position: relative; width: 300px; height: 10px }\n  #q { position: absolute; left: 0; right: 0; margin: 0 }\n</style>\n<div class=\"p\">\n  <div id=\"q\"></div>\n</div>",
+      "options": [
+        "0",
+        "auto",
+        "100px",
+        "300px"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4169,
+      "type": "text",
+      "text": "How do adjoining vertical margins collapse?",
+      "options": [
+        "They are always added",
+        "Same signs keep the more extreme value; opposite signs are added",
+        "The larger positive one always remains",
+        "Collapse depends on specificity"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4170,
+      "type": "text",
+      "text": "What stops a parent margin from collapsing with its first child margin?",
+      "options": [
+        "Padding, border, or a new block formatting context on the parent",
+        "Only an empty parent",
+        "Any class on the child",
+        "display: block on the parent"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4171,
+      "type": "text",
+      "text": "What is position: fixed usually positioned against?",
+      "options": [
+        "The nearest position: relative",
+        "The nearest overflow: hidden",
+        "The initial containing block, until an ancestor with transform, filter, perspective, or will-change: transform captures it",
+        "Its own margin edge"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4172,
+      "type": "text",
+      "text": "How does a used width: auto on a block box differ from height: auto?",
+      "options": [
+        "Both equal the content height",
+        "Both fill the containing block",
+        "width is always 0",
+        "width fills the containing block after padding, border, and margin; height comes from the content"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4173,
+      "type": "boolean",
+      "text": "Horizontal margins collapse the same way vertical margins do.",
+      "correct": false
+    },
+    {
+      "id": 4174,
+      "type": "boolean",
+      "text": "An empty block box with height: auto has zero height when it has no padding, border, or content.",
+      "correct": true
+    },
+    {
+      "id": 4175,
+      "type": "boolean",
+      "text": "A percentage width is resolved against the parent height.",
+      "correct": false
+    },
+    {
+      "id": 4176,
+      "type": "boolean",
+      "text": "box-sizing: border-box includes the margin in width.",
+      "correct": false
+    },
+    {
+      "id": 4177,
+      "type": "recall",
+      "text": "What is the initial value of box-sizing?",
+      "answer": "content-box"
+    },
+    {
+      "id": 4178,
+      "type": "recall",
+      "text": "What is the initial value of flex-direction?",
+      "answer": "row"
+    },
+    {
+      "id": 4179,
+      "type": "recall",
+      "text": "What is the containing block of an absolute element with no positioned ancestor?",
+      "answer": "The initial containing block."
+    },
+    {
+      "id": 4180,
+      "type": "recall",
+      "text": "What is the initial value of justify-content?",
+      "answer": "normal"
+    }
+  ]
+}

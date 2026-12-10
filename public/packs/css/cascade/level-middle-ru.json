@@ -1,0 +1,208 @@
+{
+  "stack": "css",
+  "topic": "cascade",
+  "level": "middle",
+  "locale": "ru",
+  "questions": [
+    {
+      "id": 4121,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  div { color: red }\n  .a { color: blue }\n</style>\n<div id=\"q\" class=\"a\"></div>",
+      "options": [
+        "blue",
+        "red",
+        "green",
+        "black"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4122,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  .a { color: red }\n  .a.b { color: green }\n</style>\n<div id=\"q\" class=\"a b\"></div>",
+      "options": [
+        "red",
+        "green",
+        "blue",
+        "black"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4123,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  .a { color: red }\n  #b { color: green }\n</style>\n<div id=\"b\" class=\"a\"></div>",
+      "options": [
+        "red",
+        "blue",
+        "green",
+        "black"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4124,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  .a { color: red }\n  .a { color: green }\n</style>\n<div id=\"q\" class=\"a\"></div>",
+      "options": [
+        "red",
+        "blue",
+        "black",
+        "green"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4125,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  #a { color: red }\n  .b { color: green !important }\n</style>\n<div id=\"a\" class=\"b\"></div>",
+      "options": [
+        "green",
+        "red",
+        "blue",
+        "black"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4126,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  :where(.a) { color: red }\n  div { color: green }\n</style>\n<div id=\"q\" class=\"a\"></div>",
+      "options": [
+        "red",
+        "green",
+        "blue",
+        "black"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4127,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  :is(div, .a) { color: red }\n  div { color: green }\n</style>\n<div id=\"q\" class=\"a\"></div>",
+      "options": [
+        "green",
+        "blue",
+        "red",
+        "black"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4128,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  body { color: red }\n</style>\n<p id=\"q\"></p>",
+      "options": [
+        "blue",
+        "green",
+        "black",
+        "red"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4129,
+      "type": "text",
+      "text": "Почему правило без @layer побеждает более специфичное правило внутри слоя?",
+      "options": [
+        "Неслоёные авторские правила идут раньше специфичности и побеждают слоёные",
+        "Слой только разрешает равенство по порядку в исходнике",
+        "Более поздний слой всегда побеждает неслоёный CSS",
+        "Слой добавляет один класс к специфичности"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4130,
+      "type": "text",
+      "text": "Что делает unset у наследуемого свойства, например color?",
+      "options": [
+        "Ставит начальное значение",
+        "Ведёт себя как inherit и берёт вычисленное значение родителя",
+        "Удаляет свойство из каскада насовсем",
+        "Ведёт себя как revert к стилям браузера"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4131,
+      "type": "text",
+      "text": "Какое объявление побеждает обычный атрибут style?",
+      "options": [
+        "Любое авторское правило с большей специфичностью",
+        "Более позднее авторское правило в таблице стилей",
+        "Авторский !important в таблице стилей",
+        "Обычное правило из стилей браузера"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4132,
+      "type": "text",
+      "text": "Когда два авторских объявления сравнивают по специфичности?",
+      "options": [
+        "Всегда, даже если у них разное происхождение",
+        "Всегда, даже если они в разных слоях",
+        "Только если оба с !important",
+        "Только когда совпали происхождение, важность и слой"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4133,
+      "type": "boolean",
+      "text": "Авторский !important побеждает !important из стилей браузера.",
+      "correct": false
+    },
+    {
+      "id": 4134,
+      "type": "boolean",
+      "text": "inherit берёт вычисленное значение родителя даже у свойства, которое обычно не наследуется, например margin.",
+      "correct": true
+    },
+    {
+      "id": 4135,
+      "type": "boolean",
+      "text": "Селектор * имеет ту же специфичность, что и селектор тега.",
+      "correct": false
+    },
+    {
+      "id": 4136,
+      "type": "boolean",
+      "text": "Обычное объявление в атрибуте style побеждает обычное объявление в таблице стилей.",
+      "correct": true
+    },
+    {
+      "id": 4137,
+      "type": "recall",
+      "text": "Какова специфичность #a .b:hover в виде (id, классы, типы)?",
+      "answer": "(1, 1, 1)"
+    },
+    {
+      "id": 4138,
+      "type": "recall",
+      "text": "Куда revert откатывает свойство, заданное автором?",
+      "answer": "К предыдущему происхождению, обычно к значению из стилей браузера."
+    },
+    {
+      "id": 4139,
+      "type": "recall",
+      "text": "Какое ключевое слово ставит свойство в начальное значение, игнорируя наследование?",
+      "answer": "initial"
+    },
+    {
+      "id": 4140,
+      "type": "recall",
+      "text": "Какой шаг каскада идёт после слоёв и перед порядком в исходнике?",
+      "answer": "Специфичность."
+    }
+  ]
+}

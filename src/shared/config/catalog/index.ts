@@ -177,6 +177,22 @@ export const catalog = [
     ],
   },
   {
+    slug: 'css',
+    labelKey: 'catalog.stacks.css',
+    topics: [
+      {
+        slug: 'cascade',
+        labelKey: 'catalog.topics.cascade',
+        levels: ['middle', 'senior'],
+      },
+      {
+        slug: 'layout',
+        labelKey: 'catalog.topics.layout',
+        levels: ['middle', 'senior'],
+      },
+    ],
+  },
+  {
     slug: 'infra',
     labelKey: 'catalog.stacks.infra',
     topics: [

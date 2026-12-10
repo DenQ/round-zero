@@ -112,6 +112,7 @@
       "nest": "Nest",
       "node": "Node.js",
       "react": "React",
+      "css": "CSS",
       "infra": "Infra"
     },
     "topics": {
@@ -137,7 +138,9 @@
       "transactions": "Transactions",
       "windows": "Window functions",
       "redis": "Redis",
-      "kafka": "Kafka"
+      "kafka": "Kafka",
+      "cascade": "Cascade",
+      "layout": "Layout"
     },
     "levels": {
       "junior": "Junior",
