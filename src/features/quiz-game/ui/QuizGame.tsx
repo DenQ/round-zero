@@ -1,6 +1,7 @@
-import { getPackKey, type ActivityPackRef } from '@entities/activity'
+import type { ActivityPackRef } from '@entities/activity'
 import type { Question } from '@entities/question'
 import { removeSavedGame, useSavedGames } from '@entities/saved-game'
+import { getScopeKey, type QuizScope } from '@shared/config/catalog'
 import { rehydrateSavedGame } from '../model/rehydrate'
 import { useQuizGame } from '../model/useQuizGame'
 import { PlayOffer } from './PlayOffer'
@@ -9,19 +10,26 @@ import { RoundResult } from './RoundResult'
 
 type QuizGameProps = {
   questions: Question[]
-  pack: ActivityPackRef
+  scope: QuizScope
+  packById: ReadonlyMap<number, ActivityPackRef>
 }
 
-export function QuizGame({ questions, pack }: QuizGameProps) {
-  const game = useQuizGame(questions, pack)
+export function QuizGame({ questions, scope, packById }: QuizGameProps) {
+  const game = useQuizGame(questions, scope, packById)
   const saved = useSavedGames()
-  const slot = saved.byPack[getPackKey(pack)]
+  const slot = saved.byPack[getScopeKey(scope)]
   const unfinished = slot && rehydrateSavedGame(slot, questions) ? slot : null
 
-  if (game.phase === 'playing' && game.question) {
+  if (game.phase === 'playing') {
+    const questionPack = game.question ? packById.get(game.question.id) : undefined
+    if (!game.question || !questionPack) {
+      return null
+    }
+
     return (
       <QuizRound
-        pack={pack}
+        scope={scope}
+        pack={questionPack}
         question={game.question}
         step={game.step}
         frontierQuestionId={game.frontierQuestionId}
@@ -48,7 +56,7 @@ export function QuizGame({ questions, pack }: QuizGameProps) {
   if (game.phase === 'result') {
     return (
       <RoundResult
-        pack={pack}
+        scope={scope}
         score={game.score}
         total={game.total}
         onReplay={game.start}
@@ -76,7 +84,7 @@ export function QuizGame({ questions, pack }: QuizGameProps) {
       onPlay={game.start}
       unfinished={unfinished ? { step: unfinished.step, total: unfinished.questionIds.length } : null}
       onResume={game.resume}
-      onDiscard={() => removeSavedGame(pack)}
+      onDiscard={() => removeSavedGame(scope)}
     />
   )
 }

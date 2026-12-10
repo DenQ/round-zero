@@ -1,6 +1,8 @@
 import ExpandLess from '@mui/icons-material/ExpandLess'
 import ExpandMore from '@mui/icons-material/ExpandMore'
+import Box from '@mui/material/Box'
 import Collapse from '@mui/material/Collapse'
+import IconButton from '@mui/material/IconButton'
 import List from '@mui/material/List'
 import ListItemButton from '@mui/material/ListItemButton'
 import ListItemText from '@mui/material/ListItemText'
@@ -17,8 +19,12 @@ function topicKey(stack: string, topic: string) {
 
 function openFromPath(pathname: string): Record<string, boolean> {
   const [, quiz, stack, topic] = pathname.split('/')
-  if (quiz !== 'quiz' || !stack || !topic) {
+  if (quiz !== 'quiz' || !stack) {
     return {}
+  }
+
+  if (!topic) {
+    return { [stack]: true }
   }
 
   return {
@@ -83,12 +89,19 @@ function StackBranch({
 }) {
   const { t } = useTranslation()
 
+  const label = t(stack.labelKey)
+
   return (
     <>
-      <ListItemButton onClick={() => onToggle(stack.slug)}>
-        <ListItemText primary={t(stack.labelKey)} />
-        {expanded ? <ExpandLess /> : <ExpandMore />}
-      </ListItemButton>
+      <BranchRow
+        to={getQuizPath(stack.slug)}
+        label={label}
+        depth={2}
+        expanded={expanded}
+        toggleLabel={t(expanded ? 'catalog.collapse' : 'catalog.expand', { name: label })}
+        onToggle={() => onToggle(stack.slug)}
+        onNavigate={onNavigate}
+      />
       <Collapse in={expanded} timeout="auto" unmountOnExit>
         <List component="div" disablePadding dense={dense}>
           {stack.topics.map((topic) => (
@@ -125,13 +138,19 @@ function TopicBranch({
 }) {
   const { t } = useTranslation()
   const key = topicKey(stack.slug, topic.slug)
+  const label = t(topic.labelKey)
 
   return (
     <>
-      <ListItemButton sx={{ pl: 3 }} onClick={() => onToggle(key)}>
-        <ListItemText primary={t(topic.labelKey)} />
-        {expanded ? <ExpandLess /> : <ExpandMore />}
-      </ListItemButton>
+      <BranchRow
+        to={getQuizPath(stack.slug, topic.slug)}
+        label={label}
+        depth={3}
+        expanded={expanded}
+        toggleLabel={t(expanded ? 'catalog.collapse' : 'catalog.expand', { name: label })}
+        onToggle={() => onToggle(key)}
+        onNavigate={onNavigate}
+      />
       <Collapse in={expanded} timeout="auto" unmountOnExit>
         <List component="div" disablePadding dense={dense}>
           {topic.levels.map((level) => (
@@ -146,6 +165,55 @@ function TopicBranch({
         </List>
       </Collapse>
     </>
+  )
+}
+
+function BranchRow({
+  to,
+  label,
+  depth,
+  expanded,
+  toggleLabel,
+  onToggle,
+  onNavigate,
+}: {
+  to: string
+  label: string
+  depth: number
+  expanded: boolean
+  toggleLabel: string
+  onToggle: () => void
+  onNavigate?: () => void
+}) {
+  return (
+    <Box sx={{ display: 'flex', alignItems: 'center' }}>
+      <ListItemButton
+        component={NavLink}
+        to={to}
+        end
+        onClick={onNavigate}
+        sx={{
+          flex: 1,
+          pl: depth,
+          '&.active': {
+            bgcolor: 'transparent',
+            boxShadow: (theme) => `inset 2px 0 0 ${theme.palette.text.primary}`,
+            '& .MuiListItemText-primary': { fontWeight: 600 },
+          },
+        }}
+      >
+        <ListItemText primary={label} />
+      </ListItemButton>
+      <IconButton
+        size="small"
+        aria-expanded={expanded}
+        aria-label={toggleLabel}
+        onClick={onToggle}
+        sx={{ mr: 0.5 }}
+      >
+        {expanded ? <ExpandLess /> : <ExpandMore />}
+      </IconButton>
+    </Box>
   )
 }
 

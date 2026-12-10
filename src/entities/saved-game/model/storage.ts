@@ -1,5 +1,5 @@
-import { getPackKey, parsePackKey } from '@entities/activity'
-import type { ActivityPackRef } from '@entities/activity'
+import { getScopeKey, parseScopeKey } from '@shared/config/catalog'
+import type { QuizScope } from '@shared/config/catalog'
 import { SAVED_GAMES_CHANGED_EVENT, SAVED_GAMES_STORAGE_KEY, SAVED_GAMES_VERSION } from './constants'
 import type { SavedAnswer, SavedGame, SavedGamesState } from './types'
 
@@ -20,21 +20,21 @@ export function readSavedGames(): SavedGamesState {
   }
 }
 
-export function readSavedGame(pack: ActivityPackRef): SavedGame | null {
-  return readSavedGames().byPack[getPackKey(pack)] ?? null
+export function readSavedGame(scope: QuizScope): SavedGame | null {
+  return readSavedGames().byPack[getScopeKey(scope)] ?? null
 }
 
-export function saveGame(pack: ActivityPackRef, game: SavedGame): void {
+export function saveGame(scope: QuizScope, game: SavedGame): void {
   const state = readSavedGames()
   writeSavedGames({
     v: SAVED_GAMES_VERSION,
-    byPack: { ...state.byPack, [getPackKey(pack)]: game },
+    byPack: { ...state.byPack, [getScopeKey(scope)]: game },
   })
 }
 
-export function removeSavedGame(pack: ActivityPackRef): void {
+export function removeSavedGame(scope: QuizScope): void {
   const state = readSavedGames()
-  const key = getPackKey(pack)
+  const key = getScopeKey(scope)
   if (!state.byPack[key]) {
     return
   }
@@ -57,13 +57,13 @@ function parseSavedGames(value: unknown): SavedGamesState {
   const byPack: SavedGamesState['byPack'] = {}
 
   for (const [key, game] of Object.entries(value.byPack)) {
-    const pack = parsePackKey(key)
+    const scope = parseScopeKey(key)
     const parsed = parseSavedGame(game)
-    if (!pack || !parsed) {
+    if (!scope || !parsed) {
       continue
     }
 
-    byPack[getPackKey(pack)] = parsed
+    byPack[getScopeKey(scope)] = parsed
   }
 
   return { v: SAVED_GAMES_VERSION, byPack }

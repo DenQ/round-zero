@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { ActivityPackRef } from '@entities/activity'
-import { getPackKey, recordAnswer, useActivity } from '@entities/activity'
+import { recordAnswer, useActivity } from '@entities/activity'
+import { getScopeKey } from '@shared/config/catalog'
+import type { QuizScope } from '@shared/config/catalog'
 import { ensureRatingBackfill, recordRating } from '@entities/rating'
 import { isQuestionCorrect, type Question, type QuestionType } from '@entities/question'
 import {
@@ -35,8 +37,12 @@ type GameState = { phase: 'idle' } | PlayingState
 
 const idleState: GameState = { phase: 'idle' }
 
-export function useQuizGame(questions: Question[], pack: ActivityPackRef) {
-  const [state, setState] = useState<GameState>(() => createInitialState(questions, pack))
+export function useQuizGame(
+  questions: Question[],
+  scope: QuizScope,
+  packById: ReadonlyMap<number, ActivityPackRef>,
+) {
+  const [state, setState] = useState<GameState>(() => createInitialState(questions, scope))
   const [sourceQuestions, setSourceQuestions] = useState(questions)
   const [roundSize, setRoundSizeState] = useState<RoundSize>(readRoundSize)
   const [typeFilter, setTypeFilter] = useState<QuestionType[]>(readTypeFilter)
@@ -46,7 +52,7 @@ export function useQuizGame(questions: Question[], pack: ActivityPackRef) {
   const typed = filterQuestions(questions, typeFilter)
   const pool = filterByPoolMode(typed, poolMode, activity)
   const resolvedRoundSize = resolveRoundSize(roundSize, pool.length)
-  const packKey = getPackKey(pack)
+  const scopeKey = getScopeKey(scope)
 
   if (sourceQuestions !== questions) {
     setSourceQuestions(questions)
@@ -80,15 +86,15 @@ export function useQuizGame(questions: Question[], pack: ActivityPackRef) {
       stateRef.current = next
       setState(next)
       if (next.phase === 'playing') {
-        saveGame(pack, toSavedGame(next))
+        saveGame(scope, toSavedGame(next))
         return
       }
 
       if (next.phase === 'result') {
-        removeSavedGame(pack)
+        removeSavedGame(scope)
       }
     },
-    [pack],
+    [scope],
   )
 
   const backToPack = useCallback(() => {
@@ -112,21 +118,21 @@ export function useQuizGame(questions: Question[], pack: ActivityPackRef) {
   }, [commit, pool, resolvedRoundSize])
 
   const resume = useCallback(() => {
-    const saved = readSavedGame(pack)
+    const saved = readSavedGame(scope)
     if (!saved) {
       return
     }
 
     const resumed = rehydrateSavedGame(saved, questions)
     if (!resumed) {
-      removeSavedGame(pack)
+      removeSavedGame(scope)
       return
     }
 
     const next: GameState = { phase: 'playing', ...resumed }
     stateRef.current = next
     setState(next)
-  }, [pack, questions])
+  }, [scope, questions])
 
   const select = useCallback(
     (optionIndex: number) => {
@@ -194,13 +200,16 @@ export function useQuizGame(questions: Question[], pack: ActivityPackRef) {
 
     const selectedIndex = current.selectedIndex
     const correct = selectedIndex === null ? false : isQuestionCorrect(question, selectedIndex)
-    ensureRatingBackfill()
-    recordAnswer({
-      questionId: question.id,
-      correct,
-      pack,
-    })
-    recordRating({ correct, level: pack.level })
+    const leaf = packById.get(question.id)
+    if (leaf) {
+      ensureRatingBackfill()
+      recordAnswer({
+        questionId: question.id,
+        correct,
+        pack: leaf,
+      })
+      recordRating({ correct, level: leaf.level })
+    }
 
     const answers = [
       ...current.answers,
@@ -227,14 +236,14 @@ export function useQuizGame(questions: Question[], pack: ActivityPackRef) {
       expired: false,
       answers,
     })
-  }, [commit, pack])
+  }, [commit, packById])
 
   useEffect(() => {
-    const saved = readSavedGame(pack)
+    const saved = readSavedGame(scope)
     if (saved && !rehydrateSavedGame(saved, questions)) {
-      removeSavedGame(pack)
+      removeSavedGame(scope)
     }
-  }, [pack, packKey, questions])
+  }, [scope, scopeKey, questions])
 
   if (state.phase === 'idle') {
     return {
@@ -299,12 +308,12 @@ export function useQuizGame(questions: Question[], pack: ActivityPackRef) {
   }
 }
 
-function createInitialState(questions: Question[], pack: ActivityPackRef): GameState {
-  if (!shouldResumeOnMount(pack)) {
+function createInitialState(questions: Question[], scope: QuizScope): GameState {
+  if (!shouldResumeOnMount(scope)) {
     return idleState
   }
 
-  const saved = readSavedGame(pack)
+  const saved = readSavedGame(scope)
   if (!saved) {
     return idleState
   }

@@ -3,11 +3,11 @@ import Button from '@mui/material/Button'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 import { useTranslation } from 'react-i18next'
-import type { ActivityPackRef } from '@entities/activity'
+import type { QuizScope } from '@shared/config/catalog'
 import { PackContext } from './PackContext'
 
 type RoundResultProps = {
-  pack: ActivityPackRef
+  scope: QuizScope
   score: number
   total: number
   onReplay: () => void
@@ -15,7 +15,7 @@ type RoundResultProps = {
   onBackToPack: () => void
 }
 
-export function RoundResult({ pack, score, total, onReplay, canReplay, onBackToPack }: RoundResultProps) {
+export function RoundResult({ scope, score, total, onReplay, canReplay, onBackToPack }: RoundResultProps) {
   const { t } = useTranslation()
 
   return (
@@ -34,7 +34,7 @@ export function RoundResult({ pack, score, total, onReplay, canReplay, onBackToP
           {score}
         </Typography>
         <Typography color="text.secondary">{t('quiz.game.resultScore', { score, total })}</Typography>
-        <PackContext pack={pack} />
+        <PackContext scope={scope} />
       </Stack>
 
       <Stack direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap', justifyContent: 'center' }}>

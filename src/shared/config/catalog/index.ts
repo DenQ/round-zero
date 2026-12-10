@@ -1,5 +1,5 @@
 import type { PackLevel, PackStack } from '@shared/config/packs'
-import { PACK_LEVELS } from '@shared/config/packs'
+import { isPackTopic, PACK_LEVELS, parsePackLevel, parsePackStack } from '@shared/config/packs'
 
 export type CatalogTopic = {
   slug: string
@@ -210,10 +210,114 @@ export const catalog = [
   },
 ] as const satisfies readonly CatalogStack[]
 
-export function getQuizPath(stack: PackStack, topic: string, level: PackLevel): string {
-  return `/quiz/${stack}/${topic}/${level}`
+export type QuizScope = {
+  stack: PackStack
+  topic: string | null
+  level: PackLevel | null
+}
+
+export type CatalogLeaf = {
+  stack: PackStack
+  topic: string
+  level: PackLevel
+}
+
+export function getQuizPath(stack: PackStack, topic?: string | null, level?: PackLevel | null): string {
+  const parts = ['/quiz', stack]
+  if (topic) {
+    parts.push(topic)
+    if (level) {
+      parts.push(level)
+    }
+  }
+
+  return parts.join('/')
+}
+
+export function getScopeKey({ stack, topic, level }: QuizScope): string {
+  if (topic && level) {
+    return `${stack}/${topic}/${level}`
+  }
+
+  if (topic) {
+    return `${stack}/${topic}`
+  }
+
+  return stack
+}
+
+export function findCatalogStack(stack: PackStack): CatalogStack | undefined {
+  return catalog.find((item) => item.slug === stack)
 }
 
 export function findCatalogTopic(stack: PackStack, topicSlug: string): CatalogTopic | undefined {
-  return catalog.find((item) => item.slug === stack)?.topics.find((topic) => topic.slug === topicSlug)
+  return findCatalogStack(stack)?.topics.find((topic) => topic.slug === topicSlug)
+}
+
+export function listCatalogLeaves(
+  stack: PackStack,
+  topicSlug?: string | null,
+  level?: PackLevel | null,
+): CatalogLeaf[] {
+  const entry = findCatalogStack(stack)
+  if (!entry) {
+    return []
+  }
+
+  const topics = topicSlug ? entry.topics.filter((topic) => topic.slug === topicSlug) : entry.topics
+  const leaves: CatalogLeaf[] = []
+
+  for (const topic of topics) {
+    const levels = level ? topic.levels.filter((item) => item === level) : topic.levels
+    for (const item of levels) {
+      leaves.push({ stack, topic: topic.slug, level: item })
+    }
+  }
+
+  return leaves
+}
+
+export function parseQuizScope(
+  stackParam: string | undefined,
+  topicParam?: string,
+  levelParam?: string,
+): QuizScope | null {
+  const stack = parsePackStack(stackParam)
+  if (!stack || !findCatalogStack(stack)) {
+    return null
+  }
+
+  if (!topicParam) {
+    if (levelParam) {
+      return null
+    }
+
+    return listCatalogLeaves(stack).length > 0 ? { stack, topic: null, level: null } : null
+  }
+
+  if (!isPackTopic(topicParam) || !findCatalogTopic(stack, topicParam)) {
+    return null
+  }
+
+  if (!levelParam) {
+    return listCatalogLeaves(stack, topicParam).length > 0
+      ? { stack, topic: topicParam, level: null }
+      : null
+  }
+
+  const level = parsePackLevel(levelParam)
+  if (!level || listCatalogLeaves(stack, topicParam, level).length === 0) {
+    return null
+  }
+
+  return { stack, topic: topicParam, level }
+}
+
+export function parseScopeKey(value: string): QuizScope | null {
+  const [stack, topic, level, extra] = value.split('/')
+  if (!stack || extra !== undefined) {
+    return null
+  }
+
+  return parseQuizScope(stack, topic, level)
 }

@@ -104,6 +104,8 @@
   },
   "catalog": {
     "nav": "Паки вопросов",
+    "expand": "Развернуть {{name}}",
+    "collapse": "Свернуть {{name}}",
     "stacks": {
       "js": "JS",
       "ts": "TS",

@@ -1,25 +1,25 @@
-import { getPackKey, parsePackKey } from '@entities/activity'
-import type { ActivityPackRef } from '@entities/activity'
+import { getScopeKey, parseScopeKey } from '@shared/config/catalog'
+import type { QuizScope } from '@shared/config/catalog'
 import type { SavedGame, SavedGamesState } from './types'
 
 export type SavedGameEntry = {
-  pack: ActivityPackRef
+  scope: QuizScope
   game: SavedGame
 }
 
 export function listSavedGames(state: SavedGamesState): SavedGameEntry[] {
   return Object.entries(state.byPack)
     .flatMap(([key, game]) => {
-      const pack = parsePackKey(key)
-      if (!pack || !game) {
+      const scope = parseScopeKey(key)
+      if (!scope || !game) {
         return []
       }
 
-      return [{ pack, game }]
+      return [{ scope, game }]
     })
     .sort(
       (left, right) =>
         right.game.updatedAt - left.game.updatedAt ||
-        getPackKey(left.pack).localeCompare(getPackKey(right.pack)),
+        getScopeKey(left.scope).localeCompare(getScopeKey(right.scope)),
     )
 }

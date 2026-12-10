@@ -1,59 +1,88 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useParams } from 'react-router-dom'
-import { validateQuestionPack } from '@entities/question'
-import type { QuestionPack } from '@entities/question'
+import type { ActivityPackRef } from '@entities/activity'
+import { validateQuestionPack, type Question } from '@entities/question'
 import {
-  getPackCacheKey,
-  isPackTopic,
-  parsePackLevel,
-  parsePackStack,
-  resolvePackLocale,
-} from '@shared/config/packs'
-import type { PackLocale, PackRef } from '@shared/config/packs'
+  getScopeKey,
+  listCatalogLeaves,
+  parseQuizScope,
+  parseScopeKey,
+} from '@shared/config/catalog'
+import type { QuizScope } from '@shared/config/catalog'
+import { resolvePackLocale } from '@shared/config/packs'
+import type { PackRef } from '@shared/config/packs'
 import { loadPack } from '@shared/lib/packs'
 
 export type QuestionPackState =
   | { status: 'invalid' }
   | { status: 'loading' }
   | { status: 'error' }
-  | { status: 'ready'; pack: QuestionPack }
+  | {
+      status: 'ready'
+      questions: Question[]
+      scope: QuizScope
+      packById: ReadonlyMap<number, ActivityPackRef>
+    }
 
 type LoadState =
   | { status: 'loading'; key: string }
   | { status: 'error'; key: string }
-  | { status: 'ready'; pack: QuestionPack; key: string }
+  | {
+      status: 'ready'
+      questions: Question[]
+      scope: QuizScope
+      packById: ReadonlyMap<number, ActivityPackRef>
+      key: string
+    }
 
 export function useQuestionPack(): QuestionPackState {
   const { stack: stackParam, topic: topicParam, level: levelParam } = useParams()
   const { i18n } = useTranslation()
   const [state, setState] = useState<LoadState>({ status: 'loading', key: '' })
 
-  const stack = parsePackStack(stackParam)
-  const level = parsePackLevel(levelParam)
-  const topic = topicParam && isPackTopic(topicParam) ? topicParam : null
+  const scope = parseQuizScope(stackParam, topicParam, levelParam)
   const locale = resolvePackLocale(i18n.resolvedLanguage)
-  const ref = toPackRef(stack, topic, level, locale)
+  const scopeKey = scope ? getScopeKey(scope) : ''
+  const requestKey = scope ? `${scopeKey}/${locale}` : ''
 
   useEffect(() => {
-    if (!stack || !topic || level === null) {
+    const requested = parseScopeKey(scopeKey)
+    if (!requested) {
       return
     }
 
-    const request: PackRef = { stack, topic, level, locale }
-    const requestKey = getPackCacheKey(request)
+    const leaves = listCatalogLeaves(requested.stack, requested.topic, requested.level)
     const controller = new AbortController()
 
-    void loadPack(request, { signal: controller.signal })
-      .then((data) => {
+    void Promise.all(
+      leaves.map(async (leaf) => {
+        const request: PackRef = { ...leaf, locale }
+        const data = await loadPack(request, { signal: controller.signal })
+        return validateQuestionPack(data, request)
+      }),
+    )
+      .then((packs) => {
         if (controller.signal.aborted) {
           return
         }
 
+        const questions: Question[] = []
+        const packById = new Map<number, ActivityPackRef>()
+        for (const pack of packs) {
+          const leaf: ActivityPackRef = { stack: pack.stack, topic: pack.topic, level: pack.level }
+          for (const question of pack.questions) {
+            questions.push(question)
+            packById.set(question.id, leaf)
+          }
+        }
+
         setState({
           status: 'ready',
-          pack: validateQuestionPack(data, request),
-          key: requestKey,
+          questions,
+          scope: requested,
+          packById,
+          key: `${scopeKey}/${locale}`,
         })
       })
       .catch((error: unknown) => {
@@ -61,40 +90,32 @@ export function useQuestionPack(): QuestionPackState {
           return
         }
 
-        setState({ status: 'error', key: requestKey })
+        setState({ status: 'error', key: `${scopeKey}/${locale}` })
       })
 
     return () => {
       controller.abort()
     }
-  }, [stack, topic, level, locale])
+  }, [scopeKey, locale])
 
-  if (!ref) {
+  if (!scope) {
     return { status: 'invalid' }
   }
 
-  if (state.key !== getPackCacheKey(ref)) {
+  if (state.key !== requestKey) {
     return { status: 'loading' }
   }
 
   if (state.status === 'ready') {
-    return { status: 'ready', pack: state.pack }
+    return {
+      status: 'ready',
+      questions: state.questions,
+      scope: state.scope,
+      packById: state.packById,
+    }
   }
 
   return { status: state.status }
-}
-
-function toPackRef(
-  stack: PackRef['stack'] | null,
-  topic: string | null,
-  level: PackRef['level'] | null,
-  locale: PackLocale,
-): PackRef | null {
-  if (!stack || !topic || level === null) {
-    return null
-  }
-
-  return { stack, topic, level, locale }
 }
 
 function isAbortError(error: unknown): boolean {

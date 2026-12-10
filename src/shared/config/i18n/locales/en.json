@@ -104,6 +104,8 @@
   },
   "catalog": {
     "nav": "Question packs",
+    "expand": "Expand {{name}}",
+    "collapse": "Collapse {{name}}",
     "stacks": {
       "js": "JS",
       "ts": "TS",
