@@ -3,8 +3,9 @@ import { useTranslation } from 'react-i18next'
 import type { ActivityPackRef } from '@entities/activity'
 import { isQuestionCorrect, QuestionCard, type Question } from '@entities/question'
 import { FlagCrookedQuestionButton } from '@features/flag-crooked-question'
+import type { QuizScope } from '@shared/config/catalog'
 import { useContentWide } from '@shared/lib/layout/ContentWideContext'
-import { packLabel } from '@shared/lib/packs'
+import { scopeLabel } from '@shared/lib/packs'
 import { usePackNavVisible } from '@shared/lib/nav/PackNavVisibleContext'
 import { useRoundLayout } from '../model/round-layout'
 import { useTimerSettings } from '../model/timer-settings'
@@ -13,6 +14,7 @@ import { GameHeader } from './GameHeader'
 import styles from './QuizRound.module.css'
 
 type QuizRoundProps = {
+  scope: QuizScope
   pack: ActivityPackRef
   question: Question
   step: number
@@ -36,6 +38,7 @@ type QuizRoundProps = {
 }
 
 export function QuizRound({
+  scope,
   pack,
   question,
   step,
@@ -72,7 +75,7 @@ export function QuizRound({
     onExpire,
   })
   const isCorrect = selectedIndex !== null && isQuestionCorrect(question, selectedIndex)
-  const contextLabel = packNavVisible ? undefined : packLabel(pack, t)
+  const contextLabel = packNavVisible ? undefined : scopeLabel(scope, t)
   const header = (
     <GameHeader
       questionId={question.id}

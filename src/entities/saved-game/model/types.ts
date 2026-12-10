@@ -1,5 +1,3 @@
-import type { PackKey } from '@entities/activity'
-
 export type SavedAnswer = {
   questionId: number
   selectedIndex: number | null
@@ -17,5 +15,5 @@ export type SavedGame = {
 
 export type SavedGamesState = {
   v: 1
-  byPack: Partial<Record<PackKey, SavedGame>>
+  byPack: Partial<Record<string, SavedGame>>
 }

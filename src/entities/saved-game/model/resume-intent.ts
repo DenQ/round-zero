@@ -1,16 +1,15 @@
-import { getPackKey, parsePackKey } from '@entities/activity'
-import type { ActivityPackRef } from '@entities/activity'
-import { getQuizPath } from '@shared/config/catalog'
+import { getQuizPath, getScopeKey, parseScopeKey } from '@shared/config/catalog'
+import type { QuizScope } from '@shared/config/catalog'
 
 let bootResumePack = readBootResumePack()
 let requestedResumePack: string | null = null
 
-export function requestResume(pack: ActivityPackRef): void {
-  requestedResumePack = getPackKey(pack)
+export function requestResume(scope: QuizScope): void {
+  requestedResumePack = getScopeKey(scope)
 }
 
-export function shouldResumeOnMount(pack: ActivityPackRef): boolean {
-  const key = getPackKey(pack)
+export function shouldResumeOnMount(scope: QuizScope): boolean {
+  const key = getScopeKey(scope)
   return bootResumePack === key || requestedResumePack === key
 }
 
@@ -24,8 +23,8 @@ function keepIfSamePath(key: string | null, pathname: string): string | null {
     return null
   }
 
-  const pack = parsePackKey(key)
-  if (!pack || getQuizPath(pack.stack, pack.topic, pack.level) !== pathname) {
+  const scope = parseScopeKey(key)
+  if (!scope || getQuizPath(scope.stack, scope.topic, scope.level) !== pathname) {
     return null
   }
 
@@ -57,11 +56,11 @@ function appPathname(): string {
 }
 
 function packKeyFromPath(pathname: string): string | null {
-  const match = pathname.match(/^\/quiz\/([^/]+)\/([^/]+)\/([^/]+)\/?$/)
+  const match = pathname.match(/^\/quiz\/([^/]+)(?:\/([^/]+)(?:\/([^/]+))?)?\/?$/)
   if (!match) {
     return null
   }
 
-  const pack = parsePackKey(`${match[1]}/${match[2]}/${match[3]}`)
-  return pack ? getPackKey(pack) : null
+  const scope = parseScopeKey([match[1], match[2], match[3]].filter(Boolean).join('/'))
+  return scope ? getScopeKey(scope) : null
 }

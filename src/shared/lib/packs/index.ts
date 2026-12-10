@@ -44,4 +44,4 @@ export async function loadPack(
   return data
 }
 
-export { packLabel, packLevelLabel, packTopicLabel } from './label'
+export { packLabel, packLevelLabel, packTopicLabel, scopeContextLabel, scopeLabel } from './label'

@@ -15,6 +15,8 @@ export function AppRouter() {
           <Route index element={<HomePage />} />
           <Route path="about" element={<AboutPage />} />
           <Route path="settings" element={<SettingsPage />} />
+          <Route path="quiz/:stack" element={<QuizPage />} />
+          <Route path="quiz/:stack/:topic" element={<QuizPage />} />
           <Route path="quiz/:stack/:topic/:level" element={<QuizPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>

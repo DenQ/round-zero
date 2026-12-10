@@ -2,10 +2,9 @@ import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
-import { getPackKey } from '@entities/activity'
 import { listSavedGames, removeSavedGame, requestResume, useSavedGames } from '@entities/saved-game'
-import { getQuizPath } from '@shared/config/catalog'
-import { packLabel } from '@shared/lib/packs'
+import { getQuizPath, getScopeKey } from '@shared/config/catalog'
+import { scopeLabel } from '@shared/lib/packs'
 import { SavedGameActions } from './SavedGameActions'
 
 export function UnfinishedGames() {
@@ -24,17 +23,17 @@ export function UnfinishedGames() {
         {t('home.unfinished.title')}
       </Typography>
       <Stack spacing={1}>
-        {items.map(({ pack, game }) => (
+        {items.map(({ scope, game }) => (
           <SavedGameActions
-            key={getPackKey(pack)}
-            label={packLabel(pack, t)}
+            key={getScopeKey(scope)}
+            label={scopeLabel(scope, t)}
             step={game.step}
             total={game.questionIds.length}
             onContinue={() => {
-              requestResume(pack)
-              navigate(getQuizPath(pack.stack, pack.topic, pack.level))
+              requestResume(scope)
+              navigate(getQuizPath(scope.stack, scope.topic, scope.level))
             }}
-            onDiscard={() => removeSavedGame(pack)}
+            onDiscard={() => removeSavedGame(scope)}
           />
         ))}
       </Stack>
