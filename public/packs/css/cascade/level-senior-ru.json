@@ -1,0 +1,208 @@
+{
+  "stack": "css",
+  "topic": "cascade",
+  "level": "senior",
+  "locale": "ru",
+  "questions": [
+    {
+      "id": 4141,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  :not(div) { color: red }\n  span { color: green }\n</style>\n<span id=\"q\"></span>",
+      "options": [
+        "green",
+        "red",
+        "blue",
+        "black"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4142,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  :is(div, :where(#b)) { color: red }\n  div { color: green }\n</style>\n<div id=\"q\"></div>",
+      "options": [
+        "red",
+        "green",
+        "blue",
+        "black"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4143,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  @layer low {\n    #a { color: red }\n  }\n  @layer high {\n    .a { color: green }\n  }\n</style>\n<div id=\"a\" class=\"a\"></div>",
+      "options": [
+        "red",
+        "blue",
+        "green",
+        "black"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4144,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  @layer high {\n    .a { color: red !important }\n  }\n  #a { color: green }\n</style>\n<div id=\"a\" class=\"a\"></div>",
+      "options": [
+        "green",
+        "blue",
+        "black",
+        "red"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4145,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  .a { color: green }\n  :nth-child(n of .a) { color: red }\n</style>\n<div id=\"q\" class=\"a\"></div>",
+      "options": [
+        "red",
+        "green",
+        "blue",
+        "black"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4146,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  @layer base, top;\n  @layer base {\n    .x { color: red }\n  }\n  @layer top {\n    .x { color: blue }\n    .x { color: revert-layer }\n  }\n</style>\n<div id=\"q\" class=\"x\"></div>",
+      "options": [
+        "blue",
+        "red",
+        "green",
+        "black"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4147,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  body { color: green }\n  .a { color: red }\n  .a { all: unset }\n</style>\n<div id=\"q\" class=\"a\"></div>",
+      "options": [
+        "red",
+        "black",
+        "green",
+        "blue"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4148,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  body { color: green }\n  .a { --c: 10px; color: var(--c, red) }\n</style>\n<div id=\"q\" class=\"a\"></div>",
+      "options": [
+        "red",
+        "10px",
+        "black",
+        "green"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4149,
+      "type": "text",
+      "text": "Где в каскаде стоят объявления анимации?",
+      "options": [
+        "Ниже авторского !important и выше обычных авторских правил",
+        "Выше авторского !important",
+        "Ниже обычных правил браузера",
+        "На одном шаге со специфичностью"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4150,
+      "type": "text",
+      "text": "Почему один id побеждает любое число классов?",
+      "options": [
+        "Специфичность складывается в одно число, и id весит 100",
+        "Кортеж сравнивается покомпонентно, поэтому id важнее любого числа классов",
+        "Классы считаются только до десяти",
+        "Побеждает более короткий селектор"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4151,
+      "type": "text",
+      "text": "Когда срабатывает запасное значение в var(--c, red)?",
+      "options": [
+        "Когда подставленное значение не подходит свойству, например 10px в color",
+        "Всегда, если рядом есть обычное объявление color",
+        "Когда переменная не задана или цикл делает её недействительной",
+        "Только внутри @layer"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4152,
+      "type": "text",
+      "text": "Что делает !important в атрибуте style против авторского !important в таблице стилей?",
+      "options": [
+        "Проигрывает любому id",
+        "Считается как специфичность (1, 0, 0, 0)",
+        "Проигрывает, потому что таблица стилей идёт позже",
+        "Побеждает авторский !important из таблицы стилей"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4153,
+      "type": "boolean",
+      "text": "Свойство all сбрасывает пользовательские свойства.",
+      "correct": false
+    },
+    {
+      "id": 4154,
+      "type": "boolean",
+      "text": "Пользовательское свойство по умолчанию наследуется.",
+      "correct": true
+    },
+    {
+      "id": 4155,
+      "type": "boolean",
+      "text": "revert-layer и revert откатывают свойство в одно и то же место.",
+      "correct": false
+    },
+    {
+      "id": 4156,
+      "type": "boolean",
+      "text": "Объявления transition побеждают авторский !important.",
+      "correct": true
+    },
+    {
+      "id": 4157,
+      "type": "recall",
+      "text": "Чему равно незаданное незарегистрированное пользовательское свойство?",
+      "answer": "Гарантированно недействительному значению."
+    },
+    {
+      "id": 4158,
+      "type": "recall",
+      "text": "Псевдоэлемент входит в какой компонент специфичности?",
+      "answer": "В компонент типов."
+    },
+    {
+      "id": 4159,
+      "type": "recall",
+      "text": "Куда откатывается revert-layer, если в предыдущем слое нет значения?",
+      "answer": "К предыдущему происхождению."
+    },
+    {
+      "id": 4160,
+      "type": "recall",
+      "text": "В какой компонент специфичности входит селектор атрибута?",
+      "answer": "В компонент классов."
+    }
+  ]
+}

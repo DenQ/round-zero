@@ -1,0 +1,208 @@
+{
+  "stack": "css",
+  "topic": "layout",
+  "level": "senior",
+  "locale": "ru",
+  "questions": [
+    {
+      "id": 4181,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  .row { display: flex; width: 200px }\n  .a { flex: 1 1 200px; min-width: 150px }\n  .b { flex: 1 1 200px; min-width: 0 }\n</style>\n<div class=\"row\">\n  <div id=\"q\" class=\"a\"></div>\n  <div class=\"b\"></div>\n</div>",
+      "options": [
+        "150px",
+        "100px",
+        "200px",
+        "50px"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4182,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  .g { display: grid; width: 300px; grid-template-columns: 100px 1fr 1fr }\n</style>\n<div class=\"g\">\n  <div></div>\n  <div id=\"q\"></div>\n  <div></div>\n</div>",
+      "options": [
+        "300px",
+        "100px",
+        "200px",
+        "150px"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4183,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  .g { display: grid; width: 300px; grid-template-columns: auto 1fr }\n  .a { width: 100px }\n</style>\n<div class=\"g\">\n  <div class=\"a\"></div>\n  <div id=\"q\"></div>\n</div>",
+      "options": [
+        "100px",
+        "150px",
+        "200px",
+        "300px"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4184,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  .p { position: relative; width: 200px; padding: 20px; height: 10px }\n  #q { position: absolute; left: 0; right: 0; margin: 0 }\n</style>\n<div class=\"p\">\n  <div id=\"q\"></div>\n</div>",
+      "options": [
+        "160px",
+        "200px",
+        "180px",
+        "240px"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4185,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  .p { width: 200px }\n  #q { padding-top: 10% }\n</style>\n<div class=\"p\">\n  <div id=\"q\"></div>\n</div>",
+      "options": [
+        "20px",
+        "10px",
+        "0",
+        "200px"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4186,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  .p { position: relative }\n  .a, .b { position: absolute; inset: 0 }\n  .a { z-index: 1 }\n  .b { z-index: 2 }\n</style>\n<div class=\"p\">\n  <div class=\"a\"></div>\n  <div class=\"b\"></div>\n</div>",
+      "options": [
+        "a",
+        "b",
+        "p",
+        "none"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4187,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  .p { position: relative; width: 300px; height: 20px }\n  #q { position: absolute; left: 0; right: 0; width: 100px; margin-left: auto; margin-right: auto }\n</style>\n<div class=\"p\">\n  <div id=\"q\"></div>\n</div>",
+      "options": [
+        "0",
+        "200px",
+        "100px",
+        "auto"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4188,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  .p { transform: translate(0); width: 200px; height: 100px }\n  #q { position: fixed; top: 0; bottom: 0; margin: 0 }\n</style>\n<div class=\"p\">\n  <div id=\"q\"></div>\n</div>",
+      "options": [
+        "100vh",
+        "0",
+        "200px",
+        "100px"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4189,
+      "type": "text",
+      "text": "Почему z-index ребёнка не сравнивается с соседями снаружи, если у родителя opacity: 0.9?",
+      "options": [
+        "opacity меньше 1 создаёт контекст наложения, и z-index ребёнка замыкается внутри него",
+        "opacity уменьшает z-index",
+        "opacity отменяет position",
+        "Контекст наложения создаёт только z-index"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4190,
+      "type": "text",
+      "text": "Почему колонка 1fr может не сжаться меньше контента?",
+      "options": [
+        "fr не умеет делить свободное место",
+        "1fr это minmax(auto, 1fr), и минимум auto не даёт треку стать меньше минимального вклада ячейки",
+        "fr считает только padding",
+        "Grid игнорирует width контейнера"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4191,
+      "type": "text",
+      "text": "Что даёт родителю блочный контекст форматирования?",
+      "options": [
+        "Он повышает специфичность детей",
+        "Он отключает flex",
+        "Он содержит float и не даёт margin родителя схлопнуться с margin ребёнка",
+        "Он делает всех детей absolute"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4192,
+      "type": "text",
+      "text": "От какого размера содержащего блока считается процент у top и у left?",
+      "options": [
+        "Оба от ширины",
+        "Оба от высоты",
+        "top от ширины, left от высоты",
+        "top от высоты, left от ширины"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4193,
+      "type": "boolean",
+      "text": "z-index меняет порядок отрисовки обычного статичного блока.",
+      "correct": false
+    },
+    {
+      "id": 4194,
+      "type": "boolean",
+      "text": "overflow: hidden у родителя содержит внутри него float.",
+      "correct": true
+    },
+    {
+      "id": 4195,
+      "type": "boolean",
+      "text": "Вертикальные margin ячеек grid схлопываются друг с другом.",
+      "correct": false
+    },
+    {
+      "id": 4196,
+      "type": "boolean",
+      "text": "position: relative вместе с z-index: 0 создаёт контекст наложения.",
+      "correct": true
+    },
+    {
+      "id": 4197,
+      "type": "recall",
+      "text": "Каково начальное значение min-width у flex-элемента?",
+      "answer": "auto"
+    },
+    {
+      "id": 4198,
+      "type": "recall",
+      "text": "Каково начальное значение align-items?",
+      "answer": "normal"
+    },
+    {
+      "id": 4199,
+      "type": "recall",
+      "text": "Чему равно height: 50%, если высота родителя auto?",
+      "answer": "auto"
+    },
+    {
+      "id": 4200,
+      "type": "recall",
+      "text": "Какое значение display создаёт блочный контекст форматирования само по себе?",
+      "answer": "flow-root"
+    }
+  ]
+}

@@ -11,7 +11,7 @@ JSON packs are the only source of questions. `scripts/lib/push-question.mjs` is 
 
 `pushQuestion({ stack, topic, level, ...question })`.
 
-- `stack`: `js | ts | go | sql | nest | node | react | infra`. `topic`: slug `a-z0-9` and hyphens. `level`: `junior | middle | senior`.
+- `stack`: `js | ts | go | sql | nest | node | react | css | infra`. `topic`: slug `a-z0-9` and hyphens. `level`: `junior | middle | senior`.
 - `code`: `language`, `text` and 4 `options` are plain strings (same in both locales), `correctIndex` 0–3. The snippet is the whole question. Options are the `console.log` lines joined by `, `. Prefer numbers.
 - `text`: `text` and 4 `options` are `{ ru, en }`, plus `correctIndex`.
 - `boolean`: `text` is `{ ru, en }`, `correct` is boolean.

@@ -1,0 +1,208 @@
+{
+  "stack": "css",
+  "topic": "layout",
+  "level": "middle",
+  "locale": "ru",
+  "questions": [
+    {
+      "id": 4161,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  .a { width: 100px; padding: 10px; box-sizing: content-box }\n</style>\n<div id=\"q\" class=\"a\"></div>",
+      "options": [
+        "100px",
+        "120px",
+        "80px",
+        "110px"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4162,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  .p { box-sizing: border-box; width: 200px; padding: 20px }\n  #q { width: 100% }\n</style>\n<div class=\"p\">\n  <div id=\"q\"></div>\n</div>",
+      "options": [
+        "200px",
+        "160px",
+        "240px",
+        "180px"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4163,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  .p { width: 200px }\n  .c { width: 50% }\n</style>\n<div class=\"p\">\n  <div id=\"q\" class=\"c\"></div>\n</div>",
+      "options": [
+        "200px",
+        "50px",
+        "100px",
+        "150px"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4164,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  .p { height: 200px }\n  .c { height: 50% }\n</style>\n<div class=\"p\">\n  <div id=\"q\" class=\"c\"></div>\n</div>",
+      "options": [
+        "200px",
+        "50px",
+        "0",
+        "100px"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4165,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  .row { display: flex; width: 300px }\n  .a { flex: 1 }\n  .b { flex: 2 }\n</style>\n<div class=\"row\">\n  <div class=\"a\"></div>\n  <div id=\"q\" class=\"b\"></div>\n</div>",
+      "options": [
+        "200px",
+        "100px",
+        "150px",
+        "300px"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4166,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  .row { display: flex; width: 200px }\n  .a { flex: 1 }\n  .b { width: 100px }\n</style>\n<div class=\"row\">\n  <div id=\"q\" class=\"a\"></div>\n  <div class=\"b\"></div>\n</div>",
+      "options": [
+        "200px",
+        "100px",
+        "0",
+        "50px"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4167,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  .row { display: flex; width: 300px }\n  .a { width: 100px; margin-left: auto }\n</style>\n<div class=\"row\">\n  <div id=\"q\" class=\"a\"></div>\n</div>",
+      "options": [
+        "0",
+        "100px",
+        "200px",
+        "auto"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4168,
+      "type": "code",
+      "language": "html",
+      "text": "<style>\n  .p { position: relative; width: 300px; height: 10px }\n  #q { position: absolute; left: 0; right: 0; margin: 0 }\n</style>\n<div class=\"p\">\n  <div id=\"q\"></div>\n</div>",
+      "options": [
+        "0",
+        "auto",
+        "100px",
+        "300px"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4169,
+      "type": "text",
+      "text": "Как схлопываются соседние вертикальные margin?",
+      "options": [
+        "Они всегда складываются",
+        "Одинаковый знак даёт крайнее значение, разные знаки складываются",
+        "Всегда остаётся больший положительный",
+        "Схлопывание зависит от специфичности"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4170,
+      "type": "text",
+      "text": "Что мешает margin родителя схлопнуться с margin первого ребёнка?",
+      "options": [
+        "Padding, border или новый блочный контекст форматирования у родителя",
+        "Только пустой родитель",
+        "Любой класс на ребёнке",
+        "display: block у родителя"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4171,
+      "type": "text",
+      "text": "Относительно чего обычно позиционируется position: fixed?",
+      "options": [
+        "Ближайшего position: relative",
+        "Ближайшего overflow: hidden",
+        "Начального содержащего блока, пока его не перехватит предок с transform, filter, perspective или will-change: transform",
+        "Своего собственного margin edge"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4172,
+      "type": "text",
+      "text": "Чем used width: auto у блочного бокса отличается от height: auto?",
+      "options": [
+        "Оба равны высоте контента",
+        "Оба заполняют содержащий блок",
+        "width всегда равен 0",
+        "width заполняет содержащий блок за вычетом padding, border и margin, height берётся из контента"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4173,
+      "type": "boolean",
+      "text": "Горизонтальные margin схлопываются так же, как вертикальные.",
+      "correct": false
+    },
+    {
+      "id": 4174,
+      "type": "boolean",
+      "text": "Пустой блочный бокс с height: auto имеет нулевую высоту, если у него нет padding, border и контента.",
+      "correct": true
+    },
+    {
+      "id": 4175,
+      "type": "boolean",
+      "text": "Процент у width считается от высоты родителя.",
+      "correct": false
+    },
+    {
+      "id": 4176,
+      "type": "boolean",
+      "text": "box-sizing: border-box включает в width ещё и margin.",
+      "correct": false
+    },
+    {
+      "id": 4177,
+      "type": "recall",
+      "text": "Каково начальное значение box-sizing?",
+      "answer": "content-box"
+    },
+    {
+      "id": 4178,
+      "type": "recall",
+      "text": "Каково начальное значение flex-direction?",
+      "answer": "row"
+    },
+    {
+      "id": 4179,
+      "type": "recall",
+      "text": "Какой содержащий блок у absolute, если нет позиционированного предка?",
+      "answer": "Начальный содержащий блок."
+    },
+    {
+      "id": 4180,
+      "type": "recall",
+      "text": "Каково начальное значение justify-content?",
+      "answer": "normal"
+    }
+  ]
+}

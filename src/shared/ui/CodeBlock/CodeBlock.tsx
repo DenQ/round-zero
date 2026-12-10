@@ -7,7 +7,9 @@ import Tooltip from '@mui/material/Tooltip'
 import { useTheme } from '@mui/material/styles'
 import { useTranslation } from 'react-i18next'
 import { PrismLight as SyntaxHighlighter } from 'react-syntax-highlighter'
+import css from 'react-syntax-highlighter/dist/esm/languages/prism/css'
 import go from 'react-syntax-highlighter/dist/esm/languages/prism/go'
+import html from 'react-syntax-highlighter/dist/esm/languages/prism/markup'
 import javascript from 'react-syntax-highlighter/dist/esm/languages/prism/javascript'
 import jsx from 'react-syntax-highlighter/dist/esm/languages/prism/jsx'
 import sql from 'react-syntax-highlighter/dist/esm/languages/prism/sql'
@@ -16,6 +18,8 @@ import typescript from 'react-syntax-highlighter/dist/esm/languages/prism/typesc
 import oneDark from 'react-syntax-highlighter/dist/esm/styles/prism/one-dark'
 import oneLight from 'react-syntax-highlighter/dist/esm/styles/prism/one-light'
 
+SyntaxHighlighter.registerLanguage('css', css)
+SyntaxHighlighter.registerLanguage('html', html)
 SyntaxHighlighter.registerLanguage('javascript', javascript)
 SyntaxHighlighter.registerLanguage('typescript', typescript)
 SyntaxHighlighter.registerLanguage('jsx', jsx)
@@ -73,6 +77,8 @@ const LANGUAGE_BY_ALIAS: Record<string, string> = {
   go: 'go',
   golang: 'go',
   sql: 'sql',
+  css: 'css',
+  html: 'html',
   redis: 'redis',
   kafka: 'kafka',
 }
