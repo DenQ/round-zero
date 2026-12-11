@@ -135,6 +135,7 @@
       "defer": "defer",
       "generics": "Дженерики",
       "errors": "Ошибки",
+      "structs": "Структуры",
       "sql": "SQL",
       "indexes": "Индексы",
       "transactions": "Транзакции",

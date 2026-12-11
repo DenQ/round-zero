@@ -115,6 +115,11 @@ export const catalog = [
         labelKey: 'catalog.topics.errors',
         levels: PACK_LEVELS,
       },
+      {
+        slug: 'structs',
+        labelKey: 'catalog.topics.structs',
+        levels: PACK_LEVELS,
+      },
     ],
   },
   {

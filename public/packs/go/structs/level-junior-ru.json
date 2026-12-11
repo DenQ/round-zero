@@ -1,0 +1,308 @@
+{
+  "stack": "go",
+  "topic": "structs",
+  "level": "junior",
+  "locale": "ru",
+  "questions": [
+    {
+      "id": 4201,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype user struct {\n\tN    int\n\tName string\n}\n\nfunc main() {\n\tvar u user\n\tfmt.Println(u.N)\n\tfmt.Println(len(u.Name))\n}\n",
+      "options": [
+        "0, 0",
+        "1, 0",
+        "0, 1",
+        "1, 1"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4202,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype user struct{ N int }\n\nfunc main() {\n\tu := user{N: 4}\n\tfmt.Println(u.N)\n}\n",
+      "options": [
+        "0",
+        "4",
+        "1",
+        "5"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4203,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype pair struct{ A, B int }\n\nfunc main() {\n\tp := pair{2, 8}\n\tfmt.Println(p.A)\n\tfmt.Println(p.B)\n}\n",
+      "options": [
+        "8, 2",
+        "0, 0",
+        "2, 8",
+        "2, 0"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4204,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype pair struct{ A, B int }\n\nfunc main() {\n\tp := pair{B: 5}\n\tfmt.Println(p.A)\n\tfmt.Println(p.B)\n}\n",
+      "options": [
+        "5, 0",
+        "5, 5",
+        "0, 0",
+        "0, 5"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4205,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype pair struct{ A, B int }\n\nfunc main() {\n\tp := pair{B: 2, A: 1}\n\tfmt.Println(p.A)\n\tfmt.Println(p.B)\n}\n",
+      "options": [
+        "1, 2",
+        "2, 1",
+        "0, 2",
+        "1, 0"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4206,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ta := struct{ N int }{N: 6}\n\tvar b struct{ N int }\n\tb = a\n\tfmt.Println(b.N)\n}\n",
+      "options": [
+        "0",
+        "6",
+        "1",
+        "2"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4207,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype mid struct{ N int }\ntype top struct{ Mid mid }\n\nfunc main() {\n\tt := top{Mid: mid{N: 3}}\n\tfmt.Println(t.Mid.N)\n}\n",
+      "options": [
+        "0",
+        "1",
+        "3",
+        "4"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4208,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype box struct{ A [2]int }\n\nfunc main() {\n\ta := box{A: [2]int{1, 2}}\n\tb := a\n\tb.A[0] = 9\n\tfmt.Println(a.A[0])\n\tfmt.Println(b.A[0])\n}\n",
+      "options": [
+        "9, 9",
+        "1, 1",
+        "9, 1",
+        "1, 9"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4209,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tif (struct{}{} == struct{}{}) {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "3"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4210,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype box struct{ N int }\n\nfunc main() {\n\tb := box{N: 8}\n\tb = box{}\n\tfmt.Println(b.N)\n}\n",
+      "options": [
+        "8",
+        "0",
+        "1",
+        "9"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4211,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype pair struct{ A, B int }\n\nfunc main() {\n\tps := []pair{{1, 2}, {3, 4}}\n\tfmt.Println(ps[1].A)\n\tfmt.Println(ps[0].B)\n}\n",
+      "options": [
+        "1, 2",
+        "4, 1",
+        "3, 2",
+        "3, 4"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4212,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype pair struct{ A, B int }\n\nfunc main() {\n\tp := pair{A: 1, B: 2}\n\tp.A = 7\n\tfmt.Println(p.A)\n\tfmt.Println(p.B)\n}\n",
+      "options": [
+        "7, 7",
+        "1, 2",
+        "2, 7",
+        "7, 2"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4213,
+      "type": "text",
+      "text": "Что должен перечислить неключевой литерал структуры?",
+      "options": [
+        "Все поля в порядке объявления",
+        "Только экспортируемые поля",
+        "Любое подмножество полей в любом порядке",
+        "Поля в алфавитном порядке"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4214,
+      "type": "text",
+      "text": "Почему pair{1, B: 2} не компилируется?",
+      "options": [
+        "B не является полем pair",
+        "Нельзя смешивать ключевые и неключевые элементы",
+        "Первое значение обязано быть строкой",
+        "Позиционный литерал может содержать только одно поле"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4215,
+      "type": "text",
+      "text": "Когда два анонимных типа структуры — один и тот же тип?",
+      "options": [
+        "Когда совпали типы полей, а имена не важны",
+        "Когда совпали имена полей, а порядок не важен",
+        "Когда совпали имена, типы, теги и порядок",
+        "Когда оба литерала написаны в main"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4216,
+      "type": "text",
+      "text": "Что даёт тот же набор полей, объявленный в другом порядке?",
+      "options": [
+        "Одинаковые типы",
+        "Значения, которые конвертируются неявно",
+        "Значения, которые == сравнивает по имени поля",
+        "Разные типы"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4217,
+      "type": "text",
+      "text": "Где можно прочитать неэкспортируемое поле структуры?",
+      "options": [
+        "В том же пакете",
+        "В любом пакете, который его импортирует",
+        "Только внутри метода этой структуры",
+        "Только в main"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4218,
+      "type": "text",
+      "text": "Продвигает ли именованное поле типа-структуры внутренние поля?",
+      "options": [
+        "Да. Продвигает любое поле-структура",
+        "Нет. К ним обращаются через имя этого поля",
+        "Только если тип поля — указатель",
+        "Только если поле называется Inner"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4219,
+      "type": "boolean",
+      "text": "Переменная-структура пригодна к использованию в нулевом значении. new для этого не нужен.",
+      "correct": true
+    },
+    {
+      "id": 4220,
+      "type": "boolean",
+      "text": "В pair{B: 1, A: 2} поле B получит 2, потому что B записано первым.",
+      "correct": false
+    },
+    {
+      "id": 4221,
+      "type": "boolean",
+      "text": "Поля, пропущенные в ключевом литерале, остаются нулевыми.",
+      "correct": true
+    },
+    {
+      "id": 4222,
+      "type": "boolean",
+      "text": "Присваивание p.A = 1 обнуляет p.B.",
+      "correct": false
+    },
+    {
+      "id": 4223,
+      "type": "boolean",
+      "text": "Нулевое значение типа-структуры — nil.",
+      "correct": false
+    },
+    {
+      "id": 4224,
+      "type": "boolean",
+      "text": "Значения struct{} равны друг другу.",
+      "correct": true
+    },
+    {
+      "id": 4225,
+      "type": "recall",
+      "text": "Что копирует присваивание, если поле структуры — массив?",
+      "answer": "Элементы массива. У копии свой массив."
+    },
+    {
+      "id": 4226,
+      "type": "recall",
+      "text": "Что делает s = S{} с полями, в которых уже были значения?",
+      "answer": "Обнуляет каждое поле."
+    },
+    {
+      "id": 4227,
+      "type": "recall",
+      "text": "Как прочитать поле структуры, лежащей в именованном поле Inner?",
+      "answer": "outer.Inner.Field. Поля Inner не продвигаются."
+    },
+    {
+      "id": 4228,
+      "type": "recall",
+      "text": "Когда во вложенном литерале можно опустить тип элемента?",
+      "answer": "Когда внешний тип его уже задаёт, как в []pair{{1, 2}}."
+    },
+    {
+      "id": 4229,
+      "type": "recall",
+      "text": "Какие поля структуры другой пакет может задать в ключевом литерале?",
+      "answer": "Только экспортируемые."
+    },
+    {
+      "id": 4230,
+      "type": "recall",
+      "text": "Может ли тип структуры быть типом константы?",
+      "answer": "Нет. Константами бывают логические значения, числа и строки."
+    }
+  ]
+}
