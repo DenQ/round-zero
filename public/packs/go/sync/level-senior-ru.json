@@ -1,0 +1,308 @@
+{
+  "stack": "go",
+  "topic": "sync",
+  "level": "senior",
+  "locale": "ru",
+  "questions": [
+    {
+      "id": 4351,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync/atomic\"\n)\n\nfunc main() {\n\tdefer func() {\n\t\tif recover() != nil {\n\t\t\tfmt.Println(1)\n\t\t}\n\t}()\n\tvar v atomic.Value\n\tv.Store(nil)\n}\n",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "4"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4352,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync/atomic\"\n)\n\nfunc main() {\n\tvar v atomic.Value\n\tv.Store(1)\n\tdefer func() {\n\t\tif recover() != nil {\n\t\t\tfmt.Println(1)\n\t\t}\n\t}()\n\tv.Store(\"x\")\n}\n",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "4"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4353,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc main() {\n\tvar m sync.Map\n\tm.Store(1, 8)\n\tv, loaded := m.LoadAndDelete(1)\n\tfmt.Println(v)\n\tif loaded {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n\t_, ok := m.Load(1)\n\tif ok {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "8, 0, 1",
+        "0, 1, 8",
+        "8, 1, 0",
+        "8, 1, 8"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4354,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc main() {\n\tvar m sync.Map\n\tif m.CompareAndSwap(1, 8, 9) {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n\tm.Store(1, 8)\n\tif m.CompareAndSwap(1, 8, 9) {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n\tgot, _ := m.Load(1)\n\tfmt.Println(got)\n}\n",
+      "options": [
+        "1, 0, 8",
+        "1, 1, 9",
+        "0, 0, 0",
+        "0, 1, 9"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4355,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync/atomic\"\n)\n\nfunc main() {\n\tvar n atomic.Int64\n\tn.Store(2)\n\tfmt.Println(n.Swap(7))\n\tfmt.Println(n.Load())\n}\n",
+      "options": [
+        "2, 7",
+        "7, 2",
+        "2, 2",
+        "7, 7"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4356,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync/atomic\"\n)\n\nfunc main() {\n\tvar b atomic.Bool\n\tif b.Load() {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n\tif b.Swap(true) {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n\tif b.Load() {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "1, 1, 0",
+        "0, 0, 1",
+        "0, 1, 1",
+        "1, 0, 0"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4357,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc main() {\n\tvar mu sync.RWMutex\n\tl := mu.RLocker()\n\tl.Lock()\n\tif mu.TryLock() {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n\tl.Unlock()\n\tif mu.TryLock() {\n\t\tfmt.Println(1)\n\t\tmu.Unlock()\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "1, 0",
+        "1, 1",
+        "0, 1",
+        "0, 0"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4358,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc main() {\n\tvar m sync.Map\n\tm.Store(\"a\", 1)\n\tprev, loaded := m.Swap(\"a\", 5)\n\tfmt.Println(prev)\n\tif loaded {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n\tgot, _ := m.Load(\"a\")\n\tfmt.Println(got)\n}\n",
+      "options": [
+        "5, 1, 1",
+        "1, 0, 5",
+        "1, 1, 1",
+        "1, 1, 5"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4359,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc main() {\n\tvar m sync.Map\n\tm.Store(\"b\", 2)\n\tif m.CompareAndDelete(\"b\", 2) {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n\t_, ok := m.Load(\"b\")\n\tif ok {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "1, 0",
+        "0, 1",
+        "1, 1",
+        "0, 0"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4360,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync/atomic\"\n)\n\nfunc main() {\n\tvar v atomic.Value\n\tif v.Load() == nil {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "4"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4361,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc main() {\n\tvar m sync.Map\n\tm.Store(1, 8)\n\tif m.CompareAndDelete(1, 9) {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n\tgot, ok := m.Load(1)\n\tfmt.Println(got)\n\tif ok {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "1, 8, 0",
+        "0, 9, 1",
+        "0, 8, 1",
+        "1, 9, 0"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4362,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync/atomic\"\n)\n\nfunc main() {\n\tvar b atomic.Bool\n\tif b.CompareAndSwap(true, false) {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n\tif b.CompareAndSwap(false, true) {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n\tif b.Load() {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "1, 0, 0",
+        "1, 1, 0",
+        "0, 0, 1",
+        "0, 1, 1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4363,
+      "type": "text",
+      "text": "Почему atomic.Value.Store не принимает nil?",
+      "options": [
+        "nil значит «пусто», его возвращает Load. Запись nil паникует",
+        "nil записывается и очищает Value",
+        "nil записывается как типизированный nil-указатель",
+        "Store(nil) ничего не делает"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4364,
+      "type": "text",
+      "text": "Что делает atomic.Value при втором Store другого конкретного типа?",
+      "options": [
+        "Заменяет и значение, и тип",
+        "Паникует. Тип первой записи фиксирован",
+        "Оставляет старое значение и возвращает ошибку",
+        "Пишет новое значение, если старое было nil"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4365,
+      "type": "text",
+      "text": "Что не так с вызовом Once.Do из функции, которую этот Do уже выполняет?",
+      "options": [
+        "Внутренний вызов выполняет функцию второй раз",
+        "Внутренний вызов сразу возвращается",
+        "Внутренний вызов ждёт внешний Do, и горутина встаёт в дедлок",
+        "Внешний вызов отменяется"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4366,
+      "type": "text",
+      "text": "Что скопированный WaitGroup делит с оригиналом?",
+      "options": [
+        "Счётчик. Done одного будит Wait другого",
+        "Только нулевое состояние",
+        "Список горутин",
+        "Ничего. Дальнейшие Add и Done одного не меняют другой"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4367,
+      "type": "text",
+      "text": "Даёт ли Map.Range замороженный снимок при одновременных Store и Delete?",
+      "options": [
+        "Нет. Range может увидеть Store и Delete, которые случаются во время обхода",
+        "Да. Писатели блокируются, пока Range не вернётся",
+        "Да. Range сначала копирует карту",
+        "Range запрещает одновременное использование"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4368,
+      "type": "text",
+      "text": "С чем синхронизируется атомарное прибавление?",
+      "options": [
+        "С любым чтением и записью в программе",
+        "С другими атомарными операциями над той же переменной. Обычный доступ рядом — всё ещё гонка",
+        "Только с атомарными операциями над другими переменными",
+        "Ни с чем. Atomic значит, что компилятор удаляет запись"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4369,
+      "type": "boolean",
+      "text": "atomic.Value.Load у нулевого Value паникует.",
+      "correct": false
+    },
+    {
+      "id": 4370,
+      "type": "boolean",
+      "text": "Map.CompareAndDelete удаляет ключ, когда хранимое значение не совпало.",
+      "correct": false
+    },
+    {
+      "id": 4371,
+      "type": "boolean",
+      "text": "RWMutex.RLocker().Lock берёт read lock.",
+      "correct": true
+    },
+    {
+      "id": 4372,
+      "type": "boolean",
+      "text": "Cond.Broadcast будит только одного ожидающего.",
+      "correct": false
+    },
+    {
+      "id": 4373,
+      "type": "boolean",
+      "text": "Unlock мьютекса happens-before возврата из последующего Lock того же мьютекса.",
+      "correct": true
+    },
+    {
+      "id": 4374,
+      "type": "boolean",
+      "text": "Обычное чтение рядом с atomic.Add той же переменной не является гонкой.",
+      "correct": false
+    },
+    {
+      "id": 4375,
+      "type": "recall",
+      "text": "Что возвращает Map.Swap, если ключа не было?",
+      "answer": "Нулевое значение и loaded == false. Новое значение при этом сохраняется."
+    },
+    {
+      "id": 4376,
+      "type": "recall",
+      "text": "Чему равен Load у нулевого atomic.Bool?",
+      "answer": "false."
+    },
+    {
+      "id": 4377,
+      "type": "recall",
+      "text": "Почему sync.Pool — не кэш, на который можно рассчитывать в следующем Get?",
+      "answer": "Запись может исчезнуть на GC. Get может вызвать New даже после Put."
+    },
+    {
+      "id": 4378,
+      "type": "recall",
+      "text": "Как передавать Mutex, чтобы вызывающие делили один lock?",
+      "answer": "Указателем. После первого использования значение нельзя копировать."
+    },
+    {
+      "id": 4379,
+      "type": "recall",
+      "text": "Когда runtime сообщает о дедлоке горутины, застрявшей на своём Mutex?",
+      "answer": "Когда уснули все горутины. Если другая ещё может работать, программа просто висит."
+    },
+    {
+      "id": 4380,
+      "type": "recall",
+      "text": "Что делает Map.LoadAndDelete, если ключ есть?",
+      "answer": "Возвращает прежнее значение и удаляет ключ."
+    }
+  ]
+}

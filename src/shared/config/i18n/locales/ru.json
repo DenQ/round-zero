@@ -136,6 +136,7 @@
       "generics": "Дженерики",
       "errors": "Ошибки",
       "structs": "Структуры",
+      "sync": "sync",
       "sql": "SQL",
       "indexes": "Индексы",
       "transactions": "Транзакции",

@@ -136,6 +136,7 @@
       "generics": "Generics",
       "errors": "Errors",
       "structs": "Structs",
+      "sync": "sync",
       "sql": "SQL",
       "indexes": "Indexes",
       "transactions": "Transactions",
