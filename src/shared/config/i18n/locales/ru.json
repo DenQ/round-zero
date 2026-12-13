@@ -137,6 +137,7 @@
       "errors": "Ошибки",
       "structs": "Структуры",
       "sync": "sync",
+      "strings": "Строки",
       "sql": "SQL",
       "indexes": "Индексы",
       "transactions": "Транзакции",

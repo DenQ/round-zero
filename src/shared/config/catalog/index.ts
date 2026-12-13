@@ -125,6 +125,11 @@ export const catalog = [
         labelKey: 'catalog.topics.sync',
         levels: PACK_LEVELS,
       },
+      {
+        slug: 'strings',
+        labelKey: 'catalog.topics.strings',
+        levels: PACK_LEVELS,
+      },
     ],
   },
   {

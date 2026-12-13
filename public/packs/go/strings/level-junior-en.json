@@ -1,0 +1,308 @@
+{
+  "stack": "go",
+  "topic": "strings",
+  "level": "junior",
+  "locale": "en",
+  "questions": [
+    {
+      "id": 4381,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ts := \"аб\"\n\tfmt.Println(len(s))\n\tfmt.Println(len([]rune(s)))\n}\n",
+      "options": [
+        "4, 2",
+        "2, 2",
+        "4, 4",
+        "2, 4"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4382,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Println(\"аб\"[0])\n}\n",
+      "options": [
+        "1072",
+        "208",
+        "0",
+        "1"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4383,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfor i := range \"аб\" {\n\t\tfmt.Println(i)\n\t}\n}\n",
+      "options": [
+        "0, 1",
+        "1, 2",
+        "0, 2",
+        "2, 4"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4384,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ts := \"ab\"\n\tb := []byte(s)\n\tb[0] = 'x'\n\tfmt.Println(s)\n\tfmt.Println(string(b))\n}\n",
+      "options": [
+        "xb, xb",
+        "ab, ab",
+        "xb, ab",
+        "ab, xb"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4385,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Println(len(string([]byte(nil))))\n\tfmt.Println(len(string([]byte{})))\n}\n",
+      "options": [
+        "0, 0",
+        "0, 1",
+        "1, 0",
+        "1, 1"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4386,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Println(len(`a\\n`))\n\tfmt.Println(len(\"a\\n\"))\n}\n",
+      "options": [
+        "2, 2",
+        "3, 2",
+        "2, 3",
+        "3, 3"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4387,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Println(\"go\" + \"lang\")\n}\n",
+      "options": [
+        "go",
+        "lang",
+        "golang",
+        "go lang"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4388,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"strings\"\n)\n\nfunc main() {\n\tif strings.HasPrefix(\"abc\", \"ab\") {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n\tif strings.HasSuffix(\"abc\", \"ab\") {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "0, 1",
+        "1, 1",
+        "0, 0",
+        "1, 0"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4389,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"strings\"\n)\n\nfunc main() {\n\tfmt.Println(strings.Join([]string{\"a\", \"b\"}, \"-\"))\n}\n",
+      "options": [
+        "a-b",
+        "ab",
+        "-ab",
+        "a-b-"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4390,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tvar s string\n\tfmt.Println(len(s))\n\tif s == \"\" {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "1, 0",
+        "0, 1",
+        "0, 0",
+        "1, 1"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4391,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"strings\"\n)\n\nfunc main() {\n\tfmt.Println(strings.ToUpper(\"ab\"))\n}\n",
+      "options": [
+        "ab",
+        "Ab",
+        "AB",
+        "aB"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4392,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"strings\"\n)\n\nfunc main() {\n\tfmt.Println(strings.TrimSpace(\"  a \"))\n}\n",
+      "options": [
+        "  a",
+        "a ",
+        " a",
+        "a"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4393,
+      "type": "text",
+      "text": "What does len count on a string?",
+      "options": [
+        "Bytes",
+        "Runes",
+        "Words",
+        "Only ASCII characters"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4394,
+      "type": "text",
+      "text": "What does s[i] read from a string?",
+      "options": [
+        "The rune at character i",
+        "One byte",
+        "A one-character string",
+        "The index of the next rune"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4395,
+      "type": "text",
+      "text": "What does for i, r := range s produce?",
+      "options": [
+        "i steps by 1, r is a byte",
+        "i is the rune number, r is a byte",
+        "i is the byte index, r is the rune",
+        "Both i and r are lengths"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4396,
+      "type": "text",
+      "text": "Can code change the bytes of an existing string?",
+      "options": [
+        "Yes, with s[i] = b",
+        "Yes. []byte(s) shares memory with s",
+        "Yes, when s is a variable",
+        "No. A change builds another string"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4397,
+      "type": "text",
+      "text": "What does []byte(s) give you?",
+      "options": [
+        "A copy of the bytes",
+        "A view that writes back into s",
+        "The runes of s",
+        "nil when s is empty"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4398,
+      "type": "text",
+      "text": "What does a raw string literal keep from a backslash?",
+      "options": [
+        "\\n becomes a newline",
+        "The backslash stays a character. The literal ends at the next backtick",
+        "It turns the string into []byte",
+        "Unicode is forbidden"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4399,
+      "type": "boolean",
+      "text": "len of a string can be greater than the number of runes.",
+      "correct": true
+    },
+    {
+      "id": 4400,
+      "type": "boolean",
+      "text": "s[0] = 'a' is a legal assignment when s is a string.",
+      "correct": false
+    },
+    {
+      "id": 4401,
+      "type": "boolean",
+      "text": "range over a string can advance the index by more than 1.",
+      "correct": true
+    },
+    {
+      "id": 4402,
+      "type": "boolean",
+      "text": "A string variable can be nil.",
+      "correct": false
+    },
+    {
+      "id": 4403,
+      "type": "boolean",
+      "text": "strings.HasPrefix compares a leading sequence of bytes.",
+      "correct": true
+    },
+    {
+      "id": 4404,
+      "type": "boolean",
+      "text": "In a raw string, \\n is a single newline byte.",
+      "correct": false
+    },
+    {
+      "id": 4405,
+      "type": "recall",
+      "text": "What does []rune(s) contain?",
+      "answer": "One rune per Unicode code point."
+    },
+    {
+      "id": 4406,
+      "type": "recall",
+      "text": "What is the zero value of a string?",
+      "answer": "The empty string \"\"."
+    },
+    {
+      "id": 4407,
+      "type": "recall",
+      "text": "What does strings.TrimSpace remove?",
+      "answer": "Leading and trailing Unicode whitespace."
+    },
+    {
+      "id": 4408,
+      "type": "recall",
+      "text": "Where does strings.Join put the separator?",
+      "answer": "Between elements, not before the first or after the last."
+    },
+    {
+      "id": 4409,
+      "type": "recall",
+      "text": "What does t := s copy when s is a string?",
+      "answer": "The string header. The bytes stay shared because a string is immutable."
+    },
+    {
+      "id": 4410,
+      "type": "recall",
+      "text": "How many bytes can one rune take in UTF-8?",
+      "answer": "From 1 to 4."
+    }
+  ]
+}

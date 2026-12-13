@@ -1,0 +1,308 @@
+{
+  "stack": "go",
+  "topic": "strings",
+  "level": "middle",
+  "locale": "ru",
+  "questions": [
+    {
+      "id": 4411,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"unicode/utf8\"\n)\n\nfunc main() {\n\ts := \"\\U0001F642\"\n\tfmt.Println(len(s))\n\tfmt.Println(utf8.RuneCountInString(s))\n}\n",
+      "options": [
+        "4, 1",
+        "1, 1",
+        "4, 4",
+        "1, 4"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4412,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"strings\"\n)\n\nfunc main() {\n\tfmt.Println(strings.Index(\"привет\", \"вет\"))\n}\n",
+      "options": [
+        "3",
+        "6",
+        "4",
+        "-1"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4413,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"unicode/utf8\"\n)\n\nfunc main() {\n\ts := \"аб\"[1:2]\n\tfmt.Println(len(s))\n\tif utf8.ValidString(s) {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "2, 1",
+        "1, 1",
+        "1, 0",
+        "2, 0"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4414,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"unicode/utf8\"\n)\n\nfunc main() {\n\ts := \"аб\"\n\tif utf8.RuneStart(s[1]) {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n\tif utf8.RuneStart(s[0]) {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "1, 0",
+        "1, 1",
+        "0, 0",
+        "0, 1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4415,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"strings\"\n)\n\nfunc main() {\n\tbefore, after, ok := strings.Cut(\"a:b:c\", \":\")\n\tfmt.Println(before)\n\tfmt.Println(after)\n\tif ok {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "a, b:c, 0",
+        "a, b:c, 1",
+        "a:b:c, , 1",
+        "b:c, a, 1"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4416,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"strings\"\n)\n\nfunc main() {\n\tfmt.Println(strings.Replace(\"aaa\", \"a\", \"b\", 2))\n\tfmt.Println(strings.ReplaceAll(\"aaa\", \"a\", \"b\"))\n}\n",
+      "options": [
+        "bbb, bba",
+        "bba, bbb",
+        "bb, bbb",
+        "bba, bba"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4417,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"strings\"\n)\n\nfunc main() {\n\tfmt.Println(strings.Count(\"aaa\", \"aa\"))\n}\n",
+      "options": [
+        "2",
+        "3",
+        "1",
+        "0"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4418,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"strings\"\n)\n\nfunc main() {\n\tfmt.Println(len(strings.Split(\"аб\", \"\")))\n}\n",
+      "options": [
+        "1",
+        "4",
+        "6",
+        "2"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4419,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"strings\"\n)\n\nfunc main() {\n\tp := strings.SplitN(\"a,b,c\", \",\", 2)\n\tfmt.Println(p[0])\n\tfmt.Println(p[1])\n}\n",
+      "options": [
+        "a, b, c",
+        "a, b,c",
+        "a,b, c",
+        "a,b,c"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4420,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"strings\"\n)\n\nfunc main() {\n\tfmt.Println(len(strings.Fields(\" a  b\\t\")))\n\tfmt.Println(len(strings.Fields(\"\")))\n}\n",
+      "options": [
+        "2, 1",
+        "2, 0",
+        "1, 0",
+        "0, 0"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4421,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"strings\"\n)\n\nfunc main() {\n\tif strings.EqualFold(\"Ab\", \"aB\") {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n\tif strings.EqualFold(\"\\u00df\", \"ss\") {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "0, 1",
+        "1, 1",
+        "1, 0",
+        "0, 0"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4422,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"strings\"\n)\n\nfunc main() {\n\trest, ok := strings.CutPrefix(\"prefix-x\", \"prefix\")\n\tfmt.Println(rest)\n\tif ok {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "x, 0",
+        "-x, 0",
+        "prefix-x, 1",
+        "-x, 1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4423,
+      "type": "text",
+      "text": "Что возвращает strings.Index?",
+      "options": [
+        "Байтовый сдвиг, либо -1",
+        "Индекс руны, либо -1",
+        "Найденную подстроку",
+        "true, если подстрока есть"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4424,
+      "type": "text",
+      "text": "Что делает strings.Split, если разделитель пустой?",
+      "options": [
+        "Возвращает одну пустую строку",
+        "Режет после каждой последовательности UTF-8",
+        "Паникует",
+        "Возвращает исходную строку одним куском"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4425,
+      "type": "text",
+      "text": "Как strings.Count считает перекрывающиеся вхождения?",
+      "options": [
+        "Считает каждое перекрывающееся начало",
+        "Считает руны",
+        "Не перекрывает. В \"aaa\" подстрока \"aa\" одна",
+        "Возвращает -1, если вхождения перекрываются"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4426,
+      "type": "text",
+      "text": "Чего strings.EqualFold не делает?",
+      "options": [
+        "Не игнорирует регистр ASCII",
+        "Сравнивает только длины",
+        "Отвергает не-ASCII",
+        "Не считает ß и ss равными"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4427,
+      "type": "text",
+      "text": "Что режет срез s[i:j]?",
+      "options": [
+        "Байты. Разрез может попасть внутрь руны",
+        "Руны с i по j",
+        "Слова",
+        "Только корректную подстроку UTF-8"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4428,
+      "type": "text",
+      "text": "Что возвращает strings.Fields для строки из одних пробелов?",
+      "options": [
+        "Срез из одной пустой строки",
+        "Пустой срез",
+        "nil",
+        "Исходные пробелы одним полем"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4429,
+      "type": "boolean",
+      "text": "strings.Index считает руны.",
+      "correct": false
+    },
+    {
+      "id": 4430,
+      "type": "boolean",
+      "text": "Подряд идущие пробелы для strings.Fields — один разделитель.",
+      "correct": true
+    },
+    {
+      "id": 4431,
+      "type": "boolean",
+      "text": "strings.Count(\"aaa\", \"aa\") равно 2.",
+      "correct": false
+    },
+    {
+      "id": 4432,
+      "type": "boolean",
+      "text": "strings.SplitN(s, sep, 2) оставляет неразрезанный хвост в последнем элементе.",
+      "correct": true
+    },
+    {
+      "id": 4433,
+      "type": "boolean",
+      "text": "strings.EqualFold(\"ß\", \"ss\") равно true.",
+      "correct": false
+    },
+    {
+      "id": 4434,
+      "type": "boolean",
+      "text": "Если strings.Cut не нашёл sep, он возвращает исходную строку и false.",
+      "correct": true
+    },
+    {
+      "id": 4435,
+      "type": "recall",
+      "text": "Что считает utf8.RuneCountInString?",
+      "answer": "Кодовые точки Unicode, не байты."
+    },
+    {
+      "id": 4436,
+      "type": "recall",
+      "text": "Что делает strings.Replace, если count отрицательный?",
+      "answer": "Заменяет все вхождения, без лимита."
+    },
+    {
+      "id": 4437,
+      "type": "recall",
+      "text": "Что возвращает strings.Cut, если sep нет?",
+      "answer": "Исходную строку, пустой хвост и false."
+    },
+    {
+      "id": 4438,
+      "type": "recall",
+      "text": "Что возвращает strings.IndexRune?",
+      "answer": "Байтовый индекс этой руны, либо -1."
+    },
+    {
+      "id": 4439,
+      "type": "recall",
+      "text": "Что возвращает utf8.RuneStart для байта-продолжения?",
+      "answer": "false. Такой байт не может начинать руну."
+    },
+    {
+      "id": 4440,
+      "type": "recall",
+      "text": "Что возвращает strings.TrimPrefix, если префикса нет?",
+      "answer": "Исходную строку без изменений."
+    }
+  ]
+}

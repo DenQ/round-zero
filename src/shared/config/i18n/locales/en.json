@@ -137,6 +137,7 @@
       "errors": "Errors",
       "structs": "Structs",
       "sync": "sync",
+      "strings": "Strings",
       "sql": "SQL",
       "indexes": "Indexes",
       "transactions": "Transactions",
