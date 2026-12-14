@@ -217,22 +217,22 @@
       "type": "text",
       "text": "What does the go statement do?",
       "options": [
-        "Starts a function call as a new goroutine",
-        "Creates a new OS process",
-        "Blocks the current goroutine until the call finishes",
-        "Compiles the function separately"
+        "Starts a function call concurrently in a new goroutine",
+        "Spawns a separate operating-system process",
+        "Blocks the current goroutine until the called function finishes",
+        "Runs the function synchronously in an isolated memory space"
       ],
       "correctIndex": 0
     },
     {
       "id": 1758,
       "type": "text",
-      "text": "Where are the arguments of go f(x) evaluated?",
+      "text": "When and where are the arguments of go f(x) evaluated?",
       "options": [
-        "In the new goroutine, before f’s body",
-        "In the current goroutine, before the new one starts",
-        "After f returns a value",
-        "Only on another CPU core"
+        "In the new goroutine right before running the body of f",
+        "In the current goroutine before the new goroutine starts",
+        "Lazily, when f first accesses the parameter",
+        "After f finishes, right before the goroutine exits"
       ],
       "correctIndex": 1
     },
@@ -241,168 +241,168 @@
       "type": "text",
       "text": "What happens to other goroutines when main returns?",
       "options": [
-        "They finish; the process waits",
-        "They become background daemons",
-        "The process exits and they are stopped",
-        "They are turned into OS threads"
+        "The program waits until all running goroutines finish",
+        "Unfinished goroutines keep running in the background as separate processes",
+        "The program exits immediately without waiting for other goroutines",
+        "The runtime panics to report unfinished goroutines"
       ],
       "correctIndex": 2
     },
     {
       "id": 1760,
       "type": "text",
-      "text": "Can you assign the result of a function started with go?",
+      "text": "Can you directly assign the return value of a function started with go?",
       "options": [
-        "Yes: x := go f()",
-        "Yes, if f returns one int",
-        "Yes, via return on go",
-        "No. go f() is a statement and yields no values"
+        "Yes, using syntax like x := go f()",
+        "Yes, as long as the function returns a single value",
+        "Yes, if the variable is declared before the go statement",
+        "No: go f() is a statement and discards any return values"
       ],
       "correctIndex": 3
     },
     {
       "id": 1761,
       "type": "text",
-      "text": "Does recover in main catch a panic in another goroutine?",
+      "text": "Will recover in main catch a panic that occurs in another goroutine?",
       "options": [
-        "No. recover only works in the panicking goroutine",
-        "Yes, if recover is in main’s defer",
-        "Yes, always",
-        "Only when GOMAXPROCS is 1"
+        "No: recover only works in the same goroutine where the panic occurred",
+        "Yes, as long as recover is called inside a deferred function in main",
+        "Yes: main automatically catches panics from all child goroutines",
+        "Only when GOMAXPROCS(1) is set"
       ],
       "correctIndex": 0
     },
     {
       "id": 1762,
       "type": "text",
-      "text": "What must follow go syntactically?",
+      "text": "What must syntactically follow the go keyword?",
       "options": [
-        "A package name",
-        "A function call",
-        "A return type",
-        "A channel"
+        "A block of code in curly braces",
+        "A function or method call",
+        "A function declaration without calling it",
+        "A channel send operation"
       ],
       "correctIndex": 1
     },
     {
       "id": 1763,
       "type": "text",
-      "text": "Are goroutines 1:1 with OS threads?",
+      "text": "Do goroutines map 1:1 to operating-system threads?",
       "options": [
-        "Yes, each goroutine is its own thread",
-        "Yes, except main",
-        "No. Many goroutines are multiplexed onto fewer threads",
-        "Only on Linux"
+        "Yes: each goroutine gets its own dedicated OS thread",
+        "Yes, for every goroutine except main",
+        "No: the Go scheduler multiplexes many goroutines onto fewer OS threads",
+        "No: all goroutines always execute on a single OS thread"
       ],
       "correctIndex": 2
     },
     {
       "id": 1764,
       "type": "text",
-      "text": "Is a goroutine guaranteed to run if main returns right away?",
+      "text": "Is a newly started goroutine guaranteed to run if main returns immediately?",
       "options": [
-        "Yes, the runtime waits for its first line",
-        "Yes, if the function is short",
-        "Yes, go is always synchronous for one step",
-        "No. Leaving main ends the process with no such promise"
+        "Yes: the runtime always lets the new goroutine execute at least its first statement",
+        "Yes, provided the goroutine body has no blocking operations",
+        "Yes: go runs the goroutine synchronously for one step before returning",
+        "No: returning from main exits the process with no such guarantee"
       ],
       "correctIndex": 3
     },
     {
       "id": 1765,
       "type": "boolean",
-      "text": "go f() waits for f to finish before the next line runs.",
+      "text": "The statement go f() waits for f() to finish before moving to the next line.",
       "correct": false
     },
     {
       "id": 1766,
       "type": "boolean",
-      "text": "The go statement cannot return values to the caller.",
+      "text": "You cannot directly return values to the caller through a go statement.",
       "correct": true
     },
     {
       "id": 1767,
       "type": "boolean",
-      "text": "A panic in a goroutine without recover crashes the whole program.",
+      "text": "An unrecovered panic in any goroutine terminates the entire program.",
       "correct": true
     },
     {
       "id": 1768,
       "type": "boolean",
-      "text": "recover in the panicking goroutine can stop the panic.",
+      "text": "Calling recover inside a defer in the panicking goroutine can catch the panic.",
       "correct": true
     },
     {
       "id": 1769,
       "type": "boolean",
-      "text": "Every goroutine always runs in parallel on its own core.",
+      "text": "Every goroutine always runs in parallel on its own dedicated CPU core.",
       "correct": false
     },
     {
       "id": 1770,
       "type": "boolean",
-      "text": "Each go creates a new OS thread.",
+      "text": "Each go statement creates a new operating-system thread.",
       "correct": false
     },
     {
       "id": 1771,
       "type": "boolean",
-      "text": "Arguments of a go call are evaluated before the new goroutine starts.",
+      "text": "The arguments in go f(x) are evaluated in the current goroutine before the new goroutine starts.",
       "correct": true
     },
     {
       "id": 1772,
       "type": "boolean",
-      "text": "Unfinished goroutines keep the process alive after main returns.",
+      "text": "Unfinished goroutines keep the program alive after main returns.",
       "correct": false
     },
     {
       "id": 1773,
       "type": "recall",
-      "text": "What does go f() start?",
-      "answer": "A new goroutine that runs the call f()."
+      "text": "What does the statement go f() do?",
+      "answer": "Starts the call f() concurrently in a new goroutine."
     },
     {
       "id": 1774,
       "type": "recall",
-      "text": "Where is x evaluated in go f(x)?",
-      "answer": "In the goroutine that executes go, before the new one starts."
+      "text": "When and where is x evaluated in go f(x)?",
+      "answer": "In the current goroutine executing go, before the new goroutine starts."
     },
     {
       "id": 1775,
       "type": "recall",
-      "text": "What happens to the program when main returns?",
-      "answer": "The process exits; other goroutines are stopped."
+      "text": "What happens to the program and other goroutines when main returns?",
+      "answer": "The process exits immediately and all other goroutines are terminated."
     },
     {
       "id": 1776,
       "type": "recall",
-      "text": "Does go f() yield values you can assign?",
-      "answer": "No. It is a statement, not an expression."
+      "text": "Can you assign the result of go f() to a variable?",
+      "answer": "No: go is a statement, not an expression; any return values are discarded."
     },
     {
       "id": 1777,
       "type": "recall",
-      "text": "Will recover in main catch another goroutine’s panic?",
-      "answer": "No. Only recover in that same goroutine."
+      "text": "Will recover in main catch a panic from another goroutine?",
+      "answer": "No. Only a recover called inside the same panicking goroutine can catch it."
     },
     {
       "id": 1778,
       "type": "recall",
-      "text": "What must come after the go keyword?",
-      "answer": "A function call."
+      "text": "What must follow the go keyword?",
+      "answer": "A function or method call."
     },
     {
       "id": 1779,
       "type": "recall",
       "text": "Is a goroutine an OS thread?",
-      "answer": "No. Many goroutines share a smaller set of OS threads."
+      "answer": "No. The Go scheduler multiplexes many goroutines onto a smaller pool of OS threads."
     },
     {
       "id": 1780,
       "type": "recall",
-      "text": "Must a goroutine run if main has already returned?",
-      "answer": "No, there is no such guarantee."
+      "text": "Is a goroutine guaranteed to run if main returns immediately?",
+      "answer": "No, there is no such guarantee: the program exits without waiting for other goroutines."
     }
   ]
 }
