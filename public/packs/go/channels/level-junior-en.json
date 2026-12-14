@@ -321,10 +321,10 @@
       "type": "text",
       "text": "What is a channel in Go?",
       "options": [
-        "A queue of values between goroutines, with send and receive",
-        "Another name for an array",
-        "An OS thread",
-        "Only a global variable"
+        "A typed conduit for passing values and synchronizing between goroutines via send and receive",
+        "A built-in thread-safe slice with a fixed length",
+        "A separate operating-system thread for background work",
+        "A global variable accessible only from the main function"
       ],
       "correctIndex": 0
     },
@@ -333,10 +333,10 @@
       "type": "text",
       "text": "When does a send on an unbuffered channel block?",
       "options": [
-        "Never",
-        "Until another goroutine receives the value",
-        "Only if the channel is nil",
-        "After close"
+        "Never: a send always completes immediately",
+        "Until another goroutine is ready to receive the value from that channel",
+        "Only if the channel has been closed with close",
+        "Only when more than one goroutine is running"
       ],
       "correctIndex": 1
     },
@@ -345,264 +345,264 @@
       "type": "text",
       "text": "When does a send on a buffered channel block?",
       "options": [
-        "Always",
-        "While the buffer is empty",
-        "When the buffer is full",
-        "Never; the buffer is infinite"
+        "On every send, until a receiver reads the value",
+        "Only while the channel buffer is completely empty",
+        "When the channel buffer is full and has no free slots",
+        "Never: the buffer automatically grows as needed"
       ],
       "correctIndex": 2
     },
     {
       "id": 1888,
       "type": "text",
-      "text": "What does receive from a closed empty channel yield?",
+      "text": "What does receiving from a closed empty channel return?",
       "options": [
-        "A panic",
-        "A permanent block",
-        "The last sent value again",
-        "The type’s zero value and ok == false"
+        "A runtime panic",
+        "A permanent block of the current goroutine",
+        "The last value sent into the channel before it was closed",
+        "The zero value of the channel’s element type and ok == false"
       ],
       "correctIndex": 3
     },
     {
       "id": 1889,
       "type": "text",
-      "text": "What does close(ch) do?",
+      "text": "What does the built-in close(ch) function do?",
       "options": [
-        "Marks that no more sends will happen; remaining values can still be received",
-        "Deletes the channel from memory at once",
-        "Clears the buffer",
-        "Waits until all goroutines finish"
+        "Signals that no more values will be sent; any remaining buffered values can still be received",
+        "Immediately frees the channel from memory and discards all unread values",
+        "Clears the channel buffer while keeping it open for further sends",
+        "Blocks the current goroutine until all receivers have finished"
       ],
       "correctIndex": 0
     },
     {
       "id": 1890,
       "type": "text",
-      "text": "What happens on send to an already closed channel?",
+      "text": "What happens when you send a value to an already closed channel?",
       "options": [
-        "The value is silently dropped",
-        "A panic",
-        "A block",
-        "ok == false"
+        "The value is silently discarded without error",
+        "A runtime panic occurs",
+        "The current goroutine blocks forever",
+        "The operation returns ok == false"
       ],
       "correctIndex": 1
     },
     {
       "id": 1891,
       "type": "text",
-      "text": "How long does for range over a channel run?",
+      "text": "How long does a for range loop over a channel run?",
       "options": [
-        "Exactly cap(ch) iterations",
-        "While len(ch) > 0 at entry",
-        "Until the channel is closed and the buffer is drained",
-        "Forever, always"
+        "For exactly cap(ch) iterations, regardless of contents",
+        "Only while len(ch) > 0 at the moment the loop starts",
+        "Until the channel is closed and all remaining buffered values have been read",
+        "Forever, even after the channel is closed"
       ],
       "correctIndex": 2
     },
     {
       "id": 1892,
       "type": "text",
-      "text": "How does len(ch) differ from cap(ch)?",
+      "text": "How does len(ch) differ from cap(ch) for a channel?",
       "options": [
-        "They are the same",
-        "len is capacity, cap is how many are queued",
-        "len is undefined for channels",
-        "len is how many values are queued, cap is the buffer size"
+        "They are identical: len and cap always return the same value for channels",
+        "len returns the buffer size, while cap returns how many values are queued",
+        "len is not defined for channels and does not compile",
+        "len returns how many values are currently queued in the buffer, while cap returns the buffer capacity"
       ],
       "correctIndex": 3
     },
     {
       "id": 1893,
       "type": "text",
-      "text": "What is make(chan int, 1)?",
+      "text": "What does make(chan int, 1) create?",
       "options": [
-        "A channel with a one-value buffer",
-        "An unbuffered channel",
-        "An array of one channel",
-        "A closed channel"
+        "A buffered channel of int with a buffer capacity of 1",
+        "An unbuffered channel that can only be used once",
+        "A slice containing a single int channel",
+        "A channel pre-populated with the initial value 1"
       ],
       "correctIndex": 0
     },
     {
       "id": 1894,
       "type": "text",
-      "text": "What is the second result of v, ok := <-ch?",
+      "text": "What does the second result ok indicate in v, ok := <-ch?",
       "options": [
-        "ok is the buffer length",
-        "ok is false if the channel is closed and no value remains",
-        "ok is false when v is zero",
-        "ok is true only after close"
+        "The number of values remaining in the channel buffer",
+        "ok is true if a value was received, and false if the channel is closed and empty",
+        "ok is false whenever the received value v is zero",
+        "ok is true only after the channel has been closed"
       ],
       "correctIndex": 1
     },
     {
       "id": 1895,
       "type": "text",
-      "text": "How does chan<- T differ from <-chan T?",
+      "text": "How does the type chan<- T differ from <-chan T?",
       "options": [
-        "They are the same",
-        "chan<- only receives, <-chan only sends",
-        "chan<- is send-only, <-chan is receive-only",
-        "They are channels from different packages"
+        "There is no difference: both represent a regular bidirectional channel",
+        "chan<- T allows only receiving, while <-chan T allows only sending",
+        "chan<- T allows only sending values, while <-chan T allows only receiving",
+        "chan<- T is always buffered, while <-chan T is always unbuffered"
       ],
       "correctIndex": 2
     },
     {
       "id": 1896,
       "type": "text",
-      "text": "What happens on send/receive on a nil channel without select default?",
+      "text": "What happens on a send or receive on a nil channel outside a select with default?",
       "options": [
-        "An immediate zero",
-        "A panic",
-        "ok == false",
-        "A permanent block"
+        "The operation immediately returns the type’s zero value",
+        "A runtime panic occurs",
+        "The operation immediately finishes with ok == false",
+        "The goroutine blocks forever"
       ],
       "correctIndex": 3
     },
     {
       "id": 1897,
       "type": "boolean",
-      "text": "An unbuffered channel has cap 0.",
+      "text": "An unbuffered channel has cap(ch) equal to 0.",
       "correct": true
     },
     {
       "id": 1898,
       "type": "boolean",
-      "text": "Receive from a closed empty channel panics.",
+      "text": "Receiving from a closed empty channel causes a panic.",
       "correct": false
     },
     {
       "id": 1899,
       "type": "boolean",
-      "text": "Send on a closed channel panics.",
+      "text": "Sending a value to a closed channel causes a panic.",
       "correct": true
     },
     {
       "id": 1900,
       "type": "boolean",
-      "text": "close immediately discards buffered values.",
+      "text": "Calling close(ch) immediately discards all values already sitting in the buffer.",
       "correct": false
     },
     {
       "id": 1901,
       "type": "boolean",
-      "text": "for range over a channel ends after close and draining the buffer.",
+      "text": "A for range loop over a channel ends after the channel is closed and its buffer is drained.",
       "correct": true
     },
     {
       "id": 1902,
       "type": "boolean",
-      "text": "make(chan int) creates a buffer of size 1.",
+      "text": "Calling make(chan int) creates a channel with a buffer size of 1.",
       "correct": false
     },
     {
       "id": 1903,
       "type": "boolean",
-      "text": "A channel’s len is how many values currently sit in the buffer.",
+      "text": "len(ch) returns the number of values currently queued in the channel’s buffer.",
       "correct": true
     },
     {
       "id": 1904,
       "type": "boolean",
-      "text": "ok in v, ok := <-ch is always true for a zero v.",
+      "text": "In v, ok := <-ch, ok is always true when v is the zero value.",
       "correct": false
     },
     {
       "id": 1905,
       "type": "boolean",
-      "text": "A buffer of 1 allows one send without a simultaneous receive.",
+      "text": "A buffer capacity of 1 allows one send to proceed without a simultaneous receiver.",
       "correct": true
     },
     {
       "id": 1906,
       "type": "boolean",
-      "text": "Closing the same channel twice is safe.",
+      "text": "Calling close on the same channel a second time is safe and does not error.",
       "correct": false
     },
     {
       "id": 1907,
       "type": "boolean",
-      "text": "After close you can still receive what remains in the buffer.",
+      "text": "After calling close(ch), you can still receive values that remained in the buffer.",
       "correct": true
     },
     {
       "id": 1908,
       "type": "boolean",
-      "text": "A channel’s cap shrinks after each receive.",
+      "text": "cap(ch) decreases after each receive from the channel.",
       "correct": false
     },
     {
       "id": 1909,
       "type": "recall",
       "text": "When does a send on an unbuffered channel unblock?",
-      "answer": "When another goroutine receives."
+      "answer": "When another goroutine performs a receive on that channel."
     },
     {
       "id": 1910,
       "type": "recall",
-      "text": "What does <-ch return from a closed empty channel?",
-      "answer": "The type’s zero; with ok, false."
+      "text": "What does <-ch return when reading from a closed empty channel?",
+      "answer": "The zero value of the channel’s element type (and ok == false with v, ok := <-ch)."
     },
     {
       "id": 1911,
       "type": "recall",
-      "text": "What happens if you send on a closed channel?",
-      "answer": "A panic."
+      "text": "What happens if you send a value to a closed channel?",
+      "answer": "A runtime panic occurs."
     },
     {
       "id": 1912,
       "type": "recall",
-      "text": "What does len(ch) count?",
-      "answer": "How many values are currently buffered."
+      "text": "What does len(ch) return for a channel?",
+      "answer": "The number of values currently queued in the buffer."
     },
     {
       "id": 1913,
       "type": "recall",
-      "text": "What does cap(ch) count?",
-      "answer": "Buffer size; 0 if unbuffered."
+      "text": "What does cap(ch) return for a channel?",
+      "answer": "The total buffer capacity of the channel (0 for an unbuffered channel)."
     },
     {
       "id": 1914,
       "type": "recall",
-      "text": "Until when does range over a channel run?",
-      "answer": "Until the channel is closed and drained."
+      "text": "How long does a for range loop over a channel run?",
+      "answer": "Until the channel is closed and all remaining buffered values are drained."
     },
     {
       "id": 1915,
       "type": "recall",
-      "text": "Why close a channel?",
-      "answer": "To tell receivers no more sends will happen."
+      "text": "Why do you close a channel with close(ch)?",
+      "answer": "To signal to receivers that no more values will be sent."
     },
     {
       "id": 1916,
       "type": "recall",
-      "text": "What is make(chan T, n)?",
-      "answer": "A channel buffered for n values."
+      "text": "What does make(chan T, n) create?",
+      "answer": "A buffered channel of type T with capacity for n values."
     },
     {
       "id": 1917,
       "type": "recall",
-      "text": "What does ok == false mean on receive?",
-      "answer": "The channel is closed and empty of remaining values."
+      "text": "What does ok == false mean in v, ok := <-ch?",
+      "answer": "The channel is closed and no buffered values remain."
     },
     {
       "id": 1918,
       "type": "recall",
-      "text": "What is chan<- T?",
-      "answer": "Send-only."
+      "text": "What does the channel type chan<- T mean?",
+      "answer": "A send-only directional channel."
     },
     {
       "id": 1919,
       "type": "recall",
-      "text": "What is <-chan T?",
-      "answer": "Receive-only."
+      "text": "What does the channel type <-chan T mean?",
+      "answer": "A receive-only directional channel."
     },
     {
       "id": 1920,
       "type": "recall",
-      "text": "What does send/recv on a nil channel do?",
-      "answer": "Blocks forever."
+      "text": "What happens when you send to or receive from a nil channel?",
+      "answer": "The operation blocks the current goroutine forever."
     }
   ]
 }
