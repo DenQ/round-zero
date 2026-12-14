@@ -423,96 +423,96 @@
     {
       "id": 1593,
       "type": "text",
-      "text": "What is the capacity of t := s[i:j:k]?",
+      "text": "What is the capacity of the full slice expression t := s[i:j:k]?",
       "options": [
-        "k - i. The third index clips cap, not len",
-        "cap(s) - i, same as s[i:j]",
-        "j - i",
-        "k"
+        "k - i: the third index limits the new slice’s capacity",
+        "cap(s) - i, the same as a two-index slice s[i:j]",
+        "j - i: capacity always matches length",
+        "k: the third index sets the capacity directly"
       ],
       "correctIndex": 0
     },
     {
       "id": 1594,
       "type": "text",
-      "text": "Why take s[:n:n] before append?",
+      "text": "Why use s[:n:n] before calling append?",
       "options": [
-        "So that len becomes n*2",
-        "So cap becomes n and append cannot overwrite the rest of the original array",
-        "It forbids append",
-        "To copy the elements into a new array at once"
+        "To immediately allocate a new backing array of size n",
+        "To cap capacity at n so append does not overwrite the tail of the original array",
+        "To prevent append from being called on the slice",
+        "To double the slice capacity without copying"
       ],
       "correctIndex": 1
     },
     {
       "id": 1595,
       "type": "text",
-      "text": "What does append into s[:i] do when unused cap remains?",
+      "text": "What happens when you call append on s[:i] while spare capacity remains?",
       "options": [
-        "It always allocates a new array",
-        "It writes only past the original len; s[i:] is untouched",
-        "It writes into the same array and overwrites s[i], s[i+1], …",
-        "It panics if i < cap"
+        "append always allocates a new backing array",
+        "New elements are written past len(s), leaving s[i:] untouched",
+        "New elements are written into the same backing array, overwriting s[i], s[i+1], …",
+        "It panics because the write goes past the subslice length"
       ],
       "correctIndex": 2
     },
     {
       "id": 1596,
       "type": "text",
-      "text": "How does copy behave on overlapping slices of one array?",
+      "text": "How does copy behave when dst and src overlap in the same backing array?",
       "options": [
-        "The result is undefined",
-        "It always panics",
-        "Only the non-overlapping part is copied",
-        "The copy is correct, like memmove: overlap does not scramble the data"
+        "The result is undefined and platform-dependent",
+        "It always panics when the ranges overlap",
+        "Only the non-overlapping elements are copied",
+        "It copies safely, like memmove, without corrupting data"
       ],
       "correctIndex": 3
     },
     {
       "id": 1597,
       "type": "text",
-      "text": "Where does append(s, s...) take the elements to append from?",
+      "text": "Which elements does append(s, s...) append?",
       "options": [
-        "From a snapshot of the original s before growth: the old length is appended",
-        "From s after it grew, so the duplication is different",
-        "Only the first element of s",
-        "The compiler rejects it"
+        "The elements of s before the call, doubling the slice’s length",
+        "Elements from the growing slice, duplicating some values extra times",
+        "Only the first element of s, to avoid an infinite loop",
+        "It is rejected by the compiler"
       ],
       "correctIndex": 0
     },
     {
       "id": 1598,
       "type": "text",
-      "text": "Does slices.Equal treat nil and empty []int{} as equal?",
+      "text": "Does slices.Equal consider a nil slice and an empty slice []int{} equal?",
       "options": [
-        "No, only == treats them that way",
-        "Yes: it compares elements, and both are empty",
-        "Yes only if both also have cap 0",
-        "It panics"
+        "No: a nil slice and an empty slice are treated as different",
+        "Yes: it compares lengths and elements, and both slices are empty",
+        "Yes, but only when both also have capacity 0",
+        "No: passing a nil slice to slices.Equal panics"
       ],
       "correctIndex": 1
     },
     {
       "id": 1599,
       "type": "text",
-      "text": "What does s[:0] keep?",
+      "text": "What does s = s[:0] preserve?",
       "options": [
-        "Only the pointer; cap becomes 0",
-        "Nothing: it is a new nil",
-        "The same array and the old cap, length 0 — the buffer can be reused",
-        "The length, but not cap"
+        "Only the array pointer, while capacity is reset to 0",
+        "Nothing: the slice becomes nil",
+        "The same backing array and previous capacity, with length 0",
+        "The previous length, with all elements zeroed"
       ],
       "correctIndex": 2
     },
     {
       "id": 1600,
       "type": "text",
-      "text": "What can a function do to a slice argument without returning a new header?",
+      "text": "What can a function modify on a slice argument without returning it?",
       "options": [
-        "Grow the caller’s variable len",
-        "Replace the caller’s cap",
-        "Make the caller’s variable nil",
-        "Write elements of the shared array; the caller’s own len/cap do not change"
+        "Increase the caller’s slice length (len)",
+        "Change the caller’s slice capacity (cap)",
+        "Set the caller’s slice variable to nil",
+        "Modify elements of the shared backing array without changing the caller’s len or cap"
       ],
       "correctIndex": 3
     },
@@ -521,10 +521,10 @@
       "type": "text",
       "text": "What does slices.Clip(s) do?",
       "options": [
-        "It returns s[:len(s):len(s)] — cap becomes equal to len",
-        "It clears the slice",
-        "It always copies elements into a new array",
-        "It trims len down to cap"
+        "Returns s[:len(s):len(s)], setting capacity equal to length",
+        "Clears the slice by resetting its length to 0",
+        "Always copies elements into a newly allocated minimal array",
+        "Extends the slice length up to its current capacity"
       ],
       "correctIndex": 0
     },
@@ -533,161 +533,161 @@
       "type": "text",
       "text": "How does slices.Clone(s) differ from t := s[:]?",
       "options": [
-        "Not at all: both share the array",
-        "Clone copies elements into a new array; s[:] is only a new header",
-        "Clone zeros the original s",
-        "s[:] copies; Clone does not"
+        "Not at all: both produce a slice sharing the same backing array",
+        "slices.Clone copies elements into a new array, while s[:] only creates a new header",
+        "slices.Clone zeros out the original slice s after copying",
+        "s[:] allocates a new array, while slices.Clone reuses the old one"
       ],
       "correctIndex": 1
     },
     {
       "id": 1603,
       "type": "text",
-      "text": "Why does writing v.N in for _, v := range []T not change the slice?",
+      "text": "Why does v.N = 9 inside for _, v := range ps (where ps is []P) not modify the slice elements?",
       "options": [
-        "range forbids writing to v",
-        "T is always immutable",
-        "v is a copy of the element, not the slot in the array",
-        "range walks a one-shot copy of the whole slice"
+        "A range loop forbids modifying fields of the loop variable v",
+        "Structs stored inside a slice are immutable in Go",
+        "On each iteration, v is a copy of the element rather than a reference to it",
+        "A range loop copies the entire backing array before iterating"
       ],
       "correctIndex": 2
     },
     {
       "id": 1604,
       "type": "text",
-      "text": "What does slices.Grow(s, n) do to len?",
+      "text": "How does slices.Grow(s, n) affect length and capacity?",
       "options": [
-        "It increases len by n",
-        "It sets len to n",
-        "It zeros len",
-        "It leaves len unchanged; if needed it grows cap so n appends need no new array"
+        "Increases len by n and fills the new positions with zero values",
+        "Sets len to n without changing cap",
+        "Resets len to 0 and allocates a buffer of size n",
+        "Leaves len unchanged, growing cap if needed so n more elements can be appended"
       ],
       "correctIndex": 3
     },
     {
       "id": 1605,
       "type": "text",
-      "text": "What does slices.Delete(s, i, j) do to the array tail past the new len (Go 1.21+)?",
+      "text": "What does slices.Delete(s, i, j) do to the vacated elements in the array tail (Go 1.22+)?",
       "options": [
-        "It zeros the evicted elements so they do not keep references alive",
-        "It leaves the old values in the tail, like append(s[:i], s[j:]...)",
-        "It always allocates a new array",
-        "It sets cap to 0"
+        "Zeros them out so they do not hold references for the GC",
+        "Leaves the old values in place, just like append(s[:i], s[j:]...)",
+        "Always copies the remaining elements into a new array",
+        "Shrinks the slice capacity by trimming the tail"
       ],
       "correctIndex": 0
     },
     {
       "id": 1606,
       "type": "text",
-      "text": "How large may k be in s[i:j:k]?",
+      "text": "What constraint must the third index k satisfy in s[i:j:k]?",
       "options": [
-        "k ≤ len(s)",
-        "k ≤ cap(s). Otherwise it panics",
-        "k is unbounded",
-        "k ≤ j"
+        "j <= k <= len(s)",
+        "j <= k <= cap(s), otherwise it panics",
+        "k can be any non-negative integer",
+        "i <= k <= j"
       ],
       "correctIndex": 1
     },
     {
       "id": 1607,
       "type": "text",
-      "text": "When must append on a subslice take a new array, looking only at that subslice’s cap?",
+      "text": "When does append on a subslice allocate a new backing array?",
       "options": [
-        "When the new len is ≤ cap of the original s, even if the subslice cap is exhausted",
-        "Never: a subslice always writes into the original array",
-        "When the subslice’s new length is greater than its own cap",
-        "Only if the subslice was nil"
+        "Only when the new length exceeds the original larger slice’s cap",
+        "Never: a subslice always keeps writing into the original array",
+        "When the subslice’s new length exceeds its own capacity (cap)",
+        "Only when the subslice is nil"
       ],
       "correctIndex": 2
     },
     {
       "id": 1608,
       "type": "text",
-      "text": "Why does copy into a dst with len 0 copy nothing even if cap(dst) > 0?",
+      "text": "Why does copy(dst, src) copy nothing when len(dst) == 0, even if cap(dst) > 0?",
       "options": [
-        "copy looks at cap(dst)",
-        "It is a compile error",
-        "copy requires dst to be nil",
-        "copy transfers min(len(dst), len(src)); if len(dst)=0 that is 0"
+        "copy checks only cap(dst) and ignores len(dst)",
+        "Passing a zero-length slice to copy is a compile error",
+        "copy only works when dst and src have equal lengths",
+        "copy transfers min(len(dst), len(src)) elements, which is 0 when len(dst) == 0"
       ],
       "correctIndex": 3
     },
     {
       "id": 1609,
       "type": "boolean",
-      "text": "s[i:j:j] has capacity equal to its length.",
+      "text": "A slice s[i:j:j] has capacity equal to its length.",
       "correct": true
     },
     {
       "id": 1610,
       "type": "boolean",
-      "text": "append into s[:i] with spare cap never overwrites s[i].",
+      "text": "Calling append on s[:i] when spare capacity remains never overwrites s[i].",
       "correct": false
     },
     {
       "id": 1611,
       "type": "boolean",
-      "text": "copy on overlapping slices of one array is defined and safe.",
+      "text": "Calling copy on overlapping slices of the same backing array is safe and well-defined.",
       "correct": true
     },
     {
       "id": 1612,
       "type": "boolean",
-      "text": "slices.Equal treats nil and empty []int as equal.",
+      "text": "slices.Equal considers a nil slice and an empty []int{} slice equal.",
       "correct": true
     },
     {
       "id": 1613,
       "type": "boolean",
-      "text": "s[:0] sets capacity to 0.",
+      "text": "The expression s[:0] resets the slice’s capacity to 0.",
       "correct": false
     },
     {
       "id": 1614,
       "type": "boolean",
-      "text": "A function can change the caller’s s[0] without returning a slice.",
+      "text": "A function can modify the caller’s s[0] without returning the slice.",
       "correct": true
     },
     {
       "id": 1615,
       "type": "boolean",
-      "text": "A function can grow the caller’s slice len without returning append’s result.",
+      "text": "A function can increase the caller’s slice length using append without returning the result.",
       "correct": false
     },
     {
       "id": 1616,
       "type": "boolean",
-      "text": "slices.Clip makes cap equal to len.",
+      "text": "slices.Clip(s) returns a slice whose capacity equals its length.",
       "correct": true
     },
     {
       "id": 1617,
       "type": "boolean",
-      "text": "In for _, v := range []struct{...}, writing v changes the slice element.",
+      "text": "In for _, v := range ps (where ps is a slice of structs), modifying a field of v updates the original slice element.",
       "correct": false
     },
     {
       "id": 1618,
       "type": "boolean",
-      "text": "The third index in s[i:j:k] cannot be greater than cap(s).",
+      "text": "The third index k in s[i:j:k] cannot exceed cap(s).",
       "correct": true
     },
     {
       "id": 1619,
       "type": "boolean",
-      "text": "append(s, s...) always keeps the same backing array.",
+      "text": "Calling append(s, s...) always keeps the same backing array.",
       "correct": false
     },
     {
       "id": 1620,
       "type": "boolean",
-      "text": "slices.Clone(s) shares s’s array.",
+      "text": "The slice returned by slices.Clone(s) shares a backing array with s.",
       "correct": false
     },
     {
       "id": 1621,
       "type": "boolean",
-      "text": "After Clip, appending one element no longer fits the old cap and takes a new array.",
+      "text": "After slices.Clip(s), appending even a single element always allocates a new backing array.",
       "correct": true
     },
     {
@@ -699,13 +699,13 @@
     {
       "id": 1623,
       "type": "boolean",
-      "text": "copy into a slice with len 0 copies cap(dst) elements when cap > 0.",
+      "text": "When len(dst) == 0 and cap(dst) > 0, copy(dst, src) copies up to cap(dst) elements.",
       "correct": false
     },
     {
       "id": 1624,
       "type": "boolean",
-      "text": "s[:k] panics when k > cap(s).",
+      "text": "Evaluating s[:k] when k > cap(s) causes a panic.",
       "correct": true
     },
     {
@@ -717,92 +717,92 @@
     {
       "id": 1626,
       "type": "recall",
-      "text": "Why write s[:n:n] before append?",
-      "answer": "To clip cap to n so append cannot overwrite the rest of the original array."
+      "text": "Why use the three-index slice s[:n:n] before append?",
+      "answer": "To cap capacity at n so append allocates a new array instead of overwriting the tail of the original array."
     },
     {
       "id": 1627,
       "type": "recall",
-      "text": "What happens to s[i] if you append into s[:i] while spare cap remains?",
-      "answer": "The new element is written at s[i] of the same array."
+      "text": "What happens to s[i] if you append to s[:i] while spare capacity remains?",
+      "answer": "The new element overwrites s[i] in the same backing array."
     },
     {
       "id": 1628,
       "type": "recall",
-      "text": "Is copy safe when dst and src overlap?",
-      "answer": "Yes. It behaves like memmove; the data is not scrambled."
+      "text": "Is copy(dst, src) safe when dst and src overlap in the same array?",
+      "answer": "Yes. copy behaves like memmove and handles overlapping ranges safely."
     },
     {
       "id": 1629,
       "type": "recall",
       "text": "How many elements does append(s, s...) add?",
-      "answer": "As many as len(s) was before the call."
+      "answer": "As many as len(s) was before the call (the length doubles)."
     },
     {
       "id": 1630,
       "type": "recall",
-      "text": "What does slices.Clip do?",
-      "answer": "It returns a slice with cap = len, same array up to that new bound."
+      "text": "What does slices.Clip(s) do?",
+      "answer": "Returns s[:len(s):len(s)] — the same backing array with capacity clipped to length."
     },
     {
       "id": 1631,
       "type": "recall",
       "text": "Besides length 0, what does s[:0] keep?",
-      "answer": "The pointer and the old capacity — the buffer can be filled again."
+      "answer": "The pointer to the same backing array and the previous capacity, allowing the buffer to be reused."
     },
     {
       "id": 1632,
       "type": "recall",
-      "text": "Are nil and []int{} equal for slices.Equal?",
-      "answer": "Yes. It compares elements; both are empty."
+      "text": "Are a nil slice and []int{} equal according to slices.Equal?",
+      "answer": "Yes. slices.Equal compares lengths and elements, and both slices are empty."
     },
     {
       "id": 1633,
       "type": "recall",
-      "text": "Why does for _, v := range not change []T?",
-      "answer": "v is a copy of the element."
+      "text": "Why does modifying v in for _, v := range s not update elements of a struct slice?",
+      "answer": "Because v is a copy of the element, not a reference to the slot in the array."
     },
     {
       "id": 1634,
       "type": "recall",
-      "text": "Does slices.Clone copy the backing array?",
-      "answer": "Yes. A new array with the same elements."
+      "text": "Does slices.Clone(s) copy the backing array?",
+      "answer": "Yes (for a non-empty slice): it allocates a new array with a copy of the elements."
     },
     {
       "id": 1635,
       "type": "recall",
-      "text": "Does append inside a function change the caller’s argument len?",
-      "answer": "No, unless the result is returned and assigned outside."
+      "text": "Does calling append inside a function change the caller’s slice length if the result is not returned?",
+      "answer": "No: the function receives a copy of the header, so the caller’s len does not change unless the new slice is returned and assigned."
     },
     {
       "id": 1636,
       "type": "recall",
-      "text": "Does slices.Grow change length?",
-      "answer": "No. Only cap grows if needed."
+      "text": "Does slices.Grow(s, n) change the slice’s length?",
+      "answer": "No. Only capacity (cap) grows if needed."
     },
     {
       "id": 1637,
       "type": "recall",
-      "text": "What does slices.Delete do to the tail past the new len?",
-      "answer": "It zeros the evicted elements."
+      "text": "What does slices.Delete do to the tail elements past the new length (Go 1.22+)?",
+      "answer": "It zeros them out so they do not hold references in memory."
     },
     {
       "id": 1638,
       "type": "recall",
-      "text": "What bounds the third index k in s[i:j:k]?",
-      "answer": "k is at most cap(s), otherwise panic."
+      "text": "What constraint applies to the third index k in s[i:j:k]?",
+      "answer": "j <= k <= cap(s); violating it causes a panic."
     },
     {
       "id": 1639,
       "type": "recall",
-      "text": "Why does copy into a len-0 dst copy nothing?",
-      "answer": "The count is min(len(dst), len(src)), and len(dst) is 0."
+      "text": "Why does copy(dst, src) copy nothing when len(dst) == 0?",
+      "answer": "Because copy transfers min(len(dst), len(src)) elements, which is 0 when len(dst) == 0."
     },
     {
       "id": 1640,
       "type": "recall",
-      "text": "What happens for s[:k] if k > cap(s)?",
-      "answer": "panic: slice bounds out of range."
+      "text": "What happens when evaluating s[:k] if k > cap(s)?",
+      "answer": "A runtime panic: slice bounds out of range."
     }
   ]
 }
