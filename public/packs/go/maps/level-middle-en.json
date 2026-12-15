@@ -423,132 +423,132 @@
     {
       "id": 2673,
       "type": "text",
-      "text": "What happens if you change a field on a copy of a struct taken from a map and do not write it back?",
+      "text": "What happens if you read a struct from a map into a variable, modify a field, and do not assign it back?",
       "options": [
-        "The map keeps the old struct; you mutated a copy",
-        "The map value updates because structs are references",
-        "It is a compile error",
-        "The key is deleted"
+        "The map keeps the original struct because only its copy was modified",
+        "The value in the map updates because structs are passed by reference",
+        "The code fails to compile because structs cannot be read from a map",
+        "The key is automatically removed from the map after modifying the copy"
       ],
       "correctIndex": 0
     },
     {
       "id": 2674,
       "type": "text",
-      "text": "Why can two keys that store the same *T see each other’s field writes?",
+      "text": "Why do two different keys in map[string]*T storing the same pointer see each other’s field updates?",
       "options": [
-        "The map copies the struct into each key",
-        "Map values of pointer type share the pointed-to object",
-        "Range aliases all pointer values",
-        "Only string keys share values"
+        "Because maps automatically synchronize values across keys of the same type",
+        "Because both pointer values reference the same underlying object in memory",
+        "Because for range merges identical pointers into a single alias",
+        "Because string keys in Go always share a common value storage"
       ],
       "correctIndex": 1
     },
     {
       "id": 2675,
       "type": "text",
-      "text": "If a callee does m = map[K]V{} on a map parameter, does the caller’s variable change?",
+      "text": "If a function reassigns its map parameter via m = map[K]V{}, does the caller’s map variable change?",
       "options": [
-        "Yes: the header is passed by reference",
-        "Yes if the map was empty",
-        "No. Rebinding the parameter copies a new header locally",
-        "It panics"
+        "Yes: maps are passed by reference, so the caller’s variable is also rebound",
+        "Yes, but only if the caller’s map was empty or nil",
+        "No: reassignment only modifies the local copy of the parameter header",
+        "A runtime panic occurs when reassigning a map parameter"
       ],
       "correctIndex": 2
     },
     {
       "id": 2676,
       "type": "text",
-      "text": "Is inserting a new key during range guaranteed to visit that key in the same loop?",
+      "text": "Does the Go spec guarantee that a new key inserted into a map during for range will be visited in the same loop?",
       "options": [
-        "Yes, always",
-        "No, never",
-        "Only for integer keys",
-        "It is unspecified: the new key may or may not be visited"
+        "Yes: every newly inserted key is guaranteed to be visited before the loop ends",
+        "No: the loop iterates over a snapshot taken at entry and never sees new keys",
+        "Yes, as long as the key type is an integer or a string",
+        "The behavior is unspecified: the new key may or may not be visited"
       ],
       "correctIndex": 3
     },
     {
       "id": 2677,
       "type": "text",
-      "text": "Can a slice type be used as a map key?",
+      "text": "Can a slice type (such as []int) be used as a map key?",
       "options": [
-        "No. Slices are not comparable",
-        "Yes if the slice is empty",
-        "Yes always",
-        "Yes after calling cap"
+        "No: slices are not comparable types",
+        "Yes, as long as the slice is empty or not modified after insertion",
+        "Yes, for any slice whose element type is comparable",
+        "Yes, if the slice’s capacity is fixed beforehand"
       ],
       "correctIndex": 0
     },
     {
       "id": 2678,
       "type": "text",
-      "text": "Can an array type be used as a map key?",
+      "text": "Can an array type (such as [2]int) be used as a map key?",
       "options": [
-        "No, arrays are not comparable",
-        "Yes if the element type is comparable",
-        "Only arrays of bytes",
-        "Only arrays of length 1"
+        "No: arrays, like slices, are not comparable types",
+        "Yes, provided the array’s element type is comparable",
+        "Only if it is a byte array ([N]byte)",
+        "Only if the array has length 1"
       ],
       "correctIndex": 1
     },
     {
       "id": 2679,
       "type": "text",
-      "text": "What is m[\"missing\"] for m map[string]map[int]int?",
+      "text": "What does m[\"missing\"] return for a map of type map[string]map[int]int?",
       "options": [
-        "An empty non-nil inner map",
-        "A panic",
-        "nil (the zero map)",
-        "A map with length -1"
+        "An empty initialized non-nil inner map",
+        "A runtime panic due to the missing outer key",
+        "nil — the zero value of the inner map type",
+        "A compile-time error without a comma-ok check"
       ],
       "correctIndex": 2
     },
     {
       "id": 2680,
       "type": "text",
-      "text": "A value receiver that assigns b.m[k] = v — does the caller’s map see it?",
+      "text": "If a method with a value receiver (func (b Box) put(...)) executes b.m[k] = v, does the caller see the change?",
       "options": [
-        "No. The whole map is copied",
-        "Only with a pointer receiver",
-        "It panics",
-        "Yes. The header copy still points at the same table"
+        "No: a value receiver creates a deep copy of the entire map",
+        "No: mutating map contents is only visible with a pointer receiver",
+        "A runtime panic occurs when writing to a copied struct",
+        "Yes: the copied header of field m still points to the same hash table"
       ],
       "correctIndex": 3
     },
     {
       "id": 2681,
       "type": "text",
-      "text": "A value receiver that does b.m = newMap — does the caller’s field change?",
+      "text": "If a method with a value receiver (func (b Box) reset()) executes b.m = newMap, does the caller’s field m change?",
       "options": [
-        "No. Only the copy of the struct header is rebound",
-        "Yes always",
-        "Yes if newMap is nil",
-        "It is a compile error"
+        "No: the new map is assigned only to the field of the local copy of Box",
+        "Yes: because maps are reference types, replacing the field also affects the caller",
+        "Yes, but only if newMap is nil",
+        "The code does not compile without a pointer receiver"
       ],
       "correctIndex": 0
     },
     {
       "id": 2682,
       "type": "text",
-      "text": "Is deleting the current key during range specified as safe?",
+      "text": "Is calling delete(m, k) during a for range loop over the same map safe according to the Go spec?",
       "options": [
-        "No, it always panics",
-        "Yes. Remaining keys are still visited",
-        "No, leftover keys are skipped",
-        "Only if len was even"
+        "No: deleting during iteration always causes a runtime panic",
+        "Yes: it is safe, and remaining undeleted keys are still visited properly",
+        "No: the loop terminates immediately after the first delete call",
+        "Yes, but only if you delete an already-visited key rather than the current one"
       ],
       "correctIndex": 1
     },
     {
       "id": 2683,
       "type": "text",
-      "text": "What is map[T]struct{} typically used as?",
+      "text": "What is map[T]struct{} idiomatically used for in Go?",
       "options": [
-        "A list that keeps order",
-        "A slice replacement with cap",
-        "A set of T with empty values",
-        "A nil-safe pointer table"
+        "Storing an ordered list of unique elements",
+        "Replacing a slice when fast index-based access is needed",
+        "Implementing a set of unique elements of type T with zero memory overhead for values",
+        "Storing pointers with automatic nil safety"
       ],
       "correctIndex": 2
     },
@@ -557,252 +557,252 @@
       "type": "text",
       "text": "How are two struct keys compared in a map?",
       "options": [
-        "By identity of the variable",
-        "By pointer to the key",
-        "By the order of insertion",
-        "By field equality, like =="
+        "By the name and address of the original variable",
+        "By pointer identity to the struct in memory",
+        "By the order in which they were inserted into the map",
+        "By field-by-field value equality, just like the == operator"
       ],
       "correctIndex": 3
     },
     {
       "id": 2685,
       "type": "text",
-      "text": "Why does m[\"a\"]++ work for map[string]int?",
+      "text": "Why does m[\"a\"]++ compile and work for map[string]int even though map elements are not addressable?",
       "options": [
-        "The compiler rewrites it as a get, increment, and store",
-        "The element is addressable",
-        "int values in maps are pointers",
-        "++ does not update the map"
+        "The compiler rewrites it into a load, increment, and store back into the map",
+        "Because numeric map elements are an exception and allow taking their address",
+        "Because int values inside a map are stored behind a hidden pointer",
+        "Because ++ only updates a temporary copy without modifying the map"
       ],
       "correctIndex": 0
     },
     {
       "id": 2686,
       "type": "text",
-      "text": "After m2 := m1, a write to m2[k] — what does m1 see?",
+      "text": "After m2 := m1 followed by m2[k] = v, what does m1 observe for key k?",
       "options": [
-        "The old value: assignment clones the table",
-        "The new value: both headers share the table",
-        "m1 becomes nil",
-        "A panic"
+        "The old value: assigning m2 := m1 clones all keys and values",
+        "The new value v: both variables reference the same underlying hash table",
+        "m1 becomes nil because ownership of the table moved to m2",
+        "A runtime panic due to aliased map ownership"
       ],
       "correctIndex": 1
     },
     {
       "id": 2687,
       "type": "text",
-      "text": "A map value of slice type: does mutating the original slice’s elements show up in the map?",
+      "text": "If a map’s value type is a slice, does modifying elements of the original slice show up in the map?",
       "options": [
-        "No. The map stored a deep copy of the array",
-        "Only if you store a pointer to the slice",
-        "Yes. The stored slice header shares the backing array",
-        "It is a compile error"
+        "No: storing a slice in a map makes a deep copy of its backing array",
+        "Only if you store a pointer to the slice (*[]T)",
+        "Yes: the slice header stored in the map shares the same backing array",
+        "No: slices cannot be used as map values"
       ],
       "correctIndex": 2
     },
     {
       "id": 2688,
       "type": "text",
-      "text": "Two keys holding the same inner map — a write through one key?",
+      "text": "If two different keys in an outer map reference the same inner map, what happens when you write through the first key?",
       "options": [
-        "The other key still sees the old inner map",
-        "The other key becomes nil",
-        "It copies on write automatically",
-        "Both keys see the write: the inner map is shared"
+        "The second key continues to see the previous state of the inner map",
+        "The value under the second key automatically becomes nil",
+        "The runtime performs copy-on-write and clones the inner map for the first key",
+        "Both keys observe the write because they share the same inner map"
       ],
       "correctIndex": 3
     },
     {
       "id": 2689,
       "type": "boolean",
-      "text": "You can take the address of a map element with &m[k].",
+      "text": "In Go, you can take the address of a map element using &m[k].",
       "correct": false
     },
     {
       "id": 2690,
       "type": "boolean",
-      "text": "A range value variable is a copy, not an alias into the table.",
+      "text": "The value variable v in for _, v := range m is a copy of the element, not a reference into the table.",
       "correct": true
     },
     {
       "id": 2691,
       "type": "boolean",
-      "text": "Deleting every key during range is specified as safe.",
+      "text": "Deleting keys with delete during a for range loop over the same map is safe according to the Go spec.",
       "correct": true
     },
     {
       "id": 2692,
       "type": "boolean",
-      "text": "make(map[int]int, 2) panics on the third insert.",
+      "text": "Calling make(map[int]int, 2) causes a panic on the third key insertion.",
       "correct": false
     },
     {
       "id": 2693,
       "type": "boolean",
-      "text": "A slice cannot be a map key.",
+      "text": "A slice type (such as []int) cannot be used as a map key.",
       "correct": true
     },
     {
       "id": 2694,
       "type": "boolean",
-      "text": "An array of comparable elements can be a map key.",
+      "text": "An array of comparable elements (such as [3]int) can be used as a map key.",
       "correct": true
     },
     {
       "id": 2695,
       "type": "boolean",
-      "text": "m1 == m2 compiles and compares contents.",
+      "text": "Comparing two maps with m1 == m2 compiles and checks whether their contents match.",
       "correct": false
     },
     {
       "id": 2696,
       "type": "boolean",
-      "text": "A missing nested map reads as nil, not a panic.",
+      "text": "Reading a missing outer key from map[string]map[int]int returns nil without panicking.",
       "correct": true
     },
     {
       "id": 2697,
       "type": "boolean",
-      "text": "A value receiver can still mutate map contents through a copied header.",
+      "text": "A method with a value receiver can still mutate the contents of a map field through the copied header.",
       "correct": true
     },
     {
       "id": 2698,
       "type": "boolean",
-      "text": "A value receiver that replaces the map field updates the caller’s struct.",
+      "text": "If a method with a value receiver replaces b.m = newMap, the caller’s field m is updated as well.",
       "correct": false
     },
     {
       "id": 2699,
       "type": "boolean",
-      "text": "Stored false and a missing bool key both need comma-ok to tell apart.",
+      "text": "In map[string]bool, you can distinguish a stored false from a missing key using the comma-ok form.",
       "correct": true
     },
     {
       "id": 2700,
       "type": "boolean",
-      "text": "m[\"a\"]++ is illegal for map[string]int.",
+      "text": "The expression m[\"a\"]++ is rejected by the compiler for map[string]int.",
       "correct": false
     },
     {
       "id": 2701,
       "type": "boolean",
-      "text": "Assigning m2 := m1 clones all keys immediately.",
+      "text": "Assigning m2 := m1 immediately clones all keys and values into a new hash table.",
       "correct": false
     },
     {
       "id": 2702,
       "type": "boolean",
-      "text": "map[T]struct{} is a common set idiom.",
+      "text": "map[T]struct{} is the idiomatic way to represent a set in Go.",
       "correct": true
     },
     {
       "id": 2703,
       "type": "boolean",
-      "text": "Struct keys compare by fields, not by variable identity.",
+      "text": "Struct keys in a map are compared by their field values, not by variable address.",
       "correct": true
     },
     {
       "id": 2704,
       "type": "boolean",
-      "text": "Writing m[k].n = 9 compiles for map[K]Struct.",
+      "text": "Directly assigning to a struct field via m[k].n = 9 compiles for map[K]Struct.",
       "correct": false
     },
     {
       "id": 2705,
       "type": "recall",
-      "text": "How do you update a struct stored in a map without using a pointer?",
-      "answer": "Copy it out, change the copy, assign it back."
+      "text": "How do you update a field of a struct stored by value in map[K]Struct (without using a pointer)?",
+      "answer": "Copy the struct into a local variable, modify the field, and assign the struct back to the key."
     },
     {
       "id": 2706,
       "type": "recall",
-      "text": "What does a missing inner map look like in map[K]map[K2]V?",
-      "answer": "nil"
+      "text": "What does reading a missing outer key from map[K]map[K2]V return?",
+      "answer": "nil (the zero value of the nested map type)."
     },
     {
       "id": 2707,
       "type": "recall",
-      "text": "Does inserting during range have a specified visit guarantee?",
-      "answer": "No. It is unspecified."
+      "text": "Is a new key inserted into a map during for range guaranteed to be visited in that same loop?",
+      "answer": "No, it is unspecified: the key may be visited or skipped."
     },
     {
       "id": 2708,
       "type": "recall",
-      "text": "Why is a slice not a legal map key?",
-      "answer": "Slices are not comparable."
+      "text": "Why can’t a slice type be used as a map key?",
+      "answer": "Because slices are not comparable types."
     },
     {
       "id": 2709,
       "type": "recall",
-      "text": "What does m2 := m1 share?",
-      "answer": "The same hash table."
+      "text": "What do variables m1 and m2 share after m2 := m1?",
+      "answer": "The same underlying hash table."
     },
     {
       "id": 2710,
       "type": "recall",
-      "text": "What does a value receiver copy when the field is a map?",
-      "answer": "The struct, including a copy of the map header."
+      "text": "What gets copied when calling a value-receiver method on a struct that has a map field?",
+      "answer": "The struct itself, including the map header (pointer), but not the underlying hash table."
     },
     {
       "id": 2711,
       "type": "recall",
-      "text": "Is delete of the current range key allowed?",
-      "answer": "Yes."
+      "text": "Is it safe to call delete(m, k) on the current key during a for range loop over a map?",
+      "answer": "Yes, it is explicitly allowed by the Go specification."
     },
     {
       "id": 2712,
       "type": "recall",
-      "text": "What zero-size value type is used for a set map?",
-      "answer": "struct{}"
+      "text": "What zero-sized value type is idiomatically used to implement a set with a map?",
+      "answer": "struct{} (as map[T]struct{})."
     },
     {
       "id": 2713,
       "type": "recall",
       "text": "Does m[k]++ require the map element to be addressable?",
-      "answer": "No. The compiler rewrites it to a load and store."
+      "answer": "No: the compiler rewrites it into a load, increment, and store."
     },
     {
       "id": 2714,
       "type": "recall",
-      "text": "What do two keys holding the same pointer share?",
-      "answer": "The pointed-to object."
+      "text": "What do two map keys holding the same *T pointer share?",
+      "answer": "The same underlying object in memory that the pointer references."
     },
     {
       "id": 2715,
       "type": "recall",
-      "text": "Can you compare two maps with ==?",
-      "answer": "No, except each with nil."
+      "text": "Can you compare two map variables using the == operator?",
+      "answer": "No: a map can only be compared with nil using ==."
     },
     {
       "id": 2716,
       "type": "recall",
-      "text": "Is an array of ints a valid map key?",
-      "answer": "Yes."
+      "text": "Can an array of integers (such as [2]int) be used as a map key?",
+      "answer": "Yes, because int is comparable, making [2]int comparable as well."
     },
     {
       "id": 2717,
       "type": "recall",
-      "text": "What happens if you only mutate a range value for an int map?",
-      "answer": "The map is unchanged."
+      "text": "Does modifying only the loop variable v in for _, v := range m change a map[int]int?",
+      "answer": "No, because v is a local copy of the value."
     },
     {
       "id": 2718,
       "type": "recall",
-      "text": "Does a pointer receiver that replaces a map field affect the caller?",
-      "answer": "Yes."
+      "text": "Does the caller see a field reassignment b.m = newMap done inside a pointer-receiver method?",
+      "answer": "Yes, because the method modifies the caller’s struct through the pointer."
     },
     {
       "id": 2719,
       "type": "recall",
-      "text": "Why is comma-ok needed when the value type is bool?",
-      "answer": "false is both a stored value and the missing-key zero."
+      "text": "Why is the comma-ok form needed when reading from map[K]bool?",
+      "answer": "Because false can be either an explicitly stored value or the zero value returned for a missing key."
     },
     {
       "id": 2720,
       "type": "recall",
-      "text": "What must you assign before writing m[k][inner] = v on a nested map?",
-      "answer": "A non-nil inner map at m[k]."
+      "text": "What must you do before writing m[k][inner] = v into a nested map when key k is not yet present?",
+      "answer": "Initialize and assign a non-nil inner map at m[k]."
     }
   ]
 }

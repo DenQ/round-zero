@@ -527,482 +527,482 @@
     {
       "id": 2761,
       "type": "text",
-      "text": "What does clear(m) do to a non-nil map?",
+      "text": "What does the built-in clear(m) function do to a non-nil map?",
       "options": [
-        "Deletes all keys; m stays non-nil with len 0",
-        "Sets m to nil",
-        "Frees the variable so later writes panic",
-        "It is only defined for slices"
+        "Deletes all entries; m remains non-nil with len(m) == 0",
+        "Sets the variable m to nil",
+        "Frees the map structure so any subsequent write panics",
+        "Does not apply to maps because clear only works on slices"
       ],
       "correctIndex": 0
     },
     {
       "id": 2762,
       "type": "text",
-      "text": "Why can two NaN keys both live in one map[float64]V?",
+      "text": "Why can multiple entries with key NaN coexist in the same map[float64]V?",
       "options": [
-        "NaN equals itself",
-        "NaN != NaN, so each insert misses existing NaN keys",
-        "float keys are interned",
-        "The runtime rejects the second NaN"
+        "Because NaN equals itself, but its hash includes the insertion timestamp",
+        "Because NaN != NaN, so each new insert fails to match any previously stored NaN key",
+        "Because all float64 keys are inserted without checking for duplicates",
+        "Because the Go runtime converts each NaN into a unique integer"
       ],
       "correctIndex": 1
     },
     {
       "id": 2763,
       "type": "text",
-      "text": "What happens on concurrent writes to the same map without sync?",
+      "text": "What happens on unsynchronized concurrent writes to the same map from multiple goroutines?",
       "options": [
-        "One writer is silently dropped",
-        "It is a recoverable panic always",
-        "A fatal runtime error: concurrent map writes",
-        "The map becomes nil"
+        "The last write silently overwrites the previous one without error",
+        "A regular panic occurs that can always be caught with recover",
+        "A fatal, unrecoverable runtime error occurs: concurrent map writes",
+        "The runtime automatically upgrades the map to a sync.Map"
       ],
       "correctIndex": 2
     },
     {
       "id": 2764,
       "type": "text",
-      "text": "Is map iteration order stable across runs of the same binary?",
+      "text": "Is for range iteration order over a map stable across runs of the same binary?",
       "options": [
-        "Yes, it is insertion order",
-        "Yes, keys are sorted",
-        "Only for string keys",
-        "No. A hash seed randomizes iteration"
+        "Yes: keys are always visited in insertion order",
+        "Yes: keys are visited in sorted hash order",
+        "Yes, but only for maps with string or integer keys",
+        "No: the runtime intentionally randomizes iteration order and uses a random hash seed"
       ],
       "correctIndex": 3
     },
     {
       "id": 2765,
       "type": "text",
-      "text": "Does delete guarantee that the map’s memory is returned to the OS at once?",
+      "text": "Does deleting keys with delete(m, k) guarantee that bucket memory is immediately returned to the OS?",
       "options": [
-        "No. The table need not shrink immediately",
-        "Yes, always",
-        "Yes if len reaches 0",
-        "Yes for string keys only"
+        "No: delete clears the slots, but the hash table does not have to shrink or release memory immediately",
+        "Yes: after every delete, the runtime reallocates and shrinks the table",
+        "Yes, as soon as len(m) drops to 0",
+        "Yes, when the map’s values are pointers or strings"
       ],
       "correctIndex": 0
     },
     {
       "id": 2766,
       "type": "text",
-      "text": "Is maps.Clone a deep copy of pointer values?",
+      "text": "Does maps.Clone(m) perform a deep copy of pointer values?",
       "options": [
-        "Yes, it clones pointed-to objects",
-        "No. It copies the pairs; pointer values still share the object",
-        "It clones only keys",
-        "It panics on pointer values"
+        "Yes: it recursively clones the objects that pointer values point to",
+        "No: it only copies the map and its key-value pairs; pointer values still reference the same objects",
+        "No: it only clones the keys and zeroes out all pointer values",
+        "It does not accept maps with pointer values and fails to compile"
       ],
       "correctIndex": 1
     },
     {
       "id": 2767,
       "type": "text",
-      "text": "Does maps.Equal treat nil and empty maps as equal?",
+      "text": "Does maps.Equal(a, b) consider a nil map and an empty non-nil map equal?",
       "options": [
-        "No",
-        "Only if both have a size hint of 0",
-        "Yes",
-        "It panics on nil"
+        "No: a nil map and an empty map are treated as distinct",
+        "Yes, but only if the empty map was created without a size hint (hint == 0)",
+        "Yes: both have length 0 and the same set of entries, so maps.Equal returns true",
+        "No: passing a nil map to maps.Equal causes a panic"
       ],
       "correctIndex": 2
     },
     {
       "id": 2768,
       "type": "text",
-      "text": "Are 0 and -0 distinct keys in map[float64]V?",
+      "text": "Are 0.0 and -0.0 distinct keys in map[float64]V?",
       "options": [
-        "Yes, they hash apart",
-        "Only in maps.Clone",
-        "It is a compile error to use -0",
-        "No. They compare equal, so they are one key"
+        "Yes: they have different sign bits and hashes, creating two separate entries",
+        "Only after cloning the map with maps.Clone",
+        "Using -0.0 as a map key is forbidden and causes a panic",
+        "No: by IEEE 754 and Go rules, 0.0 == -0.0, so they refer to the same key"
       ],
       "correctIndex": 3
     },
     {
       "id": 2769,
       "type": "text",
-      "text": "Two any keys int(1) and int8(1) — same map slot?",
+      "text": "Do the keys int(1) and int8(1) map to the same entry in map[any]int?",
       "options": [
-        "No. Dynamic types differ, so the keys differ",
-        "Yes. The numbers are equal",
-        "Yes after conversion in the runtime",
-        "interface keys are illegal"
+        "No: their dynamic types differ, so they are distinct keys",
+        "Yes: their numeric values are equal, so the second write overwrites the first",
+        "Yes: the runtime converts both keys to int before hashing",
+        "No: the any interface type cannot be used as a map key at all"
       ],
       "correctIndex": 0
     },
     {
       "id": 2770,
       "type": "text",
-      "text": "What does maps.Clone(nil) return?",
+      "text": "What does maps.Clone(m) return when passed a nil map?",
       "options": [
-        "An empty non-nil map",
+        "An empty initialized non-nil map",
         "nil",
-        "A panic",
-        "A map with length -1"
+        "A runtime panic",
+        "A new map preallocated with capacity 1"
       ],
       "correctIndex": 1
     },
     {
       "id": 2771,
       "type": "text",
-      "text": "Why is a map element not addressable (&m[k] illegal)?",
+      "text": "Why can’t you take the address of a map element (&m[k]) in Go?",
       "options": [
-        "Values live only on the stack",
-        "Keys are always strings",
-        "The table may grow and move entries",
-        "The compiler forbids pointers as values"
+        "Because map values are always stored exclusively on the stack",
+        "Because map keys cannot point into heap memory",
+        "Because growing a map rehashes and relocates entries, which would invalidate any pointer to them",
+        "Because the compiler forbids taking pointers to elements of any built-in collection"
       ],
       "correctIndex": 2
     },
     {
       "id": 2772,
       "type": "text",
-      "text": "A range that writes another existing key — is that allowed?",
+      "text": "Is it allowed to update the value of another existing key while iterating over a map with for range?",
       "options": [
-        "No, it always panics",
-        "Only via delete",
-        "Only if you update the current key",
-        "Yes. Updating existing keys during range is allowed"
+        "No: any write to a map during for range causes a panic",
+        "Only if that key is deleted first with delete",
+        "Only if you update strictly the current key of the iteration",
+        "Yes: updating values of existing keys during for range is allowed"
       ],
       "correctIndex": 3
     },
     {
       "id": 2773,
       "type": "text",
-      "text": "What is the usual result of a concurrent range and write?",
+      "text": "What happens when one goroutine iterates over a map with for range while another writes to it without synchronization?",
       "options": [
-        "A runtime panic: concurrent map iteration and map write",
-        "Silent data loss only",
-        "A compile error",
-        "The range skips new keys by spec"
+        "A fatal runtime error occurs: concurrent map iteration and map write",
+        "New keys are simply skipped silently without crashing the program",
+        "A compile-time error is raised when goroutines access the same map",
+        "The writer automatically blocks until the for range loop finishes"
       ],
       "correctIndex": 0
     },
     {
       "id": 2774,
       "type": "text",
-      "text": "Pointer keys in a map compare by what?",
+      "text": "How are pointer keys (*T) compared in a map?",
       "options": [
-        "The pointed-to value",
-        "Identity of the pointer",
-        "The type name only",
-        "They are not comparable"
+        "By comparing the values of the objects they point to",
+        "By pointer identity (memory address)",
+        "Only by the type name T without comparing addresses",
+        "Pointers are not comparable and cannot be map keys"
       ],
       "correctIndex": 1
     },
     {
       "id": 2775,
       "type": "text",
-      "text": "Does make’s size hint stop later growth?",
+      "text": "Does the size hint n in make(map[K]V, n) prevent the map from growing further?",
       "options": [
-        "Yes, inserts beyond the hint panic",
-        "Yes, extra keys overwrite slot 0",
-        "No. The table can still grow more buckets",
-        "The hint becomes len"
+        "Yes: inserting more than n keys causes a panic",
+        "Yes: extra keys start overwriting older entries",
+        "No: it only affects initial allocation; the runtime allocates more buckets as the map grows",
+        "No, but n sets a minimum len(m) that the map cannot drop below"
       ],
       "correctIndex": 2
     },
     {
       "id": 2776,
       "type": "text",
-      "text": "After clear(m), can you insert into m without make again?",
+      "text": "Can you insert new keys into a map after calling clear(m) without calling make again?",
       "options": [
-        "No, m is nil",
-        "Only with maps.Clone",
-        "Only for keys that existed before clear",
-        "Yes if m was non-nil"
+        "No: clear(m) sets m to nil",
+        "Only after cloning it with maps.Clone",
+        "Only for keys that already existed before clear(m) was called",
+        "Yes, as long as m was non-nil before clear(m)"
       ],
       "correctIndex": 3
     },
     {
       "id": 2777,
       "type": "text",
-      "text": "int(1) and int(1) as any keys — one entry or two?",
+      "text": "How many entries are in map[any]int after m[1] = 1 and m[int(1)] = 9?",
       "options": [
-        "One. Same dynamic type and value",
-        "Two. Boxed numbers never match",
-        "It panics",
-        "It is a compile error"
+        "One: both keys have the same dynamic type int and the same value 1",
+        "Two: an untyped constant and an explicit int(1) form distinct keys in any",
+        "A runtime panic occurs due to a type conflict in any",
+        "The code fails to compile due to mixing an untyped constant with int"
       ],
       "correctIndex": 0
     },
     {
       "id": 2778,
       "type": "text",
-      "text": "Can a struct with a slice field be a map key?",
+      "text": "Can a struct containing a slice field be used as a map key?",
       "options": [
-        "Yes always",
-        "No. The struct is not comparable",
-        "Yes if the slice is nil",
-        "Yes after freeze"
+        "Yes, if only the other struct fields are compared",
+        "No: having a non-comparable field makes the entire struct non-comparable",
+        "Yes, provided the slice field is always nil",
+        "Yes, as long as the slice’s element type is comparable"
       ],
       "correctIndex": 1
     },
     {
       "id": 2779,
       "type": "text",
-      "text": "Does maps.Equal care about insertion order?",
+      "text": "Does maps.Equal(a, b) depend on the order in which keys were inserted into the two maps?",
       "options": [
-        "Yes, order must match",
-        "Yes for string keys",
-        "No. It compares the key/value pairs as a set",
-        "It sorts keys first"
+        "Yes: keys must have been inserted in the exact same sequence",
+        "Yes, but only for string keys",
+        "No: it compares the key-value pairs regardless of insertion order",
+        "No, but both maps must have the same initial capacity"
       ],
       "correctIndex": 2
     },
     {
       "id": 2780,
       "type": "text",
-      "text": "Is looking up a stored NaN key with the same variable guaranteed to hit?",
+      "text": "Will looking up m[nan] find a previously stored math.NaN() key if you use the exact same variable nan?",
       "options": [
-        "Yes, identity of the variable is enough",
-        "Yes if you use comma-ok",
-        "NaN cannot be stored",
-        "No. NaN does not equal NaN, so ok is false"
+        "Yes: matching the exact bits of the same variable is enough to find the key",
+        "Yes, as long as you use the comma-ok form v, ok := m[nan]",
+        "No: math.NaN() cannot be inserted into a map at all and causes a panic",
+        "No: because NaN != NaN, the key comparison always fails and ok == false"
       ],
       "correctIndex": 3
     },
     {
       "id": 2781,
       "type": "boolean",
-      "text": "clear(m) sets a non-nil map variable to nil.",
+      "text": "Calling clear(m) turns a non-nil map variable into nil.",
       "correct": false
     },
     {
       "id": 2782,
       "type": "boolean",
-      "text": "Each stored NaN is a distinct map key.",
+      "text": "Each insertion of math.NaN() into map[float64]V creates a separate entry and increases len(m).",
       "correct": true
     },
     {
       "id": 2783,
       "type": "boolean",
-      "text": "Concurrent map writes without a lock are a fatal runtime error.",
+      "text": "Unsynchronized concurrent writes to the same map cause a fatal runtime error.",
       "correct": true
     },
     {
       "id": 2784,
       "type": "boolean",
-      "text": "maps.Clone(nil) returns nil.",
+      "text": "Calling maps.Clone(nil) returns nil.",
       "correct": true
     },
     {
       "id": 2785,
       "type": "boolean",
-      "text": "maps.Equal(nil, map[K]V{}) is false.",
+      "text": "Calling maps.Equal(nil, map[K]V{}) returns false.",
       "correct": false
     },
     {
       "id": 2786,
       "type": "boolean",
-      "text": "0 and -0 are the same float64 map key.",
+      "text": "The values 0.0 and -0.0 refer to the same key in map[float64]V.",
       "correct": true
     },
     {
       "id": 2787,
       "type": "boolean",
-      "text": "maps.Clone deep-copies pointer values.",
+      "text": "maps.Clone performs a deep copy of objects referenced by pointer values.",
       "correct": false
     },
     {
       "id": 2788,
       "type": "boolean",
-      "text": "An array of strings can be a map key.",
+      "text": "A fixed-length array of strings (such as [2]string) can be used as a map key.",
       "correct": true
     },
     {
       "id": 2789,
       "type": "boolean",
-      "text": "A struct that contains a slice can be a map key.",
+      "text": "A struct that contains a slice field can be used as a map key.",
       "correct": false
     },
     {
       "id": 2790,
       "type": "boolean",
-      "text": "Updating another existing key during range is allowed.",
+      "text": "Updating the value of another existing key during a for range loop over a map is allowed.",
       "correct": true
     },
     {
       "id": 2791,
       "type": "boolean",
-      "text": "delete immediately returns all table memory to the OS.",
+      "text": "Calling delete immediately shrinks the map’s internal table and returns memory to the OS.",
       "correct": false
     },
     {
       "id": 2792,
       "type": "boolean",
-      "text": "Iteration order is randomized with a hash seed.",
+      "text": "The iteration order of a map in for range is intentionally randomized by the Go runtime.",
       "correct": true
     },
     {
       "id": 2793,
       "type": "boolean",
-      "text": "int and int8 boxed as any collide as one key.",
+      "text": "The values int(1) and int8(1) stored in map[any]int collide and occupy the same slot.",
       "correct": false
     },
     {
       "id": 2794,
       "type": "boolean",
-      "text": "Pointer map keys compare the pointed-to bits, not the address.",
+      "text": "Pointer keys in a map are compared by the pointed-to object’s contents rather than by address.",
       "correct": false
     },
     {
       "id": 2795,
       "type": "boolean",
-      "text": "After clear, a still-non-nil map accepts new inserts.",
+      "text": "After calling clear(m) on a non-nil map, you can immediately insert new keys without calling make again.",
       "correct": true
     },
     {
       "id": 2796,
       "type": "boolean",
-      "text": "make’s hint is a maximum number of keys.",
+      "text": "The size hint n in make(map[K]V, n) sets the maximum number of keys the map can hold.",
       "correct": false
     },
     {
       "id": 2797,
       "type": "boolean",
-      "text": "Looking up a NaN key with the same float variable always succeeds.",
+      "text": "Looking up a math.NaN() key in map[float64]V using the same variable always succeeds.",
       "correct": false
     },
     {
       "id": 2798,
       "type": "boolean",
-      "text": "maps.Equal ignores insertion order.",
+      "text": "maps.Equal ignores the order in which keys were inserted into the maps.",
       "correct": true
     },
     {
       "id": 2799,
       "type": "boolean",
-      "text": "Concurrent range and write can panic.",
+      "text": "Iterating over a map with for range while another goroutine concurrently writes to it can terminate the program with a fatal runtime error.",
       "correct": true
     },
     {
       "id": 2800,
       "type": "boolean",
-      "text": "clear on an empty non-nil map panics.",
+      "text": "Calling clear(m) on an empty non-nil map causes a panic.",
       "correct": false
     },
     {
       "id": 2801,
       "type": "recall",
-      "text": "What does clear leave behind: nil or empty non-nil?",
-      "answer": "Empty and non-nil if m was non-nil."
+      "text": "What does clear(m) leave behind for a non-nil map: nil or an empty non-nil map?",
+      "answer": "An empty non-nil map with len(m) == 0."
     },
     {
       "id": 2802,
       "type": "recall",
-      "text": "Why do two NaN inserts both stick?",
-      "answer": "NaN is not equal to NaN, so lookup never hits the prior key."
+      "text": "Why do two insertions of math.NaN() into map[float64]V create two separate entries?",
+      "answer": "Because NaN != NaN, so lookup during the second insert never matches the previously stored key."
     },
     {
       "id": 2803,
       "type": "recall",
-      "text": "What error do unsynchronized concurrent map writes cause?",
-      "answer": "Fatal: concurrent map writes."
+      "text": "What error occurs on unsynchronized concurrent writes to the same map from multiple goroutines?",
+      "answer": "A fatal runtime error: concurrent map writes."
     },
     {
       "id": 2804,
       "type": "recall",
       "text": "What does maps.Clone(nil) return?",
-      "answer": "nil"
+      "answer": "nil."
     },
     {
       "id": 2805,
       "type": "recall",
-      "text": "Are nil and empty maps equal according to maps.Equal?",
-      "answer": "Yes."
+      "text": "Does maps.Equal consider a nil map and an empty map[K]V{} equal?",
+      "answer": "Yes, it returns true."
     },
     {
       "id": 2806,
       "type": "recall",
-      "text": "Do 0 and -0 share a float64 map slot?",
-      "answer": "Yes."
+      "text": "Do 0.0 and -0.0 refer to the same key in map[float64]V?",
+      "answer": "Yes, because 0.0 == -0.0."
     },
     {
       "id": 2807,
       "type": "recall",
-      "text": "Is maps.Clone deep for pointer values?",
-      "answer": "No. It is shallow."
+      "text": "Does maps.Clone perform a deep copy of pointer values?",
+      "answer": "No, it is a shallow copy: the pointers themselves are copied, so the underlying objects remain shared."
     },
     {
       "id": 2808,
       "type": "recall",
-      "text": "Why is &m[k] forbidden?",
-      "answer": "Map entries are not addressable; the table may move."
+      "text": "Why is taking the address of a map element (&m[k]) forbidden in Go?",
+      "answer": "Map elements are not addressable because growing the table may relocate entries to new memory."
     },
     {
       "id": 2809,
       "type": "recall",
-      "text": "What randomizes range order?",
-      "answer": "A per-map hash seed."
+      "text": "Why is the iteration order of a map in for range not fixed?",
+      "answer": "The runtime uses a random per-map hash seed and chooses a randomized starting point on each range."
     },
     {
       "id": 2810,
       "type": "recall",
-      "text": "How do pointer keys compare?",
-      "answer": "By pointer identity."
+      "text": "How are pointer keys compared in a map?",
+      "answer": "By pointer identity (memory address), not by the pointed-to value."
     },
     {
       "id": 2811,
       "type": "recall",
-      "text": "Does delete have to shrink the table at once?",
-      "answer": "No."
+      "text": "Does calling delete(m, k) have to immediately shrink the hash table and return memory to the OS?",
+      "answer": "No, allocated buckets are typically retained for reuse."
     },
     {
       "id": 2812,
       "type": "recall",
-      "text": "What panic can concurrent iteration plus a write raise?",
-      "answer": "concurrent map iteration and map write"
+      "text": "What runtime error can concurrent for range iteration and map writing trigger?",
+      "answer": "A fatal runtime error: concurrent map iteration and map write."
     },
     {
       "id": 2813,
       "type": "recall",
-      "text": "Do int(1) and int8(1) as any collide?",
-      "answer": "No. The dynamic types differ."
+      "text": "Do int(1) and int8(1) collide as keys in map[any]int?",
+      "answer": "No, their dynamic types differ, so they are two distinct keys."
     },
     {
       "id": 2814,
       "type": "recall",
-      "text": "Can a struct with a slice field be a key?",
-      "answer": "No. It is not comparable."
+      "text": "Can a struct with a slice field be used as a map key?",
+      "answer": "No, such a struct is not comparable."
     },
     {
       "id": 2815,
       "type": "recall",
-      "text": "After clear(m) on a live map, do you need make before the next insert?",
-      "answer": "No."
+      "text": "Do you need to call make again after clear(m) on a non-nil map before inserting new keys?",
+      "answer": "No, the map remains initialized and ready for writes."
     },
     {
       "id": 2816,
       "type": "recall",
-      "text": "Does maps.Equal depend on insertion order?",
-      "answer": "No."
+      "text": "Does maps.Equal(a, b) depend on the insertion order of keys?",
+      "answer": "No, it only compares the key-value pairs."
     },
     {
       "id": 2817,
       "type": "recall",
-      "text": "What does a NaN lookup typically yield for ok?",
-      "answer": "false"
+      "text": "What ok value does v, ok := m[nan] return after storing math.NaN() in map[float64]int?",
+      "answer": "false, because NaN != NaN."
     },
     {
       "id": 2818,
       "type": "recall",
-      "text": "Is updating an existing key during range specified as allowed?",
-      "answer": "Yes."
+      "text": "Is updating an existing key’s value allowed during a for range loop over a map?",
+      "answer": "Yes, it is allowed."
     },
     {
       "id": 2819,
       "type": "recall",
-      "text": "What does make’s n hint control?",
-      "answer": "Initial bucket allocation, not max len."
+      "text": "What does the size hint n in make(map[K]V, n) control?",
+      "answer": "Initial bucket allocation to reduce rehashing as the map grows, not a maximum length."
     },
     {
       "id": 2820,
       "type": "recall",
-      "text": "What does maps.Clone copy?",
-      "answer": "A new map with the same key/value pairs (shallow)."
+      "text": "What does maps.Clone(m) create and return?",
+      "answer": "A new map with a shallow copy of all key-value pairs (or nil if m == nil)."
     }
   ]
 }
