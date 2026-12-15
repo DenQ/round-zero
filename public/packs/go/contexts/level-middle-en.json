@@ -423,386 +423,386 @@
     {
       "id": 2193,
       "type": "text",
-      "text": "What key type is recommended for WithValue?",
+      "text": "What key type is recommended for context.WithValue?",
       "options": [
-        "An unexported type, not string",
-        "A string with a unique package prefix",
-        "An int from math/rand",
-        "interface{}"
+        "A custom unexported type (such as an empty struct or named int), not string",
+        "The built-in string type with a unique package-name prefix",
+        "A random int generated with math/rand at program startup",
+        "An untyped empty interface{} without a concrete key type"
       ],
       "correctIndex": 0
     },
     {
       "id": 2194,
       "type": "text",
-      "text": "What does context.Cause return after WithCancel with no cause?",
+      "text": "What does context.Cause(ctx) return if the context was canceled with plain WithCancel without an explicit cause?",
       "options": [
-        "nil",
-        "The same error as Err(), usually Canceled",
-        "DeadlineExceeded",
-        "panic"
+        "nil, because a cause is only recorded by WithCancelCause",
+        "The same error as ctx.Err() (typically context.Canceled)",
+        "Always context.DeadlineExceeded as the default cause",
+        "It panics at runtime because no cause was provided"
       ],
       "correctIndex": 1
     },
     {
       "id": 2195,
       "type": "text",
-      "text": "What does context.WithoutCancel do?",
+      "text": "What does context.WithoutCancel(parent) do?",
       "options": [
-        "Panics on a canceled parent",
-        "Copies the parent Done",
-        "Derives a child that is not canceled with the parent",
-        "Drops all values"
+        "Panics if the parent context has already been canceled",
+        "Creates a copy of the parent context sharing the same Done() channel",
+        "Returns a derived context that is not canceled when the parent is canceled",
+        "Keeps the parent deadline while clearing all WithValue entries"
       ],
       "correctIndex": 2
     },
     {
       "id": 2196,
       "type": "text",
-      "text": "When does an AfterFunc callback run if the context is already done?",
+      "text": "When does a context.AfterFunc callback run if the context is already done at registration time?",
       "options": [
-        "Never",
-        "After the next GC",
-        "Only if cancel is called again",
-        "Immediately, asynchronously"
+        "Never: AfterFunc only registers callbacks on still-active contexts",
+        "Only after the next garbage collection cycle",
+        "Only if cancel() is called a second time on that context",
+        "It is started immediately and asynchronously in its own goroutine"
       ],
       "correctIndex": 3
     },
     {
       "id": 2197,
       "type": "text",
-      "text": "Can a child WithDeadline extend the parent deadline?",
+      "text": "Can a child context.WithDeadline call extend its parent's deadline to a later time?",
       "options": [
-        "No. The earlier deadline wins",
-        "Yes, if the child is created from Background",
-        "Yes, always",
-        "Only via WithoutCancel"
+        "No: the earlier deadline always wins, so a child can only shorten the deadline",
+        "Yes, if the parent context was derived from context.Background()",
+        "Yes: a child's deadline always overrides the parent's deadline",
+        "Yes, provided the absolute deadline is specified in UTC"
       ],
       "correctIndex": 0
     },
     {
       "id": 2198,
       "type": "text",
-      "text": "What happens to a child derived from an already canceled parent?",
+      "text": "What state is a child context in when derived from an already-canceled parent?",
       "options": [
-        "Err() stays nil until its own cancel",
-        "It is already canceled",
-        "panic",
-        "It becomes Background"
+        "Its Err() remains nil until the child's own cancel() is called",
+        "It is canceled immediately with the parent's error and cause",
+        "Deriving a child from a canceled parent causes a runtime panic",
+        "context.Background() is automatically returned instead of a child context"
       ],
       "correctIndex": 1
     },
     {
       "id": 2199,
       "type": "text",
-      "text": "Why must you still call the cancel from WithTimeout?",
+      "text": "Why is it important to call cancel() from context.WithTimeout even when the operation finishes on time?",
       "options": [
-        "Otherwise the parent loses values",
-        "Otherwise Done is nil",
-        "Otherwise the timer may live until expiry and hold resources",
-        "Otherwise the program does not compile"
+        "Otherwise the parent context loses access to its WithValue entries",
+        "Otherwise the child context's Done() channel remains nil",
+        "Otherwise the internal timer and parent link stay allocated until the timeout expires",
+        "Otherwise the Go compiler refuses to build code with an unused timer"
       ],
       "correctIndex": 2
     },
     {
       "id": 2200,
       "type": "text",
-      "text": "Why should two packages not share the same string key?",
+      "text": "Why should different packages avoid using the same string key in context.WithValue?",
       "options": [
-        "The compiler forbids string keys",
-        "WithValue panics on string",
-        "It breaks Deadline",
-        "The values overwrite each other"
+        "The Go compiler forbids passing string values to WithValue",
+        "WithValue panics at runtime when given a string key",
+        "String keys clear the parent context's deadline",
+        "Collisions can occur, causing one package to accidentally overwrite or read another package's value"
       ],
       "correctIndex": 3
     },
     {
       "id": 2201,
       "type": "text",
-      "text": "What is the cause in WithCancelCause?",
+      "text": "What is the cause argument passed to cancel(cause) after context.WithCancelCause?",
       "options": [
-        "The reason error that context.Cause returns",
-        "A replacement for Err()",
-        "An HTTP status",
-        "A goroutine name"
+        "A custom reason error that can later be retrieved via context.Cause(ctx)",
+        "A replacement error that changes what ctx.Err() returns",
+        "An HTTP status code sent back to the client on cancellation",
+        "The identifier of the goroutine that initiated cancellation"
       ],
       "correctIndex": 0
     },
     {
       "id": 2202,
       "type": "text",
-      "text": "Does WithoutCancel drop parent values?",
+      "text": "Does context.WithoutCancel erase values stored on the parent via WithValue?",
       "options": [
-        "Yes, always",
-        "No. Values remain; cancellation does not",
-        "Only string keys",
-        "Only if the parent is already canceled"
+        "Yes, WithoutCancel creates a completely empty context with no values",
+        "No: values are preserved, and only cancellation and deadline are detached",
+        "It erases only built-in string keys while keeping custom key types",
+        "It erases values only if the parent context is already canceled"
       ],
       "correctIndex": 1
     },
     {
       "id": 2203,
       "type": "text",
-      "text": "What does AfterFunc’s stop return if the callback has not started?",
+      "text": "What does the stop() function returned by context.AfterFunc return if the callback has not started yet?",
       "options": [
-        "false, and the callback still runs",
-        "panic",
-        "true, and the callback will not run",
-        "the Done channel"
+        "false, and the callback still runs when the context finishes",
+        "It panics if the context is not done yet",
+        "true, guaranteeing that the registered callback will not run",
+        "A closed Done() channel signaling that the callback was canceled"
       ],
       "correctIndex": 2
     },
     {
       "id": 2204,
       "type": "text",
-      "text": "Does WithCancel inherit the parent deadline?",
+      "text": "Does a context created with context.WithCancel inherit its parent's deadline?",
       "options": [
-        "No",
-        "Only from TODO",
-        "Only if you call the parent Deadline() yourself",
-        "Yes"
+        "No: WithCancel clears the deadline and keeps only manual cancellation",
+        "Only if the parent context was derived from context.TODO()",
+        "Only if you call parent.Deadline() before creating the child",
+        "Yes: the child inherits the parent's deadline and ends when that deadline expires"
       ],
       "correctIndex": 3
     },
     {
       "id": 2205,
       "type": "text",
-      "text": "Should you put an optional function parameter in Value?",
+      "text": "Is it appropriate to pass optional parameters of a regular function through context.WithValue?",
       "options": [
-        "No. It is not for API parameters",
-        "Yes, if the key is a string",
-        "Yes, it shortens the signature",
-        "Yes, the linter requires it"
+        "No: WithValue is for request-scoped data, not optional API parameters",
+        "Yes, as long as you use a string key matching the parameter name",
+        "Yes, it is the recommended Go pattern for keeping signatures short",
+        "Yes, standard Go linters encourage moving all option flags into the context"
       ],
       "correctIndex": 0
     },
     {
       "id": 2206,
       "type": "text",
-      "text": "What is Err() after WithCancelCause with a non-nil cause?",
+      "text": "What does ctx.Err() return after canceling a context from WithCancelCause with a non-nil cause?",
       "options": [
-        "The cause itself",
-        "context.Canceled",
-        "nil",
-        "DeadlineExceeded"
+        "The custom cause error itself",
+        "context.Canceled (while context.Cause(ctx) returns the custom cause)",
+        "nil, because the error is now available only via context.Cause(ctx)",
+        "context.DeadlineExceeded unless the cause wraps context.Canceled"
       ],
       "correctIndex": 1
     },
     {
       "id": 2207,
       "type": "text",
-      "text": "What does WithTimeoutCause add over WithTimeout?",
+      "text": "What does context.WithTimeoutCause add over plain context.WithTimeout?",
       "options": [
-        "It changes Err() to the cause",
-        "It forbids cancel",
-        "It sets the Cause when the deadline fires",
-        "It disables Done"
+        "It replaces the value returned by ctx.Err() with the given cause error",
+        "It prevents early cancellation via cancel()",
+        "It sets a custom error reason returned by context.Cause when the timeout expires",
+        "It disables closing Done() and invokes an error handler instead"
       ],
       "correctIndex": 2
     },
     {
       "id": 2208,
       "type": "text",
-      "text": "Are two different unexported types with the same number the same key?",
+      "text": "Are two distinct unexported types (e.g., type k1 int and type k2 int) with the same value 1 treated as the same WithValue key?",
       "options": [
-        "Yes, the underlying int is compared",
-        "Yes, if the values are equal",
-        "Only inside one package",
-        "No. The key type is part of the comparison"
+        "Yes, lookup compares only the underlying int type and numeric value",
+        "Yes, whenever both types share the same underlying type",
+        "Only if both types are declared in the same package",
+        "No: interface key equality compares both the concrete type and the value"
       ],
       "correctIndex": 3
     },
     {
       "id": 2209,
       "type": "boolean",
-      "text": "WithoutCancel keeps the parent values.",
+      "text": "A context created with context.WithoutCancel keeps access to the parent's WithValue entries.",
       "correct": true
     },
     {
       "id": 2210,
       "type": "boolean",
-      "text": "A child WithDeadline can push the parent deadline later.",
+      "text": "A child context.WithDeadline call can push the parent's deadline further into the future.",
       "correct": false
     },
     {
       "id": 2211,
       "type": "boolean",
-      "text": "AfterFunc on an already-done context still runs the function.",
+      "text": "Calling context.AfterFunc on an already-done context still runs the callback (in its own goroutine).",
       "correct": true
     },
     {
       "id": 2212,
       "type": "boolean",
-      "text": "context.Cause after a plain cancel is Canceled.",
+      "text": "After a plain cancel from WithCancel, context.Cause(ctx) returns context.Canceled.",
       "correct": true
     },
     {
       "id": 2213,
       "type": "boolean",
-      "text": "Skipping cancel after WithTimeout is harmless: the timer is dropped at once.",
+      "text": "Leaving cancel() uncalled after context.WithTimeout is harmless because the timer is dropped immediately on function return.",
       "correct": false
     },
     {
       "id": 2214,
       "type": "boolean",
-      "text": "A child of an already canceled parent has a non-nil Err immediately.",
+      "text": "A child context derived from an already-canceled parent immediately has a non-nil ctx.Err().",
       "correct": true
     },
     {
       "id": 2215,
       "type": "boolean",
-      "text": "A WithValue key should be an exported string.",
+      "text": "A context.WithValue key should be an exported string.",
       "correct": false
     },
     {
       "id": 2216,
       "type": "boolean",
-      "text": "WithCancelCause with a nil cause yields Cause == Canceled.",
+      "text": "Calling cancel(nil) on a context from context.WithCancelCause results in context.Cause(ctx) == context.Canceled.",
       "correct": true
     },
     {
       "id": 2217,
       "type": "boolean",
-      "text": "WithoutCancel clears the parent deadline.",
+      "text": "context.WithoutCancel removes the parent context's deadline.",
       "correct": true
     },
     {
       "id": 2218,
       "type": "boolean",
-      "text": "errors.Is(ctx.Err(), context.Canceled) is true after cancel.",
+      "text": "After cancel() is called, errors.Is(ctx.Err(), context.Canceled) evaluates to true.",
       "correct": true
     },
     {
       "id": 2219,
       "type": "boolean",
-      "text": "AfterFunc’s stop() returns true after the callback has already started.",
+      "text": "The stop() function from context.AfterFunc returns true even after the callback has already started running.",
       "correct": false
     },
     {
       "id": 2220,
       "type": "boolean",
-      "text": "A Value of 0 and a missing key are the same.",
+      "text": "In context.WithValue, a stored integer value 0 and a missing key are indistinguishable when checking ctx.Value(k) == nil.",
       "correct": false
     },
     {
       "id": 2221,
       "type": "boolean",
-      "text": "context.Background() and another Background() are the same instance.",
+      "text": "Two calls to context.Background() compare equal (context.Background() == context.Background()).",
       "correct": true
     },
     {
       "id": 2222,
       "type": "boolean",
-      "text": "Background and TODO compare equal as contexts.",
+      "text": "The expression context.Background() == context.TODO() evaluates to true.",
       "correct": false
     },
     {
       "id": 2223,
       "type": "boolean",
-      "text": "A parent cause is visible on a child if the child was not canceled with its own cause first.",
+      "text": "A parent's cancellation Cause is visible on a child unless the child was canceled with its own cause first.",
       "correct": true
     },
     {
       "id": 2224,
       "type": "boolean",
-      "text": "WithValue on a canceled context clears Err.",
+      "text": "Wrapping an already-canceled context with context.WithValue resets its Err() to nil.",
       "correct": false
     },
     {
       "id": 2225,
       "type": "recall",
-      "text": "What WithValue key type is the usual choice?",
-      "answer": "An unexported type."
+      "text": "What kind of key type should you define for context.WithValue to avoid collisions across packages?",
+      "answer": "A custom unexported type (for example, type ctxKey struct{})."
     },
     {
       "id": 2226,
       "type": "recall",
-      "text": "Which function derives a child that ignores parent cancel?",
+      "text": "Which function derives a child context that is not canceled when its parent is canceled?",
       "answer": "context.WithoutCancel."
     },
     {
       "id": 2227,
       "type": "recall",
-      "text": "Which function registers a callback when a context is done?",
+      "text": "Which function registers a callback to run in its own goroutine once a context is done?",
       "answer": "context.AfterFunc."
     },
     {
       "id": 2228,
       "type": "recall",
-      "text": "How do you read the reason after WithCancelCause?",
+      "text": "Which function retrieves the cancellation reason after context.WithCancelCause?",
       "answer": "context.Cause(ctx)."
     },
     {
       "id": 2229,
       "type": "recall",
-      "text": "Which deadline wins between parent and child?",
-      "answer": "The earlier one."
+      "text": "Which deadline takes effect when both a parent and a child context specify deadlines?",
+      "answer": "The earlier of the two."
     },
     {
       "id": 2230,
       "type": "recall",
-      "text": "What does Err() return after WithCancelCause?",
+      "text": "What does ctx.Err() return after canceling a context created with context.WithCancelCause?",
       "answer": "context.Canceled."
     },
     {
       "id": 2231,
       "type": "recall",
-      "text": "Must you still call WithTimeout’s cancel after success?",
-      "answer": "Yes, to release the timer."
+      "text": "Should you still call cancel() from context.WithTimeout when the work succeeds before the deadline?",
+      "answer": "Yes, to immediately stop the timer and release resources."
     },
     {
       "id": 2232,
       "type": "recall",
-      "text": "What about a new child if the parent is already canceled?",
-      "answer": "It is already canceled."
+      "text": "What state is a new child context in if its parent is already canceled?",
+      "answer": "It is already canceled (with the parent's error)."
     },
     {
       "id": 2233,
       "type": "recall",
-      "text": "Does WithoutCancel strip the deadline?",
-      "answer": "Yes."
+      "text": "Does context.WithoutCancel strip the parent context's deadline?",
+      "answer": "Yes, the resulting context has no deadline."
     },
     {
       "id": 2234,
       "type": "recall",
-      "text": "Which function sets both a timeout and a Cause?",
+      "text": "Which function sets both a timeout and a custom cancellation Cause?",
       "answer": "context.WithTimeoutCause."
     },
     {
       "id": 2235,
       "type": "recall",
-      "text": "What does AfterFunc stop return if the callback has not started?",
+      "text": "What does the stop() function from context.AfterFunc return if it successfully prevented the callback from running?",
       "answer": "true."
     },
     {
       "id": 2236,
       "type": "recall",
-      "text": "Does WithoutCancel keep values?",
-      "answer": "Yes."
+      "text": "Does context.WithoutCancel preserve values attached to the parent via WithValue?",
+      "answer": "Yes, the values are preserved."
     },
     {
       "id": 2237,
       "type": "recall",
-      "text": "Why is string a poor WithValue key?",
-      "answer": "Different packages can collide on the same string."
+      "text": "Why is the built-in string type a poor choice for a context.WithValue key?",
+      "answer": "Different packages can use the same string and overwrite each other's values."
     },
     {
       "id": 2238,
       "type": "recall",
-      "text": "What is Cause if you cancel(nil)?",
+      "text": "What does context.Cause(ctx) return if you call cancel(nil) on a WithCancelCause context?",
       "answer": "context.Canceled."
     },
     {
       "id": 2239,
       "type": "recall",
-      "text": "Does WithCancel inherit the deadline?",
+      "text": "Does a context from context.WithCancel inherit its parent's deadline?",
       "answer": "Yes."
     },
     {
       "id": 2240,
       "type": "recall",
-      "text": "Should Value carry ordinary function parameters?",
-      "answer": "No."
+      "text": "Should ordinary function parameters be passed through context.WithValue?",
+      "answer": "No, WithValue is only for request-scoped data."
     }
   ]
 }
