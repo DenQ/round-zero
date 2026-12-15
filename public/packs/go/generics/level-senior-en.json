@@ -215,194 +215,194 @@
     {
       "id": 3137,
       "type": "text",
-      "text": "Why does a constraint list both *T and a pointer-receiver method?",
+      "text": "Why does the pointer-constraint pattern (e.g. [T any, PT interface{ *T; Set(int) }]) combine *T with a pointer-receiver method?",
       "options": [
-        "So a T value can be turned into *T and the method called",
-        "To reject pointers",
-        "It is a synonym of any",
-        "That declares inheritance"
+        "So the generic function can allocate a T, convert &v to PT, and call its pointer-receiver method",
+        "To prevent callers from passing pointer types as type arguments",
+        "Because interface{ *T } is simply an older synonym for the any constraint",
+        "To declare class-like inheritance between type T and type PT"
       ],
       "correctIndex": 0
     },
     {
       "id": 3138,
       "type": "text",
-      "text": "Can a method declare its own type parameter?",
+      "text": "Can a method in Go declare its own additional type parameters beyond those of its receiver type?",
       "options": [
-        "Yes, in brackets after the name",
-        "No. Type parameters belong to the type or the function, not to the method",
-        "Only when the receiver is a pointer",
-        "Only for comparable"
+        "Yes, by placing extra type parameters in brackets right after the method name",
+        "No: type parameters belong only to functions and types, not to individual methods",
+        "Only when the method uses a pointer receiver rather than a value receiver",
+        "Only when the extra type parameter is constrained by comparable"
       ],
       "correctIndex": 1
     },
     {
       "id": 3139,
       "type": "text",
-      "text": "When does a struct satisfy comparable?",
+      "text": "When does a struct type satisfy the predeclared comparable constraint?",
       "options": [
-        "Never",
-        "Always",
-        "When every field is comparable",
-        "When it has no fields"
+        "Never: struct types are excluded from comparable in Go",
+        "Always: every struct type automatically satisfies comparable",
+        "When every one of its fields has a type that is itself comparable",
+        "Only when the struct is empty (struct{}) and has no fields"
       ],
       "correctIndex": 2
     },
     {
       "id": 3140,
       "type": "text",
-      "text": "What does the constraint T Eq[T] mean?",
+      "text": "What does a self-referential type parameter constraint like [T Eq[T]] express?",
       "options": [
-        "T has a method that takes and uses that same T",
-        "T equals every type",
-        "T is embedded in Eq",
-        "T can be added"
+        "That T compares equal to every other type in the program",
+        "That T is automatically embedded as an anonymous field inside Eq",
+        "That values of type T can be added together using the + operator",
+        "That T implements a generic interface parameterized by T itself (e.g. Equal(T) bool)"
       ],
       "correctIndex": 3
     },
     {
       "id": 3141,
       "type": "text",
-      "text": "Can you select a struct field through a type parameter?",
+      "text": "Can you access a struct field directly (v.Field) through a value v of type parameter T?",
       "options": [
-        "No. Read the data through a method in the constraint",
-        "Yes, if you write ~struct{ n int }",
-        "Yes, for any any",
-        "Yes, after a type assert to any"
+        "No: generic code must access struct data via methods in the constraint, not field selectors",
+        "Yes, whenever the constraint lists a struct literal such as ~struct{ Field int }",
+        "Yes, for any type parameter constrained by any if the field is exported",
+        "Yes, after performing a type assertion from v to any"
       ],
       "correctIndex": 0
     },
     {
       "id": 3142,
       "type": "text",
-      "text": "What is the dynamic type of an any that holds a value of type parameter T?",
+      "text": "When a value of type parameter T is stored in an any variable, what is that any variable's dynamic type?",
       "options": [
-        "any",
-        "The constraint’s name",
-        "The concrete type substituted for T",
-        "interface{}"
+        "The empty interface type any itself",
+        "The concrete type substituted for T when the generic function was instantiated",
+        "The name of the constraint interface bounding T",
+        "nil, because type parameters are erased at runtime"
       ],
       "correctIndex": 1
     },
     {
       "id": 3143,
       "type": "text",
-      "text": "What does cmp.Compare(1, 4) return?",
+      "text": "What does cmp.Compare(1, 4) return in the Go standard library?",
       "options": [
-        "4",
-        "true",
-        "-1: the first argument is smaller",
-        "0"
+        "4, representing the larger of the two arguments",
+        "true, indicating that the arguments are in ascending order",
+        "-1, because the first argument is less than the second",
+        "0, because both arguments have the same integer type"
       ],
       "correctIndex": 2
     },
     {
       "id": 3144,
       "type": "text",
-      "text": "Does a slice satisfy comparable?",
+      "text": "Does a slice type such as []int satisfy the predeclared comparable constraint?",
       "options": [
-        "Yes",
-        "Only an empty slice",
-        "Only a defined slice type",
-        "No"
+        "Yes, because slices can be compared against nil",
+        "Only when the slice is empty or has a fixed capacity",
+        "Only when it is declared as a defined slice type",
+        "No: slices are not comparable with == and do not satisfy comparable"
       ],
       "correctIndex": 3
     },
     {
       "id": 3145,
       "type": "boolean",
-      "text": "A method can declare its own type parameter.",
+      "text": "A method in Go can declare its own additional type parameters independent of its receiver type.",
       "correct": false
     },
     {
       "id": 3146,
       "type": "boolean",
-      "text": "A constraint can require both an underlying type and a method.",
+      "text": "A single constraint interface can require both an underlying type (such as ~int) and a method.",
       "correct": true
     },
     {
       "id": 3147,
       "type": "boolean",
-      "text": "A struct of comparable fields satisfies comparable.",
+      "text": "A struct whose fields are all comparable satisfies the comparable constraint.",
       "correct": true
     },
     {
       "id": 3148,
       "type": "boolean",
-      "text": "A slice satisfies comparable.",
+      "text": "A slice type such as []int satisfies the comparable constraint.",
       "correct": false
     },
     {
       "id": 3149,
       "type": "boolean",
-      "text": "A struct field can be selected through a type parameter.",
+      "text": "A struct field can be accessed directly via a field selector on a type parameter T.",
       "correct": false
     },
     {
       "id": 3150,
       "type": "boolean",
-      "text": "A T value stored in any keeps the concrete substituted type.",
+      "text": "Storing a value of type parameter T into an any variable preserves the concrete type substituted for T.",
       "correct": true
     },
     {
       "id": 3151,
       "type": "boolean",
-      "text": "Go overloads functions by their type constraints.",
+      "text": "Go supports overloading multiple functions with the same name using different type constraints.",
       "correct": false
     },
     {
       "id": 3152,
       "type": "boolean",
-      "text": "A generic function can call itself.",
+      "text": "A generic function in Go is allowed to call itself recursively.",
       "correct": true
     },
     {
       "id": 3153,
       "type": "recall",
-      "text": "Why does a constraint list *T next to a pointer method?",
-      "answer": "To turn a T value into *T and call the method."
+      "text": "Why does a pointer-constraint interface list *T alongside a pointer-receiver method?",
+      "answer": "So generic code can take the address of a T value, convert it to the pointer type parameter, and call the pointer-receiver method."
     },
     {
       "id": 3154,
       "type": "recall",
-      "text": "Can a method declare its own type parameter?",
-      "answer": "No."
+      "text": "Can a method in Go declare its own type parameters?",
+      "answer": "No; only functions and type declarations can introduce type parameters."
     },
     {
       "id": 3155,
       "type": "recall",
-      "text": "When does a struct satisfy comparable?",
-      "answer": "When every field is comparable."
+      "text": "When does a struct type satisfy the comparable constraint?",
+      "answer": "When every field of the struct has a comparable type."
     },
     {
       "id": 3156,
       "type": "recall",
-      "text": "Does a slice satisfy comparable?",
-      "answer": "No."
+      "text": "Does a slice type satisfy the comparable constraint?",
+      "answer": "No; slices are not comparable."
     },
     {
       "id": 3157,
       "type": "recall",
-      "text": "How do you read a struct’s data when all you have is a type parameter?",
-      "answer": "Through a method listed in the constraint. A field selector is not available."
+      "text": "How can generic code read data from a struct when it only has a type parameter T?",
+      "answer": "Through methods required by T's constraint; direct struct field selectors are not supported on type parameters."
     },
     {
       "id": 3158,
       "type": "recall",
-      "text": "What dynamic type does an any get when it holds a T?",
-      "answer": "The concrete type substituted for T."
+      "text": "What dynamic type does an any value hold when assigned a value of type parameter T?",
+      "answer": "The concrete type substituted for T at instantiation."
     },
     {
       "id": 3159,
       "type": "recall",
-      "text": "What does a negative cmp.Compare result mean?",
-      "answer": "The first argument is less than the second."
+      "text": "What does a negative return value (-1) from cmp.Compare(a, b) indicate?",
+      "answer": "That the first argument a is less than the second argument b."
     },
     {
       "id": 3160,
       "type": "recall",
-      "text": "Does Go overload one function with different constraints?",
-      "answer": "No."
+      "text": "Does Go allow overloading a single function name with different type constraints?",
+      "answer": "No; Go does not support function overloading."
     }
   ]
 }

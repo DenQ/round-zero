@@ -111,98 +111,98 @@
     {
       "id": 3029,
       "type": "text",
-      "text": "What does os.Exit do to deferred calls that have not run yet?",
+      "text": "What does calling os.Exit do to pending deferred calls?",
       "options": [
-        "It does not run them",
-        "It runs them and only then exits",
-        "It runs only defers from main",
-        "It turns them into a panic"
+        "It terminates the process immediately without running any pending deferred calls",
+        "It runs all pending deferred calls in LIFO order and only then exits the process",
+        "It runs deferred calls registered in main, while skipping those in other functions",
+        "It converts all pending deferred calls into panics before terminating"
       ],
       "correctIndex": 0
     },
     {
       "id": 3030,
       "type": "text",
-      "text": "When does recover stop a panic?",
+      "text": "Under what condition does calling recover() actually stop an active panic?",
       "options": [
-        "When any function on the same goroutine calls it",
-        "When a deferred function calls it directly",
-        "When the panic argument was nil",
-        "Always, when the package is main"
+        "Whenever any function running on the same goroutine calls recover()",
+        "Only when recover() is called directly by a deferred function during panicking",
+        "Only when the original panic value passed to panic() was nil",
+        "Whenever recover() is invoked anywhere inside package main"
       ],
       "correctIndex": 1
     },
     {
       "id": 3031,
       "type": "text",
-      "text": "A deferred function recovers and then panics again. What does recover in an earlier defer see?",
+      "text": "A deferred function calls recover() and then panics with a new value. What does recover() in an earlier defer observe?",
       "options": [
-        "nil",
-        "The original panic value",
-        "The new panic value",
-        "The line number of the first panic"
+        "nil, because the first recover() already marked the goroutine as non-panicking",
+        "The original panic value, because the first panic always takes precedence",
+        "The new panic value raised by the later deferred function",
+        "A runtime.Error containing both panic values concatenated together"
       ],
       "correctIndex": 2
     },
     {
       "id": 3032,
       "type": "text",
-      "text": "What does recover get from panic(nil) since Go 1.21?",
+      "text": "Since Go 1.21, what does recover() return when catching panic(nil)?",
       "options": [
-        "nil",
-        "The number 0",
-        "An empty string",
-        "A non-nil value"
+        "nil, making panic(nil) indistinguishable from no panic",
+        "The integer 0 wrapped in an any interface",
+        "An empty string representing a missing panic message",
+        "A non-nil *runtime.PanicNilError value"
       ],
       "correctIndex": 3
     },
     {
       "id": 3033,
       "type": "boolean",
-      "text": "os.Exit runs the deferred calls that have not run yet.",
+      "text": "Calling os.Exit runs all pending deferred calls in the current goroutine before terminating.",
       "correct": false
     },
     {
       "id": 3034,
       "type": "boolean",
-      "text": "recover in a helper that a deferred function calls does not stop the panic.",
+      "text": "Calling recover() inside a helper function invoked by a deferred function does not stop the panic.",
       "correct": true
     },
     {
       "id": 3035,
       "type": "boolean",
-      "text": "After recover, the function can return its named results.",
+      "text": "After calling recover() in a deferred function, the enclosing function can return values assigned to its named results.",
       "correct": true
     },
     {
       "id": 3036,
       "type": "boolean",
-      "text": "In Go 1.22, panic(nil) makes recover return nil.",
+      "text": "In Go 1.22, calling panic(nil) causes recover() to return nil.",
       "correct": false
     },
     {
       "id": 3037,
       "type": "recall",
-      "text": "What does os.Exit do to deferred calls that have not run?",
-      "answer": "It does not run them."
+      "text": "What does os.Exit do to deferred calls that have not run yet?",
+      "answer": "It skips them completely and exits the process immediately."
     },
     {
       "id": 3038,
       "type": "recall",
-      "text": "Who must call recover for it to stop a panic?",
-      "answer": "The deferred function itself, directly."
+      "text": "Where must recover() be called for it to stop a panic?",
+      "answer": "Directly inside a deferred function (not inside a helper function called by it)."
     },
     {
       "id": 3039,
       "type": "recall",
-      "text": "What does the caller get if, after recover, a deferred function sets a named result?",
-      "answer": "That named result."
+      "text": "What does the caller receive if a deferred function recovers from a panic and assigns a named return parameter?",
+      "answer": "That assigned named return value."
     },
     {
       "id": 3040,
       "type": "recall",
-      "text": "What is different about panic(nil) since Go 1.21?",
-      "answer": "recover does not return nil."
+      "text": "How did panic(nil) behavior change starting in Go 1.21?",
+      "answer": "recover() no longer returns nil; it returns a non-nil *runtime.PanicNilError."
     }
   ]
 }

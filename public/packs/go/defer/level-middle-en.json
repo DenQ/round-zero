@@ -215,194 +215,194 @@
     {
       "id": 2997,
       "type": "text",
-      "text": "What does a deferred closure see in for i := 0; i < n; i++ on Go 1.22?",
+      "text": "In Go 1.22+, what value of i does a deferred closure capture inside for i := 0; i < n; i++?",
       "options": [
-        "That iteration’s variable",
-        "Always the final value after the loop",
-        "Always 0",
-        "The value of i at compile time"
+        "A distinct per-iteration variable holding that iteration's value of i",
+        "Always the final post-loop value n shared by every iteration",
+        "Always the initial value 0 from the start of the loop",
+        "A compile-time constant determined before the loop executes"
       ],
       "correctIndex": 0
     },
     {
       "id": 2998,
       "type": "text",
-      "text": "A variable is declared before the loop, and deferred closures read it. Which value do they see?",
+      "text": "If a variable is declared before a loop and mutated inside it, which value do deferred closures reading it observe?",
       "options": [
-        "The value from their own iteration",
-        "The value at the time the call runs",
-        "Zero",
-        "The first iteration’s value"
+        "Each closure sees the snapshot from its own loop iteration",
+        "Each closure reads the variable's value at the time the deferred call runs",
+        "Each closure sees the zero value because the loop has already exited",
+        "Each closure sees the value from the very first iteration of the loop"
       ],
       "correctIndex": 1
     },
     {
       "id": 2999,
       "type": "text",
-      "text": "A pointer-receiver method is deferred, then the variable is assigned another pointer. Which object does the call use?",
+      "text": "A pointer-receiver method defer p.M() is registered, and p is later reassigned to another pointer. Which object does M() receive?",
       "options": [
-        "The new object",
-        "A nil pointer",
-        "The one the pointer referred to at the defer statement",
-        "Both, one after the other"
+        "The newly assigned object that p points to at function return",
+        "A nil pointer, because reassigning p clears the deferred receiver",
+        "The original object that p pointed to when the defer statement ran",
+        "Both objects sequentially, once for each pointer value"
       ],
       "correctIndex": 2
     },
     {
       "id": 3000,
       "type": "text",
-      "text": "What runs first: the return expression or the deferred calls?",
+      "text": "When a function returns, which is evaluated first: the return expression(s) or the deferred calls?",
       "options": [
-        "The deferred calls",
-        "They run in parallel",
-        "It depends on a named result",
-        "The return expression"
+        "All deferred calls run first, and only then are return expressions evaluated",
+        "Return expressions and deferred calls execute concurrently",
+        "It depends on whether the function declares named return parameters",
+        "The return expressions are evaluated first, before any deferred calls run"
       ],
       "correctIndex": 3
     },
     {
       "id": 3001,
       "type": "text",
-      "text": "An index in the argument of defer f(a[i]) panics. When?",
+      "text": "If indexing a[i] in defer f(a[i]) is out of bounds, when does the panic occur?",
       "options": [
-        "While the defer statement runs, before f is called",
-        "When f finally runs",
-        "Only at the return",
-        "That defer does not compile"
+        "Immediately while evaluating the defer statement, before f is ever registered",
+        "Later, when the enclosing function returns and f is invoked",
+        "Only after all previously registered defers have finished running",
+        "Never at runtime: out-of-bounds indexing inside defer is a compile error"
       ],
       "correctIndex": 0
     },
     {
       "id": 3002,
       "type": "text",
-      "text": "What does return inside a deferred function return from?",
+      "text": "Which function does a return statement inside a deferred anonymous function exit?",
       "options": [
-        "From the outer function",
-        "Only from that deferred function",
-        "From main",
-        "From the package"
+        "The outer enclosing function that registered the defer",
+        "Only that deferred anonymous function itself",
+        "The program's main function, ending the goroutine",
+        "All remaining deferred functions registered in the outer function"
       ],
       "correctIndex": 1
     },
     {
       "id": 3003,
       "type": "text",
-      "text": "What is saved anew each time a defer statement runs?",
+      "text": "What is evaluated and saved anew each time a defer statement executes (for example, in a loop)?",
       "options": [
-        "Only the function name from the source",
-        "Nothing. A repeated defer replaces the previous one",
-        "The function value and the arguments",
-        "Only the line number"
+        "Only the function's source-level name, without its arguments",
+        "Nothing new: executing the same defer line overwrites the earlier entry",
+        "Both the function value and all of its evaluated arguments",
+        "Only the call site's file and line number for stack traces"
       ],
       "correctIndex": 2
     },
     {
       "id": 3004,
       "type": "text",
-      "text": "A deferred function receives a slice. An element is changed afterward. Does the call see it?",
+      "text": "A slice s is passed as an argument to a deferred function, and an element s[0] is later modified. Does the deferred call see the change?",
       "options": [
-        "No. The whole array is copied",
-        "No. Arguments are frozen, elements included",
-        "Only when the slice is declared with var",
-        "Yes. The header is copied, not the elements"
+        "No: Go copies the entire backing array when passing a slice to defer",
+        "No: all deferred arguments and their reachable elements are frozen",
+        "Only if the slice was originally declared using a var statement",
+        "Yes: only the slice header is copied, so both refer to the same backing array"
       ],
       "correctIndex": 3
     },
     {
       "id": 3005,
       "type": "boolean",
-      "text": "Since Go 1.22, a variable declared by for is per iteration.",
+      "text": "Starting in Go 1.22, a loop variable declared in a for statement gets a fresh instance on each iteration.",
       "correct": true
     },
     {
       "id": 3006,
       "type": "boolean",
-      "text": "A variable declared before the loop is also per iteration.",
+      "text": "In Go 1.22+, a variable declared before a for loop also gets a fresh instance on each iteration.",
       "correct": false
     },
     {
       "id": 3007,
       "type": "boolean",
-      "text": "A field change through the same pointer is visible to a deferred pointer-receiver method.",
+      "text": "Mutating a struct field through the same pointer is visible to a deferred pointer-receiver method on that pointer.",
       "correct": true
     },
     {
       "id": 3008,
       "type": "boolean",
-      "text": "Assigning a new pointer to the variable changes a deferred call that already took the old pointer.",
+      "text": "Reassigning a pointer variable p to a new object changes the receiver of an already deferred p.M() call.",
       "correct": false
     },
     {
       "id": 3009,
       "type": "boolean",
-      "text": "A call to g inside a loop waits for g’s defers before the next iteration.",
+      "text": "Calling a helper function g() inside a loop runs g's own deferred calls before the next loop iteration begins.",
       "correct": true
     },
     {
       "id": 3010,
       "type": "boolean",
-      "text": "Deferred calls of init wait until main returns.",
+      "text": "Deferred calls registered inside an init() function wait until main() returns before executing.",
       "correct": false
     },
     {
       "id": 3011,
       "type": "boolean",
-      "text": "An array argument of a deferred call sees a later write to an element.",
+      "text": "A deferred call that receives a fixed-size array by value observes subsequent writes to the original array's elements.",
       "correct": false
     },
     {
       "id": 3012,
       "type": "boolean",
-      "text": "A slice argument of a deferred call sees a later write to an element.",
+      "text": "A deferred call that receives a slice by value observes subsequent writes to elements of the shared backing array.",
       "correct": true
     },
     {
       "id": 3013,
       "type": "recall",
-      "text": "Since which Go version is the for loop variable per iteration?",
+      "text": "Starting with which Go release does a for-loop variable become scoped per iteration?",
       "answer": "Go 1.22."
     },
     {
       "id": 3014,
       "type": "recall",
-      "text": "What does a deferred closure over a variable declared outside the loop print?",
-      "answer": "The value at the time the call runs."
+      "text": "What value does a deferred closure print when it captures a variable declared outside the loop?",
+      "answer": "The variable's value at the time the deferred closure executes."
     },
     {
       "id": 3015,
       "type": "recall",
-      "text": "When are return expressions evaluated relative to defer?",
-      "answer": "Before the deferred calls."
+      "text": "When are return expressions evaluated relative to a function's deferred calls?",
+      "answer": "Before the deferred calls run."
     },
     {
       "id": 3016,
       "type": "recall",
-      "text": "What does return inside a deferred function affect?",
-      "answer": "Only that function, not the outer return."
+      "text": "Which function does a return statement inside a deferred function affect?",
+      "answer": "Only that deferred function itself, not the enclosing function's return."
     },
     {
       "id": 3017,
       "type": "recall",
-      "text": "When does a panic in a defer statement’s argument happen?",
-      "answer": "Immediately, while the statement runs, before the deferred call."
+      "text": "When does a panic triggered while evaluating an argument to defer happen?",
+      "answer": "Immediately when the defer statement executes, before the deferred call is registered."
     },
     {
       "id": 3018,
       "type": "recall",
-      "text": "When does init run its deferred calls?",
-      "answer": "At the end of init, before main."
+      "text": "When do deferred calls registered inside a package init() function execute?",
+      "answer": "When that init() function returns, before main() runs."
     },
     {
       "id": 3019,
       "type": "recall",
-      "text": "What is evaluated again each time a defer statement is reached?",
-      "answer": "The function value and the arguments."
+      "text": "What is evaluated anew each time execution reaches a defer statement?",
+      "answer": "The function value (and receiver, if any) and all argument expressions."
     },
     {
       "id": 3020,
       "type": "recall",
-      "text": "Does a deferred call with an array argument see a later write to an element?",
-      "answer": "No. The array is copied in full."
+      "text": "Does a deferred call taking a fixed-size array by value see later writes to elements of the original array?",
+      "answer": "No; the entire array is copied by value at the defer statement."
     }
   ]
 }

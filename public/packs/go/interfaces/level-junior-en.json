@@ -215,127 +215,127 @@
     {
       "id": 2837,
       "type": "text",
-      "text": "How does a type satisfy an interface in Go?",
+      "text": "How does a concrete type satisfy an interface in Go?",
       "options": [
-        "By its methods. There is no implements keyword",
-        "With the implements keyword",
-        "Only when the type and the interface share a package",
-        "Only by embedding the interface into the type"
+        "Implicitly, by implementing all methods declared in the interface — there is no implements keyword",
+        "Explicitly, by listing the interface name with the implements keyword in the type declaration",
+        "Implicitly, but only when the concrete type and the interface are declared in the same package",
+        "Explicitly, by embedding the interface type directly as an anonymous field inside the struct"
       ],
       "correctIndex": 0
     },
     {
       "id": 2838,
       "type": "text",
-      "text": "What do a method call and a type assert take from an interface value?",
+      "text": "What part of an interface value do method dispatch and type assertions inspect at runtime?",
       "options": [
-        "The variable name in the source",
-        "The dynamic type",
-        "The package import list",
-        "The address of the interface declaration"
+        "The original variable name used when the value was assigned",
+        "The dynamic type stored inside the interface value",
+        "The list of imported packages in the calling file",
+        "The memory address of the interface type declaration"
       ],
       "correctIndex": 1
     },
     {
       "id": 2839,
       "type": "text",
-      "text": "What does a nil interface lack?",
+      "text": "What does a nil interface value lack compared to a non-nil interface value?",
       "options": [
-        "The variable itself",
-        "A comparison with nil",
-        "A dynamic type",
-        "A zero size"
+        "An allocated variable slot on the stack or heap",
+        "The ability to be compared against nil using ==",
+        "A dynamic type (both its type and value descriptors are nil)",
+        "A static interface type known to the compiler"
       ],
       "correctIndex": 2
     },
     {
       "id": 2840,
       "type": "text",
-      "text": "What does v, ok := x.(T) produce when the dynamic type is not T?",
+      "text": "What does the comma-ok type assertion v, ok := x.(T) produce when x's dynamic type is not T?",
       "options": [
-        "A panic",
-        "ok == true and a zero v",
-        "The value converted to T",
-        "ok == false and the zero value of T"
+        "It triggers a runtime panic immediately on mismatch",
+        "It sets ok to true and assigns the zero value of T to v",
+        "It automatically converts the dynamic value into type T",
+        "It sets ok to false and assigns the zero value of T to v without panicking"
       ],
       "correctIndex": 3
     },
     {
       "id": 2841,
       "type": "text",
-      "text": "When do two non-nil interface values compare equal?",
+      "text": "When do two non-nil interface values compare equal with ==?",
       "options": [
-        "The dynamic types match and the dynamic values are equal",
-        "Equal values are enough; the types are ignored",
-        "Always, when the static type is the same",
-        "Never: == is not defined for interfaces"
+        "When their dynamic types are identical and their dynamic values are equal",
+        "Whenever their dynamic values are equal, regardless of their dynamic types",
+        "Always, as long as both variables have the same static interface type",
+        "Never: the == operator is not defined for interface values in Go"
       ],
       "correctIndex": 0
     },
     {
       "id": 2842,
       "type": "text",
-      "text": "Can a type with extra methods be stored in an interface?",
+      "text": "Can a concrete type that defines additional methods beyond an interface be stored in that interface?",
       "options": [
-        "No. The method sets must match exactly",
-        "Yes. The interface methods are enough",
-        "Only when the extra methods are unexported",
-        "Only after a type assert"
+        "No: the concrete type's method set must match the interface's method set exactly",
+        "Yes: implementing at least all methods required by the interface is sufficient",
+        "Only if every extra method on the concrete type is unexported",
+        "Only after explicitly narrowing the value with a type assertion"
       ],
       "correctIndex": 1
     },
     {
       "id": 2843,
       "type": "text",
-      "text": "What has any been since Go 1.18?",
+      "text": "What is the predeclared identifier any in Go since Go 1.18?",
       "options": [
-        "A distinct type, incompatible with interface{}",
-        "An alias of error only",
-        "An alias of interface{}",
-        "The comparable constraint"
+        "A distinct built-in type that is incompatible with interface{}",
+        "A type alias restricted exclusively to the built-in error interface",
+        "A type alias for the empty interface interface{}",
+        "An alias for the comparable type constraint used in generics"
       ],
       "correctIndex": 2
     },
     {
       "id": 2844,
       "type": "text",
-      "text": "How does a value of an interface with more methods get into an interface with fewer methods?",
+      "text": "How can a value of a wider interface (more methods) be assigned to a narrower interface (subset of methods)?",
       "options": [
-        "Only through a type assert",
-        "Only through reflect.Convert",
-        "That assignment does not compile",
-        "By ordinary assignment: the needed methods are already there"
+        "Only through an explicit runtime type assertion",
+        "Only by converting the value with reflect.Value.Convert",
+        "It cannot: such an assignment fails to compile in Go",
+        "By ordinary assignment, because the wider interface already guarantees all required methods"
       ],
       "correctIndex": 3
     },
     {
       "id": 2845,
       "type": "boolean",
-      "text": "Go marks an interface implementation with the implements keyword.",
+      "text": "In Go, a type declares that it implements an interface using the implements keyword.",
       "correct": false
     },
     {
       "id": 2846,
       "type": "boolean",
-      "text": "An uninitialized interface variable equals nil.",
+      "text": "An uninitialized variable of an interface type has the zero value nil.",
       "correct": true
     },
     {
       "id": 2847,
       "type": "boolean",
-      "text": "var _ I = T{} checks at compile time that T implements I.",
+      "text": "The declaration var _ I = T{} verifies at compile time that type T implements interface I.",
       "correct": true
     },
     {
       "id": 2848,
       "type": "boolean",
-      "text": "An interface that holds the int 0 equals nil.",
+      "text": "An interface value holding the concrete int value 0 compares equal to nil.",
       "correct": false
     },
     {
       "id": 2849,
       "type": "boolean",
-      "text": "== of two interfaces with different dynamic types always panics.",
+      "text": "Comparing two interface values with == always panics if they have different dynamic types.",
       "correct": false
     },
     {
@@ -347,62 +347,62 @@
     {
       "id": 2851,
       "type": "boolean",
-      "text": "A copy of an interface variable sees later assignments to the original.",
+      "text": "A copy of an interface variable automatically reflects subsequent reassignments to the original variable.",
       "correct": false
     },
     {
       "id": 2852,
       "type": "boolean",
-      "text": "A switch on an interface value compares the cases with the dynamic value.",
+      "text": "An ordinary switch on an interface value compares each case expression against the interface's dynamic value.",
       "correct": true
     },
     {
       "id": 2853,
       "type": "recall",
-      "text": "Which Go keyword declares that a type implements an interface?",
-      "answer": "None. Implementation is implicit."
+      "text": "Which Go keyword is used to declare that a type implements an interface?",
+      "answer": "None; interface implementation in Go is implicit."
     },
     {
       "id": 2854,
       "type": "recall",
-      "text": "What two parts make up an interface value?",
+      "text": "What two components make up an interface value at runtime?",
       "answer": "A dynamic type and a dynamic value."
     },
     {
       "id": 2855,
       "type": "recall",
-      "text": "What does x.(T) do when the dynamic type is not T and ok is not used?",
-      "answer": "It panics."
+      "text": "What happens when evaluating x.(T) without the comma-ok form if x's dynamic type is not T?",
+      "answer": "It triggers a runtime panic."
     },
     {
       "id": 2856,
       "type": "recall",
-      "text": "What does ok mean in v, ok := x.(T)?",
-      "answer": "That the dynamic type is T."
+      "text": "What does the boolean ok indicate in v, ok := x.(T)?",
+      "answer": "Whether the interface holds a non-nil value whose dynamic type satisfies T."
     },
     {
       "id": 2857,
       "type": "recall",
-      "text": "What type does the name any stand for?",
-      "answer": "interface{}."
+      "text": "What type is the predeclared identifier any an alias for?",
+      "answer": "interface{} (the empty interface)."
     },
     {
       "id": 2858,
       "type": "recall",
-      "text": "What happens when you call a method on a nil interface?",
-      "answer": "A panic."
+      "text": "What happens if you call a method on a nil interface value?",
+      "answer": "A runtime panic occurs."
     },
     {
       "id": 2859,
       "type": "recall",
-      "text": "What does embedding a struct add to the outer type method set?",
-      "answer": "The promoted methods of the embedded type."
+      "text": "What does embedding a struct add to the outer struct's method set?",
+      "answer": "The promoted methods of the embedded struct."
     },
     {
       "id": 2860,
       "type": "recall",
-      "text": "What can one slice of an interface type store?",
-      "answer": "Different concrete types that have the required methods."
+      "text": "What kinds of values can be stored together in a single slice of an interface type []I?",
+      "answer": "Values of different concrete types, as long as each implements interface I."
     }
   ]
 }

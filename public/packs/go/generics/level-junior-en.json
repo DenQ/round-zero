@@ -215,194 +215,194 @@
     {
       "id": 3057,
       "type": "text",
-      "text": "Where does T come from in id(4) when it is not written in brackets?",
+      "text": "When calling a generic function id(4) without type arguments in brackets, how does Go determine T?",
       "options": [
-        "It is inferred from the argument",
-        "It is always int",
-        "From the caller’s result type",
-        "From the any constraint"
+        "The compiler infers T automatically from the call's argument",
+        "The compiler defaults every omitted type parameter to int",
+        "The compiler infers T exclusively from the caller's return type",
+        "The compiler substitutes the constraint any whenever brackets are omitted"
       ],
       "correctIndex": 0
     },
     {
       "id": 3058,
       "type": "text",
-      "text": "Why does zero[int]() need brackets?",
+      "text": "Why does calling func zero[T any]() T require explicit type arguments like zero[int]()?",
       "options": [
-        "Otherwise T becomes any",
-        "There is no argument to infer T from",
-        "int does not satisfy any",
-        "That calls a method of the type"
+        "Because omitting brackets causes the compiler to instantiate T as any",
+        "Because there are no function arguments from which the compiler can infer T",
+        "Because int does not implicitly satisfy the any constraint without brackets",
+        "Because square brackets are required whenever invoking a method on a type"
       ],
       "correctIndex": 1
     },
     {
       "id": 3059,
       "type": "text",
-      "text": "What does the comparable constraint allow?",
+      "text": "Which operations does the predeclared comparable type constraint enable on values of type T?",
       "options": [
-        "Addition with +",
-        "Calling any method",
-        "Comparison with == and !=",
-        "Indexing"
+        "Arithmetic addition and string concatenation using the + operator",
+        "Invoking any exported method defined on the concrete type",
+        "Equality and inequality comparisons using == and !=",
+        "Element indexing with s[i] and slicing with s[a:b]"
       ],
       "correctIndex": 2
     },
     {
       "id": 3060,
       "type": "text",
-      "text": "How does the constraint ~int differ from int?",
+      "text": "How does the type constraint ~int differ from the constraint int?",
       "options": [
-        "~int rejects int itself",
-        "~int is only int64",
-        "There is no difference",
-        "~int accepts types whose underlying type is int"
+        "~int accepts only defined types and rejects the predeclared type int itself",
+        "~int is a shorthand alias that restricts the type parameter strictly to int64",
+        "There is no difference: ~ is optional syntax ignored by the Go compiler",
+        "~int accepts both int and any defined type whose underlying type is int"
       ],
       "correctIndex": 3
     },
     {
       "id": 3061,
       "type": "text",
-      "text": "Can you declare a method on a generic type Box[T]?",
+      "text": "Can you declare methods on a generic type such as type Box[T any] struct?",
       "options": [
-        "Yes. The method uses the same type parameters as Box",
-        "No. Methods cannot see T",
-        "Only when T is comparable",
-        "Only in another package"
+        "Yes: methods on Box[T] declare the receiver with the type's type parameters",
+        "No: methods in Go cannot reference a receiver type's type parameters",
+        "Only when the type parameter T is constrained by comparable",
+        "Only when the methods are declared in a separate package from Box"
       ],
       "correctIndex": 0
     },
     {
       "id": 3062,
       "type": "text",
-      "text": "Why must the key of a generic map be comparable?",
+      "text": "Why must the key type parameter K of a generic map[K]V be constrained by comparable?",
       "options": [
-        "Otherwise len is illegal",
-        "Map keys are compared",
-        "Otherwise make is illegal",
-        "comparable is only for the values"
+        "Because len(m) cannot be called on a map unless K is comparable",
+        "Because map lookups and inserts require comparing keys with ==",
+        "Because make(map[K]V) rejects any key type without comparable, even for structs",
+        "Because comparable is required on map values, not on map keys"
       ],
       "correctIndex": 1
     },
     {
       "id": 3063,
       "type": "text",
-      "text": "What is a generic function before a type is substituted?",
+      "text": "What can you do with an uninstantiated generic function value before supplying its type arguments?",
       "options": [
-        "An ordinary func value",
-        "An interface",
-        "It cannot be stored in a variable without instantiation",
-        "nil"
+        "Store it directly in an ordinary variable of type any without instantiation",
+        "Treat it as an interface value and pass it to functions expecting any",
+        "Nothing as a standalone value: it must be instantiated before being stored in a variable",
+        "Compare it against nil, since an uninstantiated generic function evaluates to nil"
       ],
       "correctIndex": 2
     },
     {
       "id": 3064,
       "type": "text",
-      "text": "What constraint do you need to add two values of type T?",
+      "text": "What kind of constraint is required to add two values of type parameter T using the + operator?",
       "options": [
-        "any",
-        "comparable",
-        "An interface with an Add method",
-        "A type set for which + is defined, such as int | int64"
+        "The predeclared any constraint, which allows all built-in operators",
+        "The predeclared comparable constraint, which covers numeric types",
+        "Any interface declaring an Add(T) T method",
+        "A constraint whose type set consists only of types supporting +, such as ~int | ~int64"
       ],
       "correctIndex": 3
     },
     {
       "id": 3065,
       "type": "boolean",
-      "text": "A type parameter can be inferred from an argument.",
+      "text": "A generic function's type parameter can be inferred by the compiler from its call arguments.",
       "correct": true
     },
     {
       "id": 3066,
       "type": "boolean",
-      "text": "The any constraint allows the + operator.",
+      "text": "Constraining a type parameter with any allows using the + operator on values of that type.",
       "correct": false
     },
     {
       "id": 3067,
       "type": "boolean",
-      "text": "comparable allows ==.",
+      "text": "The comparable constraint permits comparing values of type T with == and !=.",
       "correct": true
     },
     {
       "id": 3068,
       "type": "boolean",
-      "text": "The constraint int accepts type ID int.",
+      "text": "The exact type constraint int (without ~) accepts a defined type declared as type ID int.",
       "correct": false
     },
     {
       "id": 3069,
       "type": "boolean",
-      "text": "A generic type can have a method.",
+      "text": "A generic type such as Box[T] can have methods declared on it.",
       "correct": true
     },
     {
       "id": 3070,
       "type": "boolean",
-      "text": "A generic function can be stored in a variable without instantiating it.",
+      "text": "A generic function can be assigned directly to a variable without instantiating its type parameters.",
       "correct": false
     },
     {
       "id": 3071,
       "type": "boolean",
-      "text": "len of a slice whose element is T needs no constraint on T.",
+      "text": "Calling len on a slice []T requires no special constraint on T beyond any.",
       "correct": true
     },
     {
       "id": 3072,
       "type": "boolean",
-      "text": "A function can have only one type parameter.",
+      "text": "A generic function in Go is limited to at most one type parameter.",
       "correct": false
     },
     {
       "id": 3073,
       "type": "recall",
-      "text": "Where is T inferred in the call id(4)?",
-      "answer": "From the argument."
+      "text": "Where does the compiler infer T from in the call id(4)?",
+      "answer": "From the argument 4 (inferred as int)."
     },
     {
       "id": 3074,
       "type": "recall",
-      "text": "How do you call a generic function when there are no arguments?",
-      "answer": "Instantiate it in brackets: zero[int]()."
+      "text": "How do you invoke a generic function such as zero[T any]() T that takes no parameters?",
+      "answer": "By supplying the type argument explicitly in square brackets, e.g. zero[int]()."
     },
     {
       "id": 3075,
       "type": "recall",
-      "text": "What does comparable allow?",
+      "text": "Which operators does the predeclared comparable constraint allow?",
       "answer": "== and !=."
     },
     {
       "id": 3076,
       "type": "recall",
-      "text": "Which types does ~int accept?",
-      "answer": "Types whose underlying type is int, including int."
+      "text": "Which types satisfy the approximation constraint ~int?",
+      "answer": "int itself and any defined type whose underlying type is int."
     },
     {
       "id": 3077,
       "type": "recall",
-      "text": "Can you write a method for Box[T]?",
-      "answer": "Yes, with the same type parameter."
+      "text": "Can you define methods on a generic type Box[T]?",
+      "answer": "Yes, using the receiver's type parameters in the method's receiver declaration."
     },
     {
       "id": 3078,
       "type": "recall",
-      "text": "Why is a generic map key comparable?",
-      "answer": "Map keys are compared."
+      "text": "Why must the key type parameter of a generic map be comparable?",
+      "answer": "Because map keys must support equality comparison (==)."
     },
     {
       "id": 3079,
       "type": "recall",
-      "text": "Can you store a generic function in a variable without instantiation?",
-      "answer": "No."
+      "text": "Can you store a generic function in a variable without instantiating its type parameters?",
+      "answer": "No; generic functions must be instantiated before they can be used as values."
     },
     {
       "id": 3080,
       "type": "recall",
-      "text": "What do you need in order to add values of T?",
-      "answer": "A constraint made of types that support +."
+      "text": "What constraint is needed to use the + operator on values of a type parameter T?",
+      "answer": "A constraint whose type set includes only types that support + (e.g. numeric or string types)."
     }
   ]
 }
