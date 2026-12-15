@@ -527,204 +527,204 @@
     {
       "id": 2521,
       "type": "text",
-      "text": "What is the bridge between *T and another *U?",
+      "text": "Which type in Go serves as the intermediate bridge for converting a pointer *T into a pointer of another type *U?",
       "options": [
-        "A parenthesized cast (*U)(p)",
-        "unsafe.Pointer",
-        "uintptr by itself",
-        "reflect.Type"
+        "A direct parenthesized conversion (*U)(p) without any intermediate type",
+        "unsafe.Pointer — the special pointer type that permits conversions between arbitrary pointer types",
+        "uintptr by itself without going through unsafe.Pointer",
+        "reflect.Type passed into a type conversion expression"
       ],
       "correctIndex": 1
     },
     {
       "id": 2522,
       "type": "text",
-      "text": "Why does uintptr not keep an object alive for GC?",
+      "text": "Why does a uintptr value not keep an object alive for the garbage collector (GC)?",
       "options": [
-        "GC ignores every unexported field",
-        "uintptr always points into the stack",
-        "It is an integer, not a pointer: the collector does not scan it",
-        "unsafe forbids storing uintptr"
+        "Because GC ignores all unexported fields and local variables",
+        "Because uintptr can only hold stack addresses and never heap addresses",
+        "Because uintptr is just an integer, not a pointer: the garbage collector does not scan it as a reference",
+        "Because package unsafe forbids storing a uintptr across more than one function call"
       ],
       "correctIndex": 2
     },
     {
       "id": 2523,
       "type": "text",
-      "text": "When is converting uintptr back to unsafe.Pointer defined?",
+      "text": "When is converting a uintptr back into an unsafe.Pointer valid under package unsafe's rules?",
       "options": [
-        "Always; uintptr lasts forever",
-        "Only in init",
-        "Only for stack pointers",
-        "Immediately in the same expression, without parking a bare address across a call that may let GC move the object"
+        "Always: once obtained, a uintptr remains valid for the lifetime of the program",
+        "Only when the conversion is performed inside an init() function",
+        "Only for addresses obtained from variables on a goroutine's stack",
+        "When the offset calculation and conversion back to unsafe.Pointer happen in a single expression without storing a bare uintptr in a variable"
       ],
       "correctIndex": 3
     },
     {
       "id": 2524,
       "type": "text",
-      "text": "Why would a function take **T?",
+      "text": "Why might a function accept a **T parameter (pointer to a pointer)?",
       "options": [
-        "To replace the caller’s pointer, not the object behind it",
-        "Dereferencing is faster that way",
-        "Otherwise you cannot change T’s fields",
-        "GC requires **T"
+        "To replace or redirect the caller's pointer variable itself, not just mutate the object behind it",
+        "To make struct dereferencing twice as fast through double indirection",
+        "Because a plain *T cannot modify unexported fields of struct T",
+        "Because the garbage collector requires **T to free heap-allocated objects"
       ],
       "correctIndex": 0
     },
     {
       "id": 2525,
       "type": "text",
-      "text": "Why can you not compare a struct with a []byte field, but you can compare two *S?",
+      "text": "Why can you not compare a struct S containing a []byte field with ==, yet you can compare two *S pointers?",
       "options": [
-        "Pointers are also incomparable",
-        "Pointers compare addresses, not contents; a slice field makes T incomparable",
-        "A slice compares by length",
-        "GC forbids == on structs"
+        "Pointers *S are also incomparable with ==; such code fails to compile",
+        "Pointers compare addresses rather than contents; the slice field makes only the value S incomparable",
+        "When comparing *S, the slice inside the struct is automatically compared by length",
+        "Go forbids == on all struct values, allowing it only on pointer types"
       ],
       "correctIndex": 1
     },
     {
       "id": 2526,
       "type": "text",
-      "text": "What does i == j compare when both any values hold *T?",
+      "text": "What does i == j compare when both any interface variables hold *T pointers?",
       "options": [
-        "Deep equality of the structs",
-        "Only types; addresses are ignored",
-        "The dynamic type and pointer identity",
-        "A hash of the contents"
+        "It performs a deep equality check of all fields of the pointed-to structs",
+        "It compares only the dynamic types and ignores the pointer addresses",
+        "It compares the dynamic type and the identity (addresses) of the stored pointers",
+        "It compares a runtime-computed hash of both objects' contents"
       ],
       "correctIndex": 2
     },
     {
       "id": 2527,
       "type": "text",
-      "text": "Why is reflect.ValueOf(x).CanSet() false, while ValueOf(&x).Elem() is often true?",
+      "text": "Why does reflect.ValueOf(x).CanSet() return false while reflect.ValueOf(&x).Elem().CanSet() returns true?",
       "options": [
-        "reflect cannot change int",
-        "CanSet requires unsafe",
-        "Elem always panics on a pointer",
-        "ValueOf(x) is a copy; a pointer’s Elem refers to the original variable"
+        "Because package reflect cannot modify basic types like int",
+        "Because CanSet() returns true only when unsafe.Pointer is used",
+        "Because calling Elem() on a pointer removes write protection from all copies",
+        "Because ValueOf(x) holds a non-addressable copy of x, whereas Elem() of a pointer refers to the original variable"
       ],
       "correctIndex": 3
     },
     {
       "id": 2528,
       "type": "text",
-      "text": "What does the method value t.add bind when add has a pointer receiver?",
+      "text": "What does the method value t.add capture when add is declared with a pointer receiver *T?",
       "options": [
-        "A pointer to t; later writes to t are visible",
-        "A copy of t at creation time",
-        "Nothing: it is only the method name",
-        "An interface holding a typed nil"
+        "A pointer to variable t, so later mutations to t's fields are visible when calling it",
+        "A full copy of t's value at the moment the method value is created",
+        "Nothing: a method value stores only the method name and still requires a receiver on each call",
+        "An interface value holding a typed nil (*T)(nil)"
       ],
       "correctIndex": 0
     },
     {
       "id": 2529,
       "type": "text",
-      "text": "What does the method value t.get bind when get has a value receiver?",
+      "text": "What does the method value t.get capture when get is declared with a value receiver T?",
       "options": [
-        "A pointer to t",
-        "A copy of t at creation time",
-        "Always the current t",
-        "nil until you call it"
+        "A pointer to variable t so it always reads the latest state",
+        "A copy of t's value at the moment the method value is created, so later mutations to t are not visible",
+        "A reference to the stack frame of the function where t is declared",
+        "nil until the returned function is invoked for the first time"
       ],
       "correctIndex": 1
     },
     {
       "id": 2530,
       "type": "text",
-      "text": "What does atomic.Pointer[T] add over a plain *T?",
+      "text": "What does atomic.Pointer[T] provide compared to a plain *T?",
       "options": [
-        "A ban on nil",
-        "A deep copy of T",
-        "Atomic Store/Load/CAS without a race on the pointer itself",
-        "Pointer arithmetic"
+        "A compile-time guarantee that the pointer can never be nil",
+        "Automatic deep copying of the T object on every read",
+        "Atomic Load, Store, Swap, and CompareAndSwap operations without data races on the pointer itself",
+        "Safe pointer arithmetic without importing package unsafe"
       ],
       "correctIndex": 2
     },
     {
       "id": 2531,
       "type": "text",
-      "text": "Why does the promoted field o.n panic when Outer embeds a nil *Inner?",
+      "text": "Why does accessing the promoted field o.n panic when struct Outer embeds a nil *Inner?",
       "options": [
-        "Embedding pointers is forbidden",
-        "n is unexported",
-        "Outer is incomparable",
-        "It dereferences the nil Inner pointer"
+        "Because embedding pointer types inside structs is forbidden by the Go specification",
+        "Because an unexported field n cannot be promoted through embedding",
+        "Because struct Outer becomes incomparable when it embeds a pointer",
+        "Because accessing o.n implicitly dereferences the embedded nil pointer o.Inner"
       ],
       "correctIndex": 3
     },
     {
       "id": 2532,
       "type": "text",
-      "text": "Does Go have dangling pointers to a finished stack frame?",
+      "text": "Can safe Go produce dangling pointers to a popped stack frame (as in C)?",
       "options": [
-        "No: escape analysis moves the variable to the heap",
-        "Yes, as in C",
-        "Yes if you return &x from a goroutine",
-        "Only for unsafe.Pointer"
+        "No: escape analysis allocates the variable on the heap whenever a pointer outlives the function",
+        "Yes, just like in C, returning &x from a function causes undefined behavior",
+        "Yes, but only if you send &x out of a goroutine over a channel",
+        "Yes, for any struct larger than 64 bytes"
       ],
       "correctIndex": 0
     },
     {
       "id": 2533,
       "type": "text",
-      "text": "What happens on i.(*T) when i holds a typed nil *T?",
+      "text": "What does the type assertion p, ok := i.(*T) return when interface i holds a typed nil (*T)(nil)?",
       "options": [
-        "A panic",
-        "ok is true, the value is a nil *T",
-        "ok is false",
-        "ok is true and an empty interface"
+        "It panics at runtime even when using the two-value comma-ok form",
+        "ok == true and p == nil of type *T, because the dynamic type matches",
+        "ok == false and p == nil, because the underlying pointer is nil",
+        "ok == true and an empty interface any instead of *T"
       ],
       "correctIndex": 1
     },
     {
       "id": 2534,
       "type": "text",
-      "text": "Why are two any values holding (*int)(nil) and (*string)(nil) unequal?",
+      "text": "Why are two any interface variables holding (*int)(nil) and (*string)(nil) not equal (a == b is false)?",
       "options": [
-        "nil is never equal to nil",
-        "any does not compare pointers",
-        "Different dynamic types",
-        "Strings are incomparable"
+        "Because nil is never equal to another nil in Go",
+        "Because == on any cannot compare pointer values at all",
+        "Because their dynamic types (*int and *string) differ, and interface equality requires matching types",
+        "Because *string is an incomparable type"
       ],
       "correctIndex": 2
     },
     {
       "id": 2535,
       "type": "text",
-      "text": "What does assigning a T (not *T) to an interface copy?",
+      "text": "What happens when you assign a value T (rather than a pointer *T) to an interface variable?",
       "options": [
-        "A pointer to the original variable",
-        "Nothing; the interface refers to the stack",
-        "Only the method set",
-        "A copy of T into the interface; later mutations touch only that copy"
+        "A pointer to the original variable is stored in the interface, so mutations to it are visible",
+        "Nothing is copied: the interface keeps a direct reference to the stack variable",
+        "Only the method set table is copied into the interface without the struct data",
+        "A copy of T is stored inside the interface, so later changes to the original variable do not affect it"
       ],
       "correctIndex": 3
     },
     {
       "id": 2536,
       "type": "text",
-      "text": "Why convert uintptr back to unsafe.Pointer in the same Offsetof expression?",
+      "text": "Why must pointer arithmetic with unsafe.Offsetof convert uintptr back to unsafe.Pointer within the same expression?",
       "options": [
-        "So the address does not live as an integer across GC safe points",
-        "Otherwise Offsetof returns *T",
-        "Escape analysis requires it",
-        "uintptr cannot be added to Offsetof"
+        "So the address is not kept as a plain integer across GC safe points or stack moves",
+        "Otherwise unsafe.Offsetof returns a *T pointer instead of an offset",
+        "Because escape analysis requires it to keep the struct on the stack",
+        "Because the compiler forbids adding a uintptr and unsafe.Offsetof on a separate line"
       ],
       "correctIndex": 0
     },
     {
       "id": 2537,
       "type": "text",
-      "text": "Can you compare two *S values when S has an incomparable field?",
+      "text": "Can you compare two *S pointers with == when struct S contains an incomparable field (such as a map or slice)?",
       "options": [
-        "No: *S is also incomparable",
-        "Yes: you compare addresses, not S",
-        "Only if neither is nil",
-        "Only through reflect.DeepEqual"
+        "No: if type S is incomparable, then *S is incomparable as well",
+        "Yes: == on pointers compares memory addresses rather than the contents of S",
+        "Yes, but only if neither pointer is nil",
+        "No: comparing pointers to such structs requires reflect.DeepEqual"
       ],
       "correctIndex": 1
     },
@@ -733,276 +733,276 @@
       "type": "text",
       "text": "What does reflect.New(t) do?",
       "options": [
-        "Returns a nil pointer of type t",
-        "Copies t",
-        "Allocates a zero value and returns a Value of a pointer to it",
-        "Panics if t is not a struct"
+        "Returns a reflect.Value holding a typed nil pointer to type t",
+        "Creates a deep copy of reflect.Type metadata without allocating a value",
+        "Allocates a zero value of type t and returns a reflect.Value representing a pointer to it",
+        "Panics if the given reflect.Type does not describe a struct"
       ],
       "correctIndex": 2
     },
     {
       "id": 2539,
       "type": "text",
-      "text": "What does swap(a, b **int) change?",
+      "text": "What does a function swap(a, b **int) performing *a, *b = *b, *a actually change?",
       "options": [
-        "The int values",
-        "The pointer types",
-        "Only the first argument",
-        "Which pointer variables point where, not the int values"
+        "It swaps the underlying int values in memory",
+        "It swaps the dynamic types of the pointers without changing their addresses",
+        "It updates only the first argument while leaving the second unchanged",
+        "It swaps the addresses stored in the caller's pointer variables without modifying the int values"
       ],
       "correctIndex": 3
     },
     {
       "id": 2540,
       "type": "text",
-      "text": "Why does (*int)(unsafe.Pointer(&a)) work for type A int?",
+      "text": "Why does (*int)(unsafe.Pointer(&a)) work properly for a variable a of type A int?",
       "options": [
-        "Same layout; unsafe.Pointer strips the type",
-        "A and int are the same type to the compiler",
-        "Any named types are interchangeable",
-        "GC converts A to int by itself"
+        "Types A and int share the exact same memory layout, and unsafe.Pointer bypasses pointer type checking",
+        "To the Go compiler, the named type A and built-in int are identical types",
+        "All named types in Go have the same size and are interchangeable through pointers",
+        "The garbage collector automatically converts A values to int when accessed via a pointer"
       ],
       "correctIndex": 0
     },
     {
       "id": 2541,
       "type": "boolean",
-      "text": "uintptr is a pointer as far as the garbage collector is concerned.",
+      "text": "Go's garbage collector treats a uintptr value as a valid pointer and keeps the referenced object alive.",
       "correct": false
     },
     {
       "id": 2542,
       "type": "boolean",
-      "text": "A *T can be turned into a *U of another type through unsafe.Pointer.",
+      "text": "A pointer *T can be converted into a pointer of another type *U via an intermediate unsafe.Pointer.",
       "correct": true
     },
     {
       "id": 2543,
       "type": "boolean",
-      "text": "A function with **T can replace the caller’s pointer.",
+      "text": "A function with a **T parameter can redirect the caller's pointer variable to a different address.",
       "correct": true
     },
     {
       "id": 2544,
       "type": "boolean",
-      "text": "Two *S values are comparable even if S is incomparable because of a slice.",
+      "text": "Two *S pointers can be compared with == even if struct S itself is incomparable due to a slice field.",
       "correct": true
     },
     {
       "id": 2545,
       "type": "boolean",
-      "text": "An any holding (*T)(nil) equals a nil interface.",
+      "text": "An any variable holding (*T)(nil) compares equal to a nil interface with ==.",
       "correct": false
     },
     {
       "id": 2546,
       "type": "boolean",
-      "text": "reflect.ValueOf(x) for a variable x is usually CanSet.",
+      "text": "For an ordinary variable x, calling reflect.ValueOf(x).CanSet() returns true.",
       "correct": false
     },
     {
       "id": 2547,
       "type": "boolean",
-      "text": "A method value with a pointer receiver sees later changes to the receiver.",
+      "text": "A method value with a pointer receiver *T observes later changes to the receiver's fields.",
       "correct": true
     },
     {
       "id": 2548,
       "type": "boolean",
-      "text": "A method value with a value receiver copies the receiver at creation time.",
+      "text": "A method value with a value receiver T copies the receiver at the time it is created.",
       "correct": true
     },
     {
       "id": 2549,
       "type": "boolean",
-      "text": "atomic.Pointer[T].Load on a zero value yields nil.",
+      "text": "Calling Load() on a zero-valued var ap atomic.Pointer[T] returns nil.",
       "correct": true
     },
     {
       "id": 2550,
       "type": "boolean",
-      "text": "Go lets you return &local and get a dangling pointer.",
+      "text": "Returning the address of a local variable (return &local) in Go produces a dangling pointer to a freed stack frame.",
       "correct": false
     },
     {
       "id": 2551,
       "type": "boolean",
-      "text": "A type assert to *T succeeds when the interface holds a typed nil *T.",
+      "text": "A type assertion to *T succeeds (ok == true) when the interface holds a typed nil (*T)(nil).",
       "correct": true
     },
     {
       "id": 2552,
       "type": "boolean",
-      "text": "Two any values with typed nils of different types are equal because both are nil.",
+      "text": "Two any variables holding typed nils of different types ((*int)(nil) and (*string)(nil)) are equal because both are nil.",
       "correct": false
     },
     {
       "id": 2553,
       "type": "boolean",
-      "text": "A T value in an interface is a copy, not a reference to the original variable.",
+      "text": "A T value (not *T) stored inside an interface is a copy rather than a reference to the original variable.",
       "correct": true
     },
     {
       "id": 2554,
       "type": "boolean",
-      "text": "Embedding a nil *Inner makes reading a promoted field a safe zero.",
+      "text": "When a struct embeds a nil *Inner pointer, reading a promoted field safely returns the zero value.",
       "correct": false
     },
     {
       "id": 2555,
       "type": "boolean",
-      "text": "Adding uintptr and Offsetof should stay in one expression that converts back to a pointer.",
+      "text": "Adding uintptr and unsafe.Offsetof must stay inside a single expression that converts the result back to unsafe.Pointer.",
       "correct": true
     },
     {
       "id": 2556,
       "type": "boolean",
-      "text": "A direct cast (*float64)(intPtr) without unsafe compiles.",
+      "text": "A direct conversion (*float64)(intPtr) without package unsafe compiles in Go.",
       "correct": false
     },
     {
       "id": 2557,
       "type": "boolean",
-      "text": "CompareAndSwap on atomic.Pointer compares addresses, not *T.",
+      "text": "CompareAndSwap on atomic.Pointer[T] compares pointer addresses rather than the pointed-to *T values.",
       "correct": true
     },
     {
       "id": 2558,
       "type": "boolean",
-      "text": "unsafe.Pointer can be converted to *T.",
+      "text": "An unsafe.Pointer value can be converted back into a typed pointer *T.",
       "correct": true
     },
     {
       "id": 2559,
       "type": "boolean",
-      "text": "An interface compares two *T values by deep field equality.",
+      "text": "When comparing two interfaces holding *T values, Go performs deep equality on all struct fields.",
       "correct": false
     },
     {
       "id": 2560,
       "type": "boolean",
-      "text": "reflect.New allocates a zero and yields a pointer to it.",
+      "text": "reflect.New(t) allocates a zero value of type t and returns a reflect.Value representing a pointer to it.",
       "correct": true
     },
     {
       "id": 2561,
       "type": "recall",
-      "text": "Which type bridges different *T and *U?",
+      "text": "Which type serves as the intermediate bridge between two different pointer types *T and *U?",
       "answer": "unsafe.Pointer."
     },
     {
       "id": 2562,
       "type": "recall",
-      "text": "Why must you not park an address in uintptr?",
-      "answer": "GC does not treat uintptr as a pointer and may move the object."
+      "text": "Why must you not store an object's address in a uintptr variable across calls?",
+      "answer": "GC does not treat uintptr as a pointer and may collect the object or move the stack without updating it."
     },
     {
       "id": 2563,
       "type": "recall",
-      "text": "Why take **T?",
-      "answer": "To replace the caller’s pointer."
+      "text": "Why would a function take a **T parameter?",
+      "answer": "To modify (redirect) the caller's pointer variable itself."
     },
     {
       "id": 2564,
       "type": "recall",
-      "text": "What does == compare for two pointers to an incomparable type?",
-      "answer": "Addresses."
+      "text": "What does == compare for two pointers to an incomparable type (such as *S containing a slice)?",
+      "answer": "The memory addresses themselves, not the struct contents."
     },
     {
       "id": 2565,
       "type": "recall",
-      "text": "How do you mutate a variable through reflect?",
-      "answer": "ValueOf(&x).Elem() and Set; a ValueOf(x) copy is not settable."
+      "text": "How do you mutate a variable x through package reflect?",
+      "answer": "Obtain an addressable value via reflect.ValueOf(&x).Elem() and call Set (the copy from ValueOf(x) is not settable)."
     },
     {
       "id": 2566,
       "type": "recall",
-      "text": "What does a pointer-receiver method value capture?",
-      "answer": "A pointer to the receiver."
+      "text": "What does a method value (such as f := t.add) capture when the method has a pointer receiver *T?",
+      "answer": "A pointer to the receiver t."
     },
     {
       "id": 2567,
       "type": "recall",
-      "text": "What does a value-receiver method value capture?",
-      "answer": "A copy of the receiver."
+      "text": "What does a method value (such as f := t.get) capture when the method has a value receiver T?",
+      "answer": "A copy of the receiver t at creation time."
     },
     {
       "id": 2568,
       "type": "recall",
-      "text": "Are there dangling stack pointers in safe Go?",
-      "answer": "No: the variable moves to the heap."
+      "text": "Can dangling stack pointers occur in safe Go?",
+      "answer": "No: escape analysis moves such variables to the heap."
     },
     {
       "id": 2569,
       "type": "recall",
-      "text": "What does an interface holding (*T)(nil) equal?",
-      "answer": "Not nil: type *T is still there."
+      "text": "Is an interface holding (*T)(nil) equal to nil?",
+      "answer": "No: it is a typed nil because its dynamic type *T is set."
     },
     {
       "id": 2570,
       "type": "recall",
-      "text": "What does atomic.Pointer do?",
-      "answer": "Stores and swaps a *T atomically."
+      "text": "What is the generic type atomic.Pointer[T] used for?",
+      "answer": "Atomically reading, writing, and swapping (Load/Store/Swap/CAS) a *T pointer without data races."
     },
     {
       "id": 2571,
       "type": "recall",
-      "text": "What is copied when assigning T to an interface?",
-      "answer": "The T value."
+      "text": "What is copied when assigning a value T (not *T) to an interface variable?",
+      "answer": "The value T itself (a copy is stored inside the interface)."
     },
     {
       "id": 2572,
       "type": "recall",
-      "text": "Why does o.n panic with a nil embedded *Inner?",
-      "answer": "A nil dereference."
+      "text": "Why does accessing a promoted field o.n panic when an embedded *Inner pointer is nil?",
+      "answer": "Because it implicitly dereferences the nil pointer o.Inner."
     },
     {
       "id": 2573,
       "type": "recall",
-      "text": "How are two any values that hold *T compared?",
-      "answer": "By type and pointer identity."
+      "text": "How are two any variables holding *T pointers compared with ==?",
+      "answer": "By matching dynamic type and pointer identity (addresses)."
     },
     {
       "id": 2574,
       "type": "recall",
-      "text": "What does a type assert to *T return for a typed nil?",
-      "answer": "A nil *T and ok true."
+      "text": "What does p, ok := i.(*T) return when i holds a typed nil (*T)(nil)?",
+      "answer": "p == nil (of type *T) and ok == true."
     },
     {
       "id": 2575,
       "type": "recall",
-      "text": "What does swap(**T, **T) change?",
-      "answer": "Where the pointers point, not the objects."
+      "text": "What does swap(a, b **T) change when executing *a, *b = *b, *a?",
+      "answer": "Which addresses the caller's pointer variables point to, not the underlying objects."
     },
     {
       "id": 2576,
       "type": "recall",
-      "text": "What does reflect.New do?",
-      "answer": "new via reflect: a pointer to a zero."
+      "text": "What does reflect.New(t) do?",
+      "answer": "Allocates a zero value of type t and returns a reflect.Value representing a pointer to it (like new)."
     },
     {
       "id": 2577,
       "type": "recall",
-      "text": "What does pointer CompareAndSwap compare?",
-      "answer": "Addresses."
+      "text": "What does CompareAndSwap on atomic.Pointer[T] compare?",
+      "answer": "Pointer addresses (pointer identity), not the pointed-to values."
     },
     {
       "id": 2578,
       "type": "recall",
-      "text": "Is unsafe needed to turn *A into *int when type A int?",
-      "answer": "Yes: there is no direct conversion between distinct pointer types."
+      "text": "Can you directly convert *A to *B without unsafe for two distinct named types with different representations?",
+      "answer": "No: converting between incompatible pointer types in Go requires unsafe.Pointer."
     },
     {
       "id": 2579,
       "type": "recall",
-      "text": "What is a typed nil in an interface?",
-      "answer": "A (type, nil data) pair; the interface is not empty."
+      "text": "What is a typed nil inside a Go interface?",
+      "answer": "An interface whose dynamic type is set while its data pointer is nil; such an interface is not equal to nil."
     },
     {
       "id": 2580,
       "type": "recall",
-      "text": "Why can you not Set ValueOf(x)?",
-      "answer": "It is a copy, not an addressable slot of the original variable."
+      "text": "Why can you not call Set on reflect.ValueOf(x) (CanSet() == false)?",
+      "answer": "Because ValueOf(x) holds a non-addressable copy of x rather than a reference to the original variable."
     }
   ]
 }
