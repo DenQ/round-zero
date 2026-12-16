@@ -115,6 +115,21 @@ export const catalog = [
         labelKey: 'catalog.topics.errors',
         levels: PACK_LEVELS,
       },
+      {
+        slug: 'structs',
+        labelKey: 'catalog.topics.structs',
+        levels: PACK_LEVELS,
+      },
+      {
+        slug: 'sync',
+        labelKey: 'catalog.topics.sync',
+        levels: PACK_LEVELS,
+      },
+      {
+        slug: 'strings',
+        labelKey: 'catalog.topics.strings',
+        levels: PACK_LEVELS,
+      },
     ],
   },
   {

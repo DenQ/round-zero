@@ -1,0 +1,308 @@
+{
+  "stack": "go",
+  "topic": "sync",
+  "level": "junior",
+  "locale": "en",
+  "questions": [
+    {
+      "id": 4291,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc main() {\n\tvar mu sync.Mutex\n\tif mu.TryLock() {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n\tif mu.TryLock() {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n\tmu.Unlock()\n}\n",
+      "options": [
+        "1, 0",
+        "0, 1",
+        "1, 1",
+        "0, 0"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4292,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc main() {\n\tvar mu sync.Mutex\n\tmu.Lock()\n\tmu.Unlock()\n\tif mu.TryLock() {\n\t\tfmt.Println(1)\n\t\tmu.Unlock()\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4293,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc main() {\n\tn := 0\n\tvar once sync.Once\n\tonce.Do(func() { n = 4 })\n\tonce.Do(func() { n = 9 })\n\tfmt.Println(n)\n}\n",
+      "options": [
+        "9",
+        "0",
+        "4",
+        "1"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4294,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc main() {\n\tvar once sync.Once\n\tfunc() {\n\t\tdefer func() { recover() }()\n\t\tonce.Do(func() { panic(1) })\n\t}()\n\tn := 0\n\tonce.Do(func() { n = 1 })\n\tfmt.Println(n)\n}\n",
+      "options": [
+        "1",
+        "4",
+        "9",
+        "0"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4295,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc main() {\n\tvar wg sync.WaitGroup\n\twg.Wait()\n\tfmt.Println(1)\n}\n",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "3"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4296,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc main() {\n\tvar wg sync.WaitGroup\n\tn := 0\n\twg.Add(2)\n\tn++\n\twg.Done()\n\tn++\n\twg.Done()\n\twg.Wait()\n\tfmt.Println(n)\n}\n",
+      "options": [
+        "0",
+        "2",
+        "1",
+        "3"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4297,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc main() {\n\tdefer func() {\n\t\tif recover() != nil {\n\t\t\tfmt.Println(1)\n\t\t}\n\t}()\n\tvar wg sync.WaitGroup\n\twg.Add(-1)\n}\n",
+      "options": [
+        "0",
+        "2",
+        "1",
+        "3"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4298,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc main() {\n\tvar wg sync.WaitGroup\n\tfor i := 0; i < 2; i++ {\n\t\twg.Add(1)\n\t\twg.Done()\n\t\twg.Wait()\n\t}\n\tfmt.Println(1)\n}\n",
+      "options": [
+        "0",
+        "2",
+        "3",
+        "1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4299,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc main() {\n\tvar mu sync.RWMutex\n\tmu.RLock()\n\tif mu.TryLock() {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n\tmu.RUnlock()\n\tif mu.TryLock() {\n\t\tfmt.Println(1)\n\t\tmu.Unlock()\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "0, 1",
+        "1, 0",
+        "1, 1",
+        "0, 0"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4300,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc main() {\n\tvar mu sync.RWMutex\n\tmu.Lock()\n\tif mu.TryRLock() {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n\tmu.Unlock()\n}\n",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "3"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4301,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc lock(mu sync.Mutex) {\n\tmu.Lock()\n\tmu.Unlock()\n}\n\nfunc main() {\n\tvar mu sync.Mutex\n\tlock(mu)\n\tif mu.TryLock() {\n\t\tfmt.Println(1)\n\t\tmu.Unlock()\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "0",
+        "2",
+        "1",
+        "3"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4302,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc main() {\n\tvar mu sync.RWMutex\n\tmu.RLock()\n\tmu.RLock()\n\tmu.RUnlock()\n\tif mu.TryLock() {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n\tmu.RUnlock()\n\tif mu.TryLock() {\n\t\tfmt.Println(1)\n\t\tmu.Unlock()\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "1, 1",
+        "1, 0",
+        "0, 0",
+        "0, 1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4303,
+      "type": "text",
+      "text": "What does WaitGroup.Done do to the counter?",
+      "options": [
+        "It calls Add(-1)",
+        "It sets the counter to zero",
+        "It waits until the counter is zero",
+        "It adds one"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4304,
+      "type": "text",
+      "text": "What does Unlock do to a Mutex that is not locked?",
+      "options": [
+        "It returns and leaves the mutex unlocked",
+        "It crashes the process. recover does not catch it",
+        "It returns an error",
+        "It locks the mutex"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4305,
+      "type": "text",
+      "text": "What is the zero value of a Mutex?",
+      "options": [
+        "A locked mutex",
+        "nil",
+        "An unlocked mutex, ready for Lock",
+        "A mutex that panics on Lock"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4306,
+      "type": "text",
+      "text": "What does a copy of a Mutex share with the original?",
+      "options": [
+        "The same lock",
+        "The waiter queue only",
+        "Nothing. The copy has its own lock state",
+        "The lock, until the first Unlock"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4307,
+      "type": "text",
+      "text": "What does a later Once.Do call do?",
+      "options": [
+        "It returns without calling the function, even if that function is a different value",
+        "It runs the new function",
+        "It runs the function again if the first one returned",
+        "It panics"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4308,
+      "type": "text",
+      "text": "What does a second Lock do when the same goroutine already holds that Mutex?",
+      "options": [
+        "It returns immediately",
+        "It does not return. The goroutine waits for a lock it holds itself",
+        "It returns an error",
+        "It unlocks the mutex"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4309,
+      "type": "boolean",
+      "text": "The zero value of sync.Once is ready for Do.",
+      "correct": true
+    },
+    {
+      "id": 4310,
+      "type": "boolean",
+      "text": "WaitGroup.Add(-1) crashes the process, and recover cannot see it.",
+      "correct": false
+    },
+    {
+      "id": 4311,
+      "type": "boolean",
+      "text": "RWMutex.Lock returns an error if the same goroutine already holds RLock.",
+      "correct": false
+    },
+    {
+      "id": 4312,
+      "type": "boolean",
+      "text": "Two RLock calls need two RUnlock calls.",
+      "correct": true
+    },
+    {
+      "id": 4313,
+      "type": "boolean",
+      "text": "TryLock waits until the mutex is free.",
+      "correct": false
+    },
+    {
+      "id": 4314,
+      "type": "boolean",
+      "text": "A WaitGroup may be reused after Wait has returned.",
+      "correct": true
+    },
+    {
+      "id": 4315,
+      "type": "recall",
+      "text": "What does WaitGroup.Wait wait for?",
+      "answer": "The counter to reach zero."
+    },
+    {
+      "id": 4316,
+      "type": "recall",
+      "text": "What does TryLock return when the mutex is already held?",
+      "answer": "false, and it does not take the lock."
+    },
+    {
+      "id": 4317,
+      "type": "recall",
+      "text": "What stays true after Once.Do panics?",
+      "answer": "The panic reaches the caller, and that Once does not run a function again."
+    },
+    {
+      "id": 4318,
+      "type": "recall",
+      "text": "What must follow a TryLock that returned true?",
+      "answer": "Unlock of the same mutex."
+    },
+    {
+      "id": 4319,
+      "type": "recall",
+      "text": "What does TryRLock return while the write lock is held?",
+      "answer": "false."
+    },
+    {
+      "id": 4320,
+      "type": "recall",
+      "text": "Which Mutex methods does sync.Locker include?",
+      "answer": "Lock and Unlock. TryLock is not part of Locker."
+    }
+  ]
+}

@@ -1,0 +1,308 @@
+{
+  "stack": "go",
+  "topic": "structs",
+  "level": "senior",
+  "locale": "ru",
+  "questions": [
+    {
+      "id": 4261,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype a struct{ N int }\ntype b struct{ a }\ntype c struct {\n\tb\n\ta\n}\n\nfunc main() {\n\tv := c{b: b{a: a{N: 1}}, a: a{N: 2}}\n\tfmt.Println(v.N)\n\tfmt.Println(v.b.N)\n}\n",
+      "options": [
+        "2, 1",
+        "1, 2",
+        "2, 2",
+        "1, 1"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4262,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype a struct{}\ntype b struct{ a }\ntype c struct{ b }\n\nfunc (a) who() int { return 1 }\nfunc (b) who() int { return 2 }\n\nfunc main() {\n\tvar v c\n\tfmt.Println(v.who())\n\tfmt.Println(v.b.a.who())\n}\n",
+      "options": [
+        "1, 2",
+        "2, 1",
+        "2, 2",
+        "1, 1"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4263,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype box struct {\n\tN int\n\t_ int\n}\n\nfunc main() {\n\tif (box{1, 2} == box{1, 9}) {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "0",
+        "2",
+        "1",
+        "9"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4264,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype a struct{ N int }\ntype b struct{ N int }\n\nfunc main() {\n\tfmt.Println(b(a{N: 4}).N)\n}\n",
+      "options": [
+        "0",
+        "1",
+        "3",
+        "4"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4265,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype tagged struct {\n\tN int `json:\"n\"`\n}\ntype plain struct{ N int }\n\nfunc main() {\n\tfmt.Println(plain(tagged{N: 3}).N)\n}\n",
+      "options": [
+        "3",
+        "0",
+        "1",
+        "4"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4266,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype box struct{ V any }\n\nfunc main() {\n\tdefer func() {\n\t\tif recover() != nil {\n\t\t\tfmt.Println(1)\n\t\t}\n\t}()\n\tfmt.Println(box{V: []int{1}} == box{V: []int{1}})\n}\n",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4267,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype box struct{ V any }\n\nfunc main() {\n\tif (box{V: 1} == box{V: 1}) {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n\tif (box{V: 1} == box{V: 2}) {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "0, 1",
+        "1, 1",
+        "1, 0",
+        "0, 0"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4268,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype box struct{ N int }\ntype outer struct{ *box }\n\nfunc (b *box) ptr() int {\n\tif b == nil {\n\t\treturn 7\n\t}\n\treturn b.N\n}\n\nfunc main() {\n\tvar o outer\n\tfmt.Println(o.ptr())\n}\n",
+      "options": [
+        "0",
+        "1",
+        "8",
+        "7"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4269,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype box struct{ N int }\ntype outer struct{ *box }\n\nfunc (b box) val() int { return b.N }\n\nfunc main() {\n\tdefer func() {\n\t\tif recover() != nil {\n\t\t\tfmt.Println(1)\n\t\t}\n\t}()\n\tvar o outer\n\tfmt.Println(o.val())\n}\n",
+      "options": [
+        "1",
+        "0",
+        "7",
+        "2"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4270,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype box struct{ N int }\ntype outer struct{ box }\n\nfunc (b box) val() int { return b.N }\n\nfunc main() {\n\tfmt.Println(outer{box: box{N: 5}}.val())\n}\n",
+      "options": [
+        "0",
+        "5",
+        "1",
+        "8"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4271,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype node struct {\n\tN    int\n\tNext *node\n}\n\nfunc main() {\n\ttail := node{N: 2}\n\thead := node{N: 1, Next: &tail}\n\tfmt.Println(head.N)\n\tfmt.Println(head.Next.N)\n}\n",
+      "options": [
+        "2, 1",
+        "0, 2",
+        "1, 2",
+        "1, 0"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4272,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype box struct{ V any }\n\nfunc main() {\n\tvar a, b box\n\tif a == b {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "0",
+        "2",
+        "7",
+        "1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4273,
+      "type": "text",
+      "text": "Когда продвинутый селектор неоднозначен?",
+      "options": [
+        "Два имени пришли с одной глубины, и более близкого объявления нет",
+        "Встроенное поле неэкспортируемое",
+        "У внешней структуры нет методов",
+        "Встроенное поле — указатель"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4274,
+      "type": "text",
+      "text": "Как теги структуры влияют на конверсию и присваивание?",
+      "options": [
+        "Оба теги игнорируют",
+        "Конверсия теги игнорирует. Присваивание нет",
+        "Присваивание теги игнорирует. Конверсия нет",
+        "Оба отвергают любое отличие тегов"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4275,
+      "type": "text",
+      "text": "Почему поле структуры не может иметь её же тип по значению?",
+      "options": [
+        "Сборщик мусора запрещает циклы",
+        "Присваивание зациклится",
+        "У типа был бы бесконечный размер",
+        "Поле-указатель запрещено"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4276,
+      "type": "text",
+      "text": "Куда попадает метод с value receiver, если S встраивает T по значению?",
+      "options": [
+        "Только в method set S",
+        "Только в method set *S",
+        "Только в method set T",
+        "В method set и S, и *S"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4277,
+      "type": "text",
+      "text": "Что не так с копией структуры, которая встраивает sync.Mutex?",
+      "options": [
+        "Значение мьютекса копируется, и это уже другой lock",
+        "Копия делит исходный lock и встаёт в дедлок",
+        "Встраивать Mutex нельзя",
+        "Копия паникует в момент создания"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4278,
+      "type": "text",
+      "text": "Когда типы структур из двух пакетов не конвертируются друг в друга, хотя поля выглядят одинаково?",
+      "options": [
+        "Когда оба типа именованные",
+        "Когда поле неэкспортируемое. Такое имя принадлежит своему пакету",
+        "Когда поле — указатель",
+        "Когда все поля имеют тип int"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4279,
+      "type": "boolean",
+      "text": "На одной глубине побеждает поле, объявленное первым.",
+      "correct": false
+    },
+    {
+      "id": 4280,
+      "type": "boolean",
+      "text": "В одном пакете конверсия между двумя именованными структурами с одинаковыми полями разрешена.",
+      "correct": true
+    },
+    {
+      "id": 4281,
+      "type": "boolean",
+      "text": "Продвинутый метод с pointer receiver может выполниться на nil *T, если сам метод этот указатель не разыменовывает.",
+      "correct": true
+    },
+    {
+      "id": 4282,
+      "type": "boolean",
+      "text": "Продвинутый метод с value receiver на nil *T получает нулевую структуру и не паникует.",
+      "correct": false
+    },
+    {
+      "id": 4283,
+      "type": "boolean",
+      "text": "== структур сравнивает поле-интерфейс через reflect.DeepEqual и не паникует.",
+      "correct": false
+    },
+    {
+      "id": 4284,
+      "type": "boolean",
+      "text": "Неэкспортируемые методы встроенного типа из другого пакета продвигаются в импортирующем пакете.",
+      "correct": false
+    },
+    {
+      "id": 4285,
+      "type": "recall",
+      "text": "Куда попадают методы с pointer receiver, если S встраивает T по значению?",
+      "answer": "В method set *S. Вызов на адресуемом S компилятор переписывает в вызов на &S."
+    },
+    {
+      "id": 4286,
+      "type": "recall",
+      "text": "Какие поля == пропускает?",
+      "answer": "Blank-поля. Остальные поля при этом должны быть comparable."
+    },
+    {
+      "id": 4287,
+      "type": "recall",
+      "text": "Что получает продвинутый метод с value receiver?",
+      "answer": "Копию встроенного поля."
+    },
+    {
+      "id": 4288,
+      "type": "recall",
+      "text": "Что более близкое имя делает с более глубоким?",
+      "answer": "Затеняет его. Глубокое имя остаётся доступно по явному пути встраивания."
+    },
+    {
+      "id": 4289,
+      "type": "recall",
+      "text": "Какой underlying type у type S struct{ N int }?",
+      "answer": "struct{ N int }."
+    },
+    {
+      "id": 4290,
+      "type": "recall",
+      "text": "Что встраивание *T добавляет в method set S и *S?",
+      "answer": "Продвинутые методы и с receiver T, и с receiver *T."
+    }
+  ]
+}

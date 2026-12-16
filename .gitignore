@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Local topic plans, not part of the app
+plans/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

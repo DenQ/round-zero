@@ -1,0 +1,308 @@
+{
+  "stack": "go",
+  "topic": "strings",
+  "level": "senior",
+  "locale": "en",
+  "questions": [
+    {
+      "id": 4441,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"unicode/utf8\"\n)\n\nfunc main() {\n\tn := 0\n\tfor _, r := range \"\\xff\\xfe\" {\n\t\tif r == utf8.RuneError {\n\t\t\tn++\n\t\t}\n\t}\n\t_, size := utf8.DecodeRuneInString(\"\\xff\\xfe\")\n\tfmt.Println(n)\n\tfmt.Println(size)\n}\n",
+      "options": [
+        "1, 1",
+        "2, 1",
+        "2, 3",
+        "1, 3"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4442,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Println(len(string('\\u044F')))\n\tfmt.Println(len(string(rune(-1))))\n}\n",
+      "options": [
+        "2, 2",
+        "2, 3",
+        "1, 3",
+        "3, 2"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4443,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"strings\"\n)\n\nfunc main() {\n\tdefer func() {\n\t\tif recover() != nil {\n\t\t\tfmt.Println(1)\n\t\t}\n\t}()\n\tvar a strings.Builder\n\ta.WriteString(\"x\")\n\tc := a\n\tc.WriteString(\"y\")\n}\n",
+      "options": [
+        "0",
+        "2",
+        "1",
+        "3"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4444,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"strings\"\n)\n\nfunc main() {\n\tvar b strings.Builder\n\tb.Grow(8)\n\tfmt.Println(b.Len())\n\tif b.Cap() >= 8 {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "8, 0",
+        "0, 0",
+        "8, 1",
+        "0, 1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4445,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"strings\"\n)\n\nfunc main() {\n\tvar b strings.Builder\n\tb.WriteRune('\\u044F')\n\tfmt.Println(b.Len())\n}\n",
+      "options": [
+        "1",
+        "2",
+        "4",
+        "0"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4446,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"strings\"\n)\n\nfunc main() {\n\tfmt.Println(strings.Count(\"aaa\", \"\"))\n}\n",
+      "options": [
+        "3",
+        "4",
+        "1",
+        "0"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4447,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"strings\"\n)\n\nfunc main() {\n\tdefer func() {\n\t\tif recover() != nil {\n\t\t\tfmt.Println(1)\n\t\t}\n\t}()\n\tfmt.Println(strings.Repeat(\"a\", -1))\n}\n",
+      "options": [
+        "0",
+        "-1",
+        "1",
+        "2"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4448,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"strings\"\n)\n\nfunc main() {\n\tfmt.Println(len(strings.Repeat(\"ab\", 0)))\n\tfmt.Println(strings.Repeat(\"ab\", 2))\n}\n",
+      "options": [
+        "2, abab",
+        "0, ab",
+        "0, abab",
+        "2, ab"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4449,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"unicode/utf8\"\n)\n\nfunc main() {\n\t_, bad := utf8.DecodeRuneInString(\"\\xff\")\n\t_, good := utf8.DecodeRuneInString(\"аб\")\n\tfmt.Println(bad)\n\tfmt.Println(good)\n}\n",
+      "options": [
+        "1, 2",
+        "3, 2",
+        "1, 1",
+        "2, 1"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4450,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"strings\"\n)\n\nfunc main() {\n\trest, ok := strings.CutSuffix(\"file.go\", \".go\")\n\tfmt.Println(rest)\n\tif ok {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "file.go, 1",
+        "file, 1",
+        "file, 0",
+        ".go, 1"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4451,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"strings\"\n)\n\nfunc main() {\n\tvar b strings.Builder\n\tb.Grow(8)\n\tb.WriteString(\"ab\")\n\ts := b.String()\n\tb.WriteString(\"c\")\n\tfmt.Println(s)\n\tfmt.Println(b.String())\n}\n",
+      "options": [
+        "abc, abc",
+        "ab, ab",
+        "abc, ab",
+        "ab, abc"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4452,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"unicode/utf8\"\n)\n\nfunc main() {\n\tif utf8.ValidString(\"\\xff\") {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n\tif utf8.ValidString(\"аб\") {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "1, 0",
+        "0, 0",
+        "1, 1",
+        "0, 1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4453,
+      "type": "text",
+      "text": "What does range do with an invalid UTF-8 byte?",
+      "options": [
+        "One step, and the rune is RuneError. The width is 1 byte",
+        "It skips the byte",
+        "It panics",
+        "It yields a rune of width 3, the encoding of RuneError"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4454,
+      "type": "text",
+      "text": "What happens if you copy a Builder after Write and write to the copy?",
+      "options": [
+        "The copy appends and the original sees it",
+        "The next Write on the copy panics",
+        "The copy starts empty and is safe",
+        "Both values share the buffer safely"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4455,
+      "type": "text",
+      "text": "What does strings.Count return when the substring is empty?",
+      "options": [
+        "0",
+        "The number of bytes",
+        "1 plus the number of runes",
+        "-1"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4456,
+      "type": "text",
+      "text": "What does strings.Repeat do with a negative count?",
+      "options": [
+        "It returns the string unchanged",
+        "It returns the empty string",
+        "It repeats until memory runs out",
+        "It panics"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4457,
+      "type": "text",
+      "text": "What does Builder.Grow change?",
+      "options": [
+        "Capacity, so another n bytes fit. Len stays what it was",
+        "Len, by appending zeros",
+        "The string returned by the previous String call",
+        "Nothing until Reset"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4458,
+      "type": "text",
+      "text": "What happens to a string already returned by Builder.String if you Write more?",
+      "options": [
+        "Its bytes change to include the new write",
+        "It keeps the contents it had. Later writes append on the builder",
+        "It becomes empty",
+        "The next String panics"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4459,
+      "type": "boolean",
+      "text": "In range, an invalid UTF-8 byte has width 3 because RuneError encodes as three bytes.",
+      "correct": false
+    },
+    {
+      "id": 4460,
+      "type": "boolean",
+      "text": "string(rune) of a value outside Unicode is \"\\uFFFD\".",
+      "correct": true
+    },
+    {
+      "id": 4461,
+      "type": "boolean",
+      "text": "A copied non-zero Builder is safe to Write to.",
+      "correct": false
+    },
+    {
+      "id": 4462,
+      "type": "boolean",
+      "text": "strings.Repeat(s, 0) is the empty string.",
+      "correct": true
+    },
+    {
+      "id": 4463,
+      "type": "boolean",
+      "text": "strings.Join(nil, \"-\") panics.",
+      "correct": false
+    },
+    {
+      "id": 4464,
+      "type": "boolean",
+      "text": "utf8.DecodeRuneInString on invalid UTF-8 returns size 1.",
+      "correct": true
+    },
+    {
+      "id": 4465,
+      "type": "recall",
+      "text": "How wide is one Unicode code point in UTF-8 at most?",
+      "answer": "4 bytes."
+    },
+    {
+      "id": 4466,
+      "type": "recall",
+      "text": "What does utf8.RuneStart tell you?",
+      "answer": "Whether that byte is allowed to begin a rune. A continuation byte returns false."
+    },
+    {
+      "id": 4467,
+      "type": "recall",
+      "text": "What does strings.Clone guarantee?",
+      "answer": "A string that does not keep a larger backing array alive. The empty string stays empty."
+    },
+    {
+      "id": 4468,
+      "type": "recall",
+      "text": "What does strings.CutSuffix return when the suffix matches?",
+      "answer": "The string without that suffix, and true."
+    },
+    {
+      "id": 4469,
+      "type": "recall",
+      "text": "What does Builder.WriteRune append?",
+      "answer": "The UTF-8 encoding of the rune, from 1 to 4 bytes."
+    },
+    {
+      "id": 4470,
+      "type": "recall",
+      "text": "What does == compare in two strings?",
+      "answer": "The bytes, not the addresses of the backing arrays."
+    }
+  ]
+}

@@ -1,0 +1,308 @@
+{
+  "stack": "go",
+  "topic": "structs",
+  "level": "middle",
+  "locale": "en",
+  "questions": [
+    {
+      "id": 4231,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype inner struct{ N int }\ntype outer struct{ inner }\n\nfunc main() {\n\to := outer{inner: inner{N: 4}}\n\tfmt.Println(o.N)\n}\n",
+      "options": [
+        "4",
+        "0",
+        "1",
+        "5"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4232,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype inner struct{ N int }\ntype outer struct{ inner }\n\nfunc main() {\n\to := outer{inner: inner{N: 1}}\n\to.N = 9\n\tfmt.Println(o.inner.N)\n}\n",
+      "options": [
+        "1",
+        "9",
+        "0",
+        "4"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4233,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype inner struct{ N int }\ntype outer struct {\n\tinner\n\tN int\n}\n\nfunc main() {\n\to := outer{inner: inner{N: 1}, N: 2}\n\tfmt.Println(o.N)\n\tfmt.Println(o.inner.N)\n}\n",
+      "options": [
+        "1, 2",
+        "1, 1",
+        "2, 1",
+        "2, 2"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4234,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype inner struct{}\ntype outer struct{ inner }\n\nfunc (inner) id() int { return 1 }\nfunc (outer) id() int { return 2 }\n\nfunc main() {\n\to := outer{}\n\tfmt.Println(o.id())\n\tfmt.Println(o.inner.id())\n}\n",
+      "options": [
+        "1, 2",
+        "1, 1",
+        "2, 2",
+        "2, 1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4235,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype a struct{ N int }\ntype b struct{ a }\ntype c struct{ b }\n\nfunc main() {\n\tv := c{b: b{a: a{N: 6}}}\n\tfmt.Println(v.N)\n}\n",
+      "options": [
+        "6",
+        "0",
+        "1",
+        "3"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4236,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype namer interface{ Num() int }\ntype box struct{ N int }\ntype outer struct{ namer }\n\nfunc (b box) Num() int { return b.N }\n\nfunc main() {\n\to := outer{namer: box{N: 4}}\n\tfmt.Println(o.Num())\n}\n",
+      "options": [
+        "0",
+        "4",
+        "1",
+        "5"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4237,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype namer interface{ Num() int }\ntype outer struct{ namer }\n\nfunc main() {\n\tdefer func() {\n\t\tif recover() != nil {\n\t\t\tfmt.Println(1)\n\t\t}\n\t}()\n\tvar o outer\n\tfmt.Println(o.Num())\n}\n",
+      "options": [
+        "0",
+        "4",
+        "1",
+        "2"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4238,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype box struct{ N int }\ntype outer struct{ *box }\n\nfunc main() {\n\to := outer{box: &box{N: 5}}\n\tfmt.Println(o.N)\n}\n",
+      "options": [
+        "0",
+        "6",
+        "1",
+        "5"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4239,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype box struct{ N int }\ntype outer struct{ box }\n\nfunc (b box) val() int { return b.N }\n\nfunc main() {\n\to := outer{box: box{N: 3}}\n\tfmt.Println(o.val())\n}\n",
+      "options": [
+        "3",
+        "0",
+        "1",
+        "4"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4240,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype box struct{ N int }\ntype outer struct{ box }\n\nfunc (b *box) ptr() int { return b.N }\n\nfunc main() {\n\to := outer{box: box{N: 8}}\n\tfmt.Println(o.ptr())\n}\n",
+      "options": [
+        "0",
+        "8",
+        "1",
+        "3"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4241,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype inner struct{ N, M int }\ntype outer struct {\n\tinner\n\tN int\n}\n\nfunc main() {\n\to := outer{inner: inner{N: 1, M: 4}, N: 2}\n\tfmt.Println(o.N)\n\tfmt.Println(o.M)\n}\n",
+      "options": [
+        "1, 4",
+        "2, 1",
+        "2, 4",
+        "4, 2"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4242,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype a struct{ A int }\ntype b struct{ B int }\ntype c struct {\n\ta\n\tb\n}\n\nfunc main() {\n\tv := c{a: a{A: 1}, b: b{B: 2}}\n\tfmt.Println(v.A)\n\tfmt.Println(v.B)\n}\n",
+      "options": [
+        "2, 1",
+        "0, 0",
+        "1, 1",
+        "1, 2"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4243,
+      "type": "text",
+      "text": "What is the field name of an embedded *T?",
+      "options": [
+        "T, without the star",
+        "*T",
+        "The element name plus a Ptr suffix",
+        "An empty name"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4244,
+      "type": "text",
+      "text": "What does a promoted field name refer to?",
+      "options": [
+        "A copy taken at the point of use",
+        "The field of the embedded struct",
+        "A new field declared on the outer type",
+        "The address of the outer value"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4245,
+      "type": "text",
+      "text": "Which N does outer.N select when both the outer struct and the embedded struct declare N?",
+      "options": [
+        "The embedded field",
+        "Whichever field was declared first",
+        "The outer field. The inner one is outer.Inner.N",
+        "The selector does not compile"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4246,
+      "type": "text",
+      "text": "Which method runs for o.M when both the outer type and the embedded type declare M?",
+      "options": [
+        "Both, the outer method first",
+        "The embedded method",
+        "The selector is ambiguous",
+        "The outer method. The inner one is o.Inner.M"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4247,
+      "type": "text",
+      "text": "Why is Outer{N: 1} illegal when N exists only on the embedded struct?",
+      "options": [
+        "A literal sets the outer type’s own fields. The key is the embedded type name",
+        "N has to be unexported",
+        "A literal cannot initialize an embedded struct",
+        "N is promoted only for reads"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4248,
+      "type": "text",
+      "text": "What happens when two embedded types promote the same name at the same depth?",
+      "options": [
+        "The first embedded type wins",
+        "The selector is ambiguous and does not compile",
+        "The names merge into one field",
+        "The outer value’s zero is used"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4249,
+      "type": "boolean",
+      "text": "Embedding a struct type promotes its fields and methods.",
+      "correct": true
+    },
+    {
+      "id": 4250,
+      "type": "boolean",
+      "text": "A named field written as T T promotes fields the same way embedding T does.",
+      "correct": false
+    },
+    {
+      "id": 4251,
+      "type": "boolean",
+      "text": "A variable of the outer struct can call a promoted pointer-receiver method.",
+      "correct": true
+    },
+    {
+      "id": 4252,
+      "type": "boolean",
+      "text": "A composite literal of the outer struct can call a promoted pointer-receiver method.",
+      "correct": false
+    },
+    {
+      "id": 4253,
+      "type": "boolean",
+      "text": "One struct can embed both T and *T.",
+      "correct": false
+    },
+    {
+      "id": 4254,
+      "type": "boolean",
+      "text": "A field the outer struct does not declare is still promoted from the embedding.",
+      "correct": true
+    },
+    {
+      "id": 4255,
+      "type": "recall",
+      "text": "What is copied with an outer struct that embeds another struct by value?",
+      "answer": "The embedded struct. Later writes through the copy are not visible in the original."
+    },
+    {
+      "id": 4256,
+      "type": "recall",
+      "text": "Why does a promoted call panic when the embedded interface is nil?",
+      "answer": "The interface has no dynamic value to call."
+    },
+    {
+      "id": 4257,
+      "type": "recall",
+      "text": "Do promoted names continue past one level of embedding?",
+      "answer": "Yes, until a closer declaration shadows them."
+    },
+    {
+      "id": 4258,
+      "type": "recall",
+      "text": "Can fields of two embedded structs be promoted together?",
+      "answer": "Yes, when the names do not clash."
+    },
+    {
+      "id": 4259,
+      "type": "recall",
+      "text": "What do promoted fields of a zero outer value read as?",
+      "answer": "The zero values of the embedded struct’s fields."
+    },
+    {
+      "id": 4260,
+      "type": "recall",
+      "text": "What is an anonymous field?",
+      "answer": "A field with no explicit name. Its name is the type name."
+    }
+  ]
+}

@@ -1,0 +1,308 @@
+{
+  "stack": "go",
+  "topic": "structs",
+  "level": "middle",
+  "locale": "ru",
+  "questions": [
+    {
+      "id": 4231,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype inner struct{ N int }\ntype outer struct{ inner }\n\nfunc main() {\n\to := outer{inner: inner{N: 4}}\n\tfmt.Println(o.N)\n}\n",
+      "options": [
+        "4",
+        "0",
+        "1",
+        "5"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4232,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype inner struct{ N int }\ntype outer struct{ inner }\n\nfunc main() {\n\to := outer{inner: inner{N: 1}}\n\to.N = 9\n\tfmt.Println(o.inner.N)\n}\n",
+      "options": [
+        "1",
+        "9",
+        "0",
+        "4"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4233,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype inner struct{ N int }\ntype outer struct {\n\tinner\n\tN int\n}\n\nfunc main() {\n\to := outer{inner: inner{N: 1}, N: 2}\n\tfmt.Println(o.N)\n\tfmt.Println(o.inner.N)\n}\n",
+      "options": [
+        "1, 2",
+        "1, 1",
+        "2, 1",
+        "2, 2"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4234,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype inner struct{}\ntype outer struct{ inner }\n\nfunc (inner) id() int { return 1 }\nfunc (outer) id() int { return 2 }\n\nfunc main() {\n\to := outer{}\n\tfmt.Println(o.id())\n\tfmt.Println(o.inner.id())\n}\n",
+      "options": [
+        "1, 2",
+        "1, 1",
+        "2, 2",
+        "2, 1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4235,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype a struct{ N int }\ntype b struct{ a }\ntype c struct{ b }\n\nfunc main() {\n\tv := c{b: b{a: a{N: 6}}}\n\tfmt.Println(v.N)\n}\n",
+      "options": [
+        "6",
+        "0",
+        "1",
+        "3"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4236,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype namer interface{ Num() int }\ntype box struct{ N int }\ntype outer struct{ namer }\n\nfunc (b box) Num() int { return b.N }\n\nfunc main() {\n\to := outer{namer: box{N: 4}}\n\tfmt.Println(o.Num())\n}\n",
+      "options": [
+        "0",
+        "4",
+        "1",
+        "5"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4237,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype namer interface{ Num() int }\ntype outer struct{ namer }\n\nfunc main() {\n\tdefer func() {\n\t\tif recover() != nil {\n\t\t\tfmt.Println(1)\n\t\t}\n\t}()\n\tvar o outer\n\tfmt.Println(o.Num())\n}\n",
+      "options": [
+        "0",
+        "4",
+        "1",
+        "2"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4238,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype box struct{ N int }\ntype outer struct{ *box }\n\nfunc main() {\n\to := outer{box: &box{N: 5}}\n\tfmt.Println(o.N)\n}\n",
+      "options": [
+        "0",
+        "6",
+        "1",
+        "5"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4239,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype box struct{ N int }\ntype outer struct{ box }\n\nfunc (b box) val() int { return b.N }\n\nfunc main() {\n\to := outer{box: box{N: 3}}\n\tfmt.Println(o.val())\n}\n",
+      "options": [
+        "3",
+        "0",
+        "1",
+        "4"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4240,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype box struct{ N int }\ntype outer struct{ box }\n\nfunc (b *box) ptr() int { return b.N }\n\nfunc main() {\n\to := outer{box: box{N: 8}}\n\tfmt.Println(o.ptr())\n}\n",
+      "options": [
+        "0",
+        "8",
+        "1",
+        "3"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4241,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype inner struct{ N, M int }\ntype outer struct {\n\tinner\n\tN int\n}\n\nfunc main() {\n\to := outer{inner: inner{N: 1, M: 4}, N: 2}\n\tfmt.Println(o.N)\n\tfmt.Println(o.M)\n}\n",
+      "options": [
+        "1, 4",
+        "2, 1",
+        "2, 4",
+        "4, 2"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4242,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport \"fmt\"\n\ntype a struct{ A int }\ntype b struct{ B int }\ntype c struct {\n\ta\n\tb\n}\n\nfunc main() {\n\tv := c{a: a{A: 1}, b: b{B: 2}}\n\tfmt.Println(v.A)\n\tfmt.Println(v.B)\n}\n",
+      "options": [
+        "2, 1",
+        "0, 0",
+        "1, 1",
+        "1, 2"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4243,
+      "type": "text",
+      "text": "Как называется поле при встраивании *T?",
+      "options": [
+        "T, без звёздочки",
+        "*T",
+        "Имя элемента с суффиксом Ptr",
+        "Пустое имя"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4244,
+      "type": "text",
+      "text": "На что ссылается продвинутое имя поля?",
+      "options": [
+        "На копию, снятую в момент обращения",
+        "На поле встроенной структуры",
+        "На новое поле, объявленное во внешней структуре",
+        "На адрес внешнего значения"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4245,
+      "type": "text",
+      "text": "Какое N выбирает outer.N, если N объявили и внешняя структура, и встроенная?",
+      "options": [
+        "Поле встроенной структуры",
+        "То поле, которое объявлено первым",
+        "Поле внешней. Внутреннее доступно как outer.Inner.N",
+        "Селектор не компилируется"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4246,
+      "type": "text",
+      "text": "Какой метод вызывается как o.M, если M есть и у внешнего типа, и у встроенного?",
+      "options": [
+        "Оба, сначала метод внешнего типа",
+        "Метод встроенного типа",
+        "Селектор неоднозначен",
+        "Метод внешнего типа. Внутренний доступен как o.Inner.M"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4247,
+      "type": "text",
+      "text": "Почему Outer{N: 1} не компилируется, если N есть только у встроенной структуры?",
+      "options": [
+        "Литерал задаёт собственные поля внешнего типа. Ключ — имя встроенного типа",
+        "N обязано быть неэкспортируемым",
+        "Литерал не может инициализировать встроенную структуру",
+        "N продвигается только для чтения"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4248,
+      "type": "text",
+      "text": "Что будет, если два встроенных типа продвигают одно имя на одной глубине?",
+      "options": [
+        "Побеждает первый встроенный тип",
+        "Селектор неоднозначен и не компилируется",
+        "Имена сливаются в одно поле",
+        "Берётся нулевое значение внешней структуры"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4249,
+      "type": "boolean",
+      "text": "Встраивание типа-структуры продвигает его поля и методы.",
+      "correct": true
+    },
+    {
+      "id": 4250,
+      "type": "boolean",
+      "text": "Именованное поле вида T T продвигает поля так же, как встраивание T.",
+      "correct": false
+    },
+    {
+      "id": 4251,
+      "type": "boolean",
+      "text": "Переменная внешней структуры может вызвать продвинутый метод с pointer receiver.",
+      "correct": true
+    },
+    {
+      "id": 4252,
+      "type": "boolean",
+      "text": "Литерал внешней структуры может вызвать продвинутый метод с pointer receiver.",
+      "correct": false
+    },
+    {
+      "id": 4253,
+      "type": "boolean",
+      "text": "В одной структуре можно встроить и T, и *T.",
+      "correct": false
+    },
+    {
+      "id": 4254,
+      "type": "boolean",
+      "text": "Поле, которое внешняя структура сама не объявила, всё равно продвигается из встраивания.",
+      "correct": true
+    },
+    {
+      "id": 4255,
+      "type": "recall",
+      "text": "Что копируется вместе с внешней структурой, если она встраивает другую структуру по значению?",
+      "answer": "Сама встроенная структура. Дальнейшие записи через копию не видны оригиналу."
+    },
+    {
+      "id": 4256,
+      "type": "recall",
+      "text": "Почему продвинутый вызов паникует, если встроенный интерфейс равен nil?",
+      "answer": "У интерфейса нет динамического значения, которое можно вызвать."
+    },
+    {
+      "id": 4257,
+      "type": "recall",
+      "text": "Продвигаются ли имена дальше, чем на один уровень встраивания?",
+      "answer": "Да, пока их не затенит более близкое объявление."
+    },
+    {
+      "id": 4258,
+      "type": "recall",
+      "text": "Можно ли сразу продвинуть поля двух встроенных структур?",
+      "answer": "Да, если имена не совпадают."
+    },
+    {
+      "id": 4259,
+      "type": "recall",
+      "text": "Чему равны продвинутые поля нулевого внешнего значения?",
+      "answer": "Нулевым значениям полей встроенной структуры."
+    },
+    {
+      "id": 4260,
+      "type": "recall",
+      "text": "Что такое анонимное поле?",
+      "answer": "Поле без явного имени. Именем становится имя типа."
+    }
+  ]
+}

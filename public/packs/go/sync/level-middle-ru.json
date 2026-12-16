@@ -1,0 +1,308 @@
+{
+  "stack": "go",
+  "topic": "sync",
+  "level": "middle",
+  "locale": "ru",
+  "questions": [
+    {
+      "id": 4321,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc main() {\n\tn := 0\n\tf := sync.OnceFunc(func() { n++ })\n\tf()\n\tf()\n\tfmt.Println(n)\n}\n",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "3"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4322,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc main() {\n\tcalls := 0\n\tv := sync.OnceValue(func() int {\n\t\tcalls++\n\t\treturn 6\n\t})\n\tfmt.Println(v())\n\tfmt.Println(v())\n\tfmt.Println(calls)\n}\n",
+      "options": [
+        "6, 6, 2",
+        "6, 6, 1",
+        "6, 0, 1",
+        "0, 6, 1"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4323,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc main() {\n\tvar pool sync.Pool\n\tpool.New = func() any { return 4 }\n\tfmt.Println(pool.Get())\n}\n",
+      "options": [
+        "0",
+        "1",
+        "4",
+        "8"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4324,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc main() {\n\tvar pool sync.Pool\n\tpool.New = func() any { return 4 }\n\tpool.Put(nil)\n\tfmt.Println(pool.Get())\n}\n",
+      "options": [
+        "0",
+        "1",
+        "8",
+        "4"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4325,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc main() {\n\tvar pool sync.Pool\n\tif pool.Get() == nil {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "1",
+        "0",
+        "4",
+        "2"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4326,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc main() {\n\tvar m sync.Map\n\t_, ok := m.Load(1)\n\tif ok {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "8"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4327,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc main() {\n\tvar m sync.Map\n\t_, loaded := m.LoadOrStore(1, 8)\n\tif loaded {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n\tgot, loaded := m.LoadOrStore(1, 9)\n\tfmt.Println(got)\n\tif loaded {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "1, 9, 1",
+        "1, 8, 0",
+        "0, 8, 1",
+        "0, 9, 0"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4328,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc main() {\n\tvar m sync.Map\n\tm.Store(1, 8)\n\tm.Delete(1)\n\t_, ok := m.Load(1)\n\tif ok {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n}\n",
+      "options": [
+        "1",
+        "8",
+        "2",
+        "0"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4329,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc main() {\n\tvar m sync.Map\n\tm.Store(\"a\", 1)\n\tm.Store(\"b\", 2)\n\tseen := 0\n\tm.Range(func(k, v any) bool {\n\t\tseen++\n\t\treturn false\n\t})\n\tfmt.Println(seen)\n}\n",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4330,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync/atomic\"\n)\n\nfunc main() {\n\tvar n atomic.Int64\n\tfmt.Println(n.Add(3))\n\tfmt.Println(n.Load())\n}\n",
+      "options": [
+        "3, 0",
+        "3, 3",
+        "0, 3",
+        "6, 3"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4331,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync/atomic\"\n)\n\nfunc main() {\n\tvar n atomic.Int64\n\tn.Store(3)\n\tif n.CompareAndSwap(1, 9) {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n\tif n.CompareAndSwap(3, 9) {\n\t\tfmt.Println(1)\n\t} else {\n\t\tfmt.Println(0)\n\t}\n\tfmt.Println(n.Load())\n}\n",
+      "options": [
+        "1, 0, 9",
+        "1, 1, 3",
+        "0, 1, 9",
+        "0, 0, 3"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4332,
+      "type": "code",
+      "language": "go",
+      "text": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc main() {\n\tvar mu sync.Mutex\n\tc := sync.NewCond(&mu)\n\tready := 0\n\tmu.Lock()\n\tgo func() {\n\t\tmu.Lock()\n\t\tready = 5\n\t\tc.Signal()\n\t\tmu.Unlock()\n\t}()\n\tc.Wait()\n\tfmt.Println(ready)\n\tmu.Unlock()\n}\n",
+      "options": [
+        "0",
+        "1",
+        "4",
+        "5"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4333,
+      "type": "text",
+      "text": "Что sync.Pool может сделать с предметом, который вы положили через Put?",
+      "options": [
+        "Выбросить в любой момент. Последующий Get не обязан его вернуть",
+        "Хранить до Delete",
+        "Хранить до конца программы",
+        "Возвращать его из каждого Get, по порядку"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4334,
+      "type": "text",
+      "text": "Что делает Pool.Put(nil)?",
+      "options": [
+        "Кладёт nil для следующего Get",
+        "Возвращается и ничего не кладёт",
+        "Паникует",
+        "Очищает пул"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4335,
+      "type": "text",
+      "text": "Что возвращает atomic.Int64.Add?",
+      "options": [
+        "Значение до прибавления",
+        "true, если было переполнение",
+        "Новое значение",
+        "Саму дельту"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": 4336,
+      "type": "text",
+      "text": "Что Cond.Wait требует от вызывающего?",
+      "options": [
+        "Вызывающий не должен держать c.L",
+        "Вызывающий должен держать другой мьютекс",
+        "Вызывающий должен передать канал",
+        "Вызывающий должен держать c.L. Wait отпускает его и снова запирает перед возвратом"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": 4337,
+      "type": "text",
+      "text": "Что делает Cond.Wait, если вызывающий не держит c.L?",
+      "options": [
+        "Роняет процесс. recover это не ловит",
+        "Сразу возвращается",
+        "Ждёт без lock",
+        "Само запирает c.L"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": 4338,
+      "type": "text",
+      "text": "Чем Signal отличается от Broadcast?",
+      "options": [
+        "Будят один и тот же набор ожидающих",
+        "Signal будит одного. Broadcast будит всех, кто ждёт сейчас",
+        "Broadcast будит одного. Signal будит всех",
+        "Signal закрывает условие"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": 4339,
+      "type": "boolean",
+      "text": "sync.OnceFunc выполняет функцию только при первом вызове.",
+      "correct": true
+    },
+    {
+      "id": 4340,
+      "type": "boolean",
+      "text": "Pool.Get после Put всегда возвращает тот же предмет.",
+      "correct": false
+    },
+    {
+      "id": 4341,
+      "type": "boolean",
+      "text": "Map.Load отсутствующего ключа возвращает нулевое значение и ok == false.",
+      "correct": true
+    },
+    {
+      "id": 4342,
+      "type": "boolean",
+      "text": "atomic.Int64.CompareAndSwap меняет значение, когда текущее отличается от old.",
+      "correct": false
+    },
+    {
+      "id": 4343,
+      "type": "boolean",
+      "text": "Cond.Wait снова запирает c.L перед возвратом.",
+      "correct": true
+    },
+    {
+      "id": 4344,
+      "type": "boolean",
+      "text": "Пустой Pool с заданным New возвращает nil из Get.",
+      "correct": false
+    },
+    {
+      "id": 4345,
+      "type": "recall",
+      "text": "Что Map.LoadOrStore пишет в loaded, если ключа не было?",
+      "answer": "false и сохраняет значение."
+    },
+    {
+      "id": 4346,
+      "type": "recall",
+      "text": "Что запоминает sync.OnceValue?",
+      "answer": "Результат первого вызова. Дальше он возвращается, и функция не вызывается."
+    },
+    {
+      "id": 4347,
+      "type": "recall",
+      "text": "Зачем запускать отправителя Cond, пока ждущий уже держит мьютекс?",
+      "answer": "Отправитель блокируется на Lock, пока Wait не отпустит мьютекс, и сигнал не приходит раньше Wait."
+    },
+    {
+      "id": 4348,
+      "type": "recall",
+      "text": "Чему равен Load у нулевого atomic.Int64?",
+      "answer": "0."
+    },
+    {
+      "id": 4349,
+      "type": "recall",
+      "text": "Что делает Map.Delete для отсутствующего ключа?",
+      "answer": "Ничего. Паники нет."
+    },
+    {
+      "id": 4350,
+      "type": "recall",
+      "text": "Что позволяет RWMutex и не позволяет Mutex?",
+      "answer": "Одновременных читателей. Писатель по-прежнему исключает и читателей, и других писателей."
+    }
+  ]
+}
