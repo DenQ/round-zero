@@ -527,95 +527,95 @@
     {
       "id": 1681,
       "type": "text",
-      "text": "Why can a small subslice of a large array keep all that memory alive?",
+      "text": "Why can a small subslice of a large slice keep the entire backing array in memory?",
       "options": [
-        "The header points at the same array; GC keeps the whole array object",
-        "The small slice’s len equals the large one’s",
-        "The subslice copies the whole array into the header",
-        "cap is always 2"
+        "The subslice header points to the same backing array, so GC cannot reclaim it",
+        "The subslice’s length always stays equal to the original slice’s length",
+        "Creating a subslice copies the entire original array into the header",
+        "The garbage collector only frees slice backing arrays when the program exits"
       ],
       "correctIndex": 0
     },
     {
       "id": 1682,
       "type": "text",
-      "text": "Do string([]byte) and []byte(string) copy the bytes?",
+      "text": "Do string([]byte) and []byte(string) conversions copy the underlying bytes?",
       "options": [
-        "No, both share the buffer",
-        "Yes. A string is immutable, so the bytes live in a separate array",
-        "Only string([]byte) copies",
-        "Only []byte(string) copies"
+        "No: the string and byte slice always share the same buffer",
+        "Yes: strings are immutable, so a separate copy of the bytes is created",
+        "Only string([]byte) copies, while []byte(string) reuses the buffer",
+        "Only []byte(string) copies, while string([]byte) reuses the buffer"
       ],
       "correctIndex": 1
     },
     {
       "id": 1683,
       "type": "text",
-      "text": "How does encoding/json encode a nil slice versus empty []T{}?",
+      "text": "How does encoding/json marshal a nil slice versus an empty slice []T{}?",
       "options": [
-        "Both as []",
-        "Both as null",
-        "nil → null, []T{} → []",
-        "nil → [], []T{} → null"
+        "Both marshal as []",
+        "Both marshal as null",
+        "A nil slice marshals as null, while []T{} marshals as []",
+        "A nil slice marshals as [], while []T{} marshals as null"
       ],
       "correctIndex": 2
     },
     {
       "id": 1684,
       "type": "text",
-      "text": "How does slices.Delete differ from append(s[:i], s[j:]...) in the array tail?",
+      "text": "How does slices.Delete(s, i, j) differ from append(s[:i], s[j:]...) for the array tail (Go 1.22+)?",
       "options": [
-        "Delete does not change len",
-        "The append trick zeros the tail; Delete does not",
-        "Both always allocate a new array",
-        "Delete zeros evicted elements; the append trick leaves old values past the new len"
+        "slices.Delete does not change the slice’s length",
+        "The append idiom zeros the tail, while slices.Delete does not",
+        "Both always allocate a new backing array",
+        "slices.Delete zeros the vacated elements, while append leaves old values past the new len"
       ],
       "correctIndex": 3
     },
     {
       "id": 1685,
       "type": "text",
-      "text": "What does json.Unmarshal(\"null\", &s) do to slice s?",
+      "text": "What does json.Unmarshal([]byte(\"null\"), &s) do to a non-empty slice s?",
       "options": [
-        "It sets s to nil",
-        "It leaves s as it was",
-        "It makes s empty but non-nil",
-        "It is an error"
+        "Sets s to nil",
+        "Leaves s unchanged",
+        "Makes s an empty non-nil slice of length 0",
+        "Returns a decoding error"
       ],
       "correctIndex": 0
     },
     {
       "id": 1686,
       "type": "text",
-      "text": "Why does writing v.Field in for _, v := range []*T change the elements?",
+      "text": "Why does v.Field = ... inside for _, v := range ps (where ps is []*T) update the data in the slice?",
       "options": [
-        "range does not copy pointers",
-        "v is a copy of the pointer, but it still points at the same struct",
-        "range always writes through to the original slice",
-        "It works only for nil pointers"
+        "A range loop does not copy values when the elements are pointers",
+        "v is a copy of the pointer, still pointing to the exact same struct",
+        "The compiler automatically turns v into a reference to the slice element",
+        "It only works if the slice was first copied with copy"
       ],
       "correctIndex": 1
     },
     {
       "id": 1687,
       "type": "text",
-      "text": "How do you drop a large array while keeping a few elements?",
+      "text": "How do you let GC reclaim a large backing array while keeping only a small portion of its elements?",
       "options": [
-        "s = s[i:j] is enough",
-        "s = s[:0] is enough",
-        "Copy the needed elements into a new slice (Clone/copy), or clip cap to len and stop holding the old header",
-        "Assign cap(s) = len(s)"
+        "Take a subslice s = s[i:j] and drop the original variable",
+        "Clip the capacity with slices.Clip(s[i:j]) or s[i:j:j]",
+        "Copy the needed elements into a new slice (via slices.Clone or make + copy) and drop references to the old one",
+        "Reset the original slice’s length with s = s[:0]"
       ],
       "correctIndex": 2
     },
     {
       "id": 1688,
       "type": "text",
-      "text": "What does slices.Compare return when a is lexicographically less than b?",
+      "text": "What does slices.Compare(a, b) return when a is lexicographically less than b?",
       "options": [
         "1",
         "0",
-        "the length of a",
+        "The length difference len(a) - len(b)",
         "-1"
       ],
       "correctIndex": 3
@@ -623,386 +623,386 @@
     {
       "id": 1689,
       "type": "text",
-      "text": "What does slices.Compact do?",
+      "text": "What does slices.Compact(s) do?",
       "options": [
-        "It collapses consecutive equal elements to one, like unique on runs",
-        "It removes all duplicates in any order",
-        "It sorts the slice",
-        "It sets cap to 0"
+        "Replaces consecutive runs of equal elements with a single copy",
+        "Removes all duplicates from the slice regardless of order",
+        "Sorts the slice in ascending order and deduplicates it",
+        "Shrinks the slice’s capacity to match its current length"
       ],
       "correctIndex": 0
     },
     {
       "id": 1690,
       "type": "text",
-      "text": "Where does slices.Reverse change elements?",
+      "text": "How does slices.Reverse(s) work?",
       "options": [
-        "In a new array; the original is untouched",
-        "In place, in the same array",
-        "Only in a copy of the header",
-        "Reverse is only for strings"
+        "Returns a new reversed slice without modifying the original",
+        "Reverses the elements in place within the same backing array",
+        "Only updates the slice header without moving elements in memory",
+        "Only works on byte slices and strings"
       ],
       "correctIndex": 1
     },
     {
       "id": 1691,
       "type": "text",
-      "text": "What does slices.BinarySearch do when the value is missing?",
+      "text": "What does slices.BinarySearch(s, target) return when target is not found?",
       "options": [
-        "It returns -1 and false",
-        "It panics",
-        "The index where it would be inserted, and found=false",
-        "Index 0 and true"
+        "Index -1 and found = false",
+        "It panics when the element is missing",
+        "The index where target should be inserted and found = false",
+        "Always index len(s) and found = false"
       ],
       "correctIndex": 2
     },
     {
       "id": 1692,
       "type": "text",
-      "text": "Why may two [][]int entries stop sharing an array after append on one of them?",
+      "text": "Why can two rows in [][]int that initially shared a backing array stop sharing it after append on one row?",
       "options": [
-        "append always copies both rows",
-        "[][]int cannot share arrays",
-        "append changes only the outer slice",
-        "If the inner slice’s cap is exhausted, append yields a new array; the other header still points at the old one"
+        "Calling append on a [][]int element always copies both rows",
+        "Inner slices in [][]int cannot share the same backing array",
+        "append only updates the outer slice header, leaving inner ones untouched",
+        "If the inner slice’s capacity is exceeded, append allocates a new array while the other row keeps the old one"
       ],
       "correctIndex": 3
     },
     {
       "id": 1693,
       "type": "text",
-      "text": "What does append(dst, str...) do for []byte and string?",
+      "text": "What does append(dst, str...) do when dst is []byte and str is string?",
       "options": [
-        "It appends the string’s bytes onto the byte slice",
-        "It does not compile",
-        "It appends runes, not bytes",
-        "It replaces dst with the string"
+        "Appends the bytes of str to the end of dst",
+        "Fails to compile because []byte and string are different types",
+        "Decodes str and appends its runes as int32 values",
+        "Replaces the contents of dst with the bytes of str"
       ],
       "correctIndex": 0
     },
     {
       "id": 1694,
       "type": "text",
-      "text": "Why call slices.Grow before a series of appends?",
+      "text": "Why call slices.Grow(s, n) before a series of appends?",
       "options": [
-        "To increase len immediately",
-        "To grow cap ahead of time so each append does not reallocate",
-        "To zero the slice",
-        "It disables append"
+        "To immediately increase len(s) by n elements",
+        "To grow capacity in advance and avoid repeated array reallocations",
+        "To zero out the unused tail of the backing array",
+        "To lock the capacity and prevent further growth"
       ],
       "correctIndex": 1
     },
     {
       "id": 1695,
       "type": "text",
-      "text": "What happens to an array if you take a[i:j] without a third index and then append?",
+      "text": "What happens to array a if you take a slice t := a[i:j] without a third index and call append?",
       "options": [
-        "The array never changes",
-        "append is forbidden on a slice from an array",
-        "If spare cap remains, the tail of the array is overwritten",
-        "The array becomes nil"
+        "Array a is never modified: append always allocates a new buffer for slices of arrays",
+        "Calling append on a slice backed by an array is forbidden by the compiler",
+        "While capacity remains, appended elements overwrite array a starting at a[j]",
+        "Array a automatically grows its fixed length"
       ],
       "correctIndex": 2
     },
     {
       "id": 1696,
       "type": "text",
-      "text": "What does json.Unmarshal(\"[1,2]\", &s) do to var s []int?",
+      "text": "What happens on json.Unmarshal([]byte(\"[1,2]\"), &s) when s is declared as var s []int?",
       "options": [
-        "It leaves s nil",
-        "It is an error because s is nil",
-        "It writes only into cap and does not change len",
-        "It allocates a slice and fills in the elements"
+        "s stays nil because no memory was preallocated",
+        "Unmarshal returns an error because s is nil",
+        "Elements are written into capacity, but len(s) remains 0",
+        "Unmarshal allocates a new slice and populates it with [1, 2]"
       ],
       "correctIndex": 3
     },
     {
       "id": 1697,
       "type": "text",
-      "text": "What does slices.Index return when the element is missing?",
+      "text": "What does slices.Index(s, v) return when v is not present in the slice?",
       "options": [
         "-1",
         "0",
         "len(s)",
-        "panic"
+        "It panics"
       ],
       "correctIndex": 0
     },
     {
       "id": 1698,
       "type": "text",
-      "text": "Does slices.Sort mutate the original slice?",
+      "text": "Does slices.Sort(s) modify the original slice?",
       "options": [
-        "No, it returns a sorted copy",
-        "Yes, it sorts in place",
-        "Only if cap == len",
-        "Only for []int"
+        "No: it returns a newly allocated sorted copy",
+        "Yes: it sorts the elements in place in the same backing array",
+        "Only when cap(s) == len(s)",
+        "Only for numeric slice types"
       ],
       "correctIndex": 1
     },
     {
       "id": 1699,
       "type": "text",
-      "text": "Why does s[0:0:0]; append(..., x) not write s[0] of the original?",
+      "text": "Why does appending to u := s[0:0:0] not overwrite the original s[0]?",
       "options": [
-        "append always writes s[0]",
-        "s[0:0:0] is illegal",
-        "cap is clipped to 0, so append takes a new array",
-        "append ignores the third index"
+        "Because a zero-length slice always copies the backing array immediately",
+        "Because append never writes to index 0 of an existing array",
+        "Because u’s capacity is clipped to 0, forcing append to allocate a new array",
+        "Because the third index makes the backing array read-only"
       ],
       "correctIndex": 2
     },
     {
       "id": 1700,
       "type": "text",
-      "text": "What does slices.Replace(s, i, j, vs...) do when vs is longer than j-i?",
+      "text": "What does slices.Replace(s, i, j, vs...) do when vs has more elements than j - i?",
       "options": [
-        "Extra vs values are dropped",
-        "It panics",
-        "It replaces using only the first j-i of vs",
-        "It inserts all vs values; the slice length grows"
+        "Extra elements in vs are discarded",
+        "It panics due to the size mismatch",
+        "It overwrites only the first j - i elements without changing length",
+        "It inserts all elements of vs, increasing the slice’s length"
       ],
       "correctIndex": 3
     },
     {
       "id": 1701,
       "type": "boolean",
-      "text": "A subslice big[i:j] can keep the whole big array alive.",
+      "text": "A small subslice big[i:j] can keep the entire backing array of big in memory.",
       "correct": true
     },
     {
       "id": 1702,
       "type": "boolean",
-      "text": "string([]byte) shares the buffer with the original []byte, so a byte write changes the string.",
+      "text": "Converting string(b) shares a buffer with the original []byte, so modifying b changes the string.",
       "correct": false
     },
     {
       "id": 1703,
       "type": "boolean",
-      "text": "json.Marshal yields null for a nil slice and [] for []T{}.",
+      "text": "json.Marshal encodes a nil slice as null and an empty []T{} as [].",
       "correct": true
     },
     {
       "id": 1704,
       "type": "boolean",
-      "text": "slices.Delete leaves old values in the tail past the new len, like the append trick.",
+      "text": "In Go 1.22+, slices.Delete leaves old values in the tail past the new len, just like append(s[:i], s[j:]...).",
       "correct": false
     },
     {
       "id": 1705,
       "type": "boolean",
-      "text": "json.Unmarshal(\"null\", &s) sets the slice to nil.",
+      "text": "Calling json.Unmarshal([]byte(\"null\"), &s) sets slice s to nil.",
       "correct": true
     },
     {
       "id": 1706,
       "type": "boolean",
-      "text": "In a range over []*T, writing v.Field changes the struct on the heap.",
+      "text": "In for _, v := range ps over a slice of pointers []*T, writing v.Field modifies the struct pointed to by the element.",
       "correct": true
     },
     {
       "id": 1707,
       "type": "boolean",
-      "text": "s = s[i:j] always lets GC drop the tail of a large array.",
+      "text": "Assigning s = s[i:j] frees the unused portion of a large backing array for the garbage collector.",
       "correct": false
     },
     {
       "id": 1708,
       "type": "boolean",
-      "text": "slices.Compare returns -1 when the first slice is less.",
+      "text": "slices.Compare(a, b) returns -1 when a is lexicographically less than b.",
       "correct": true
     },
     {
       "id": 1709,
       "type": "boolean",
-      "text": "slices.Compact removes non-unique elements anywhere, not only consecutive ones.",
+      "text": "slices.Compact removes all duplicates in a slice, even when they are not consecutive.",
       "correct": false
     },
     {
       "id": 1710,
       "type": "boolean",
-      "text": "slices.Reverse rearranges elements in place.",
+      "text": "slices.Reverse rearranges elements in place in the original backing array.",
       "correct": true
     },
     {
       "id": 1711,
       "type": "boolean",
-      "text": "BinarySearch returns -1 when the element is missing.",
+      "text": "slices.BinarySearch returns index -1 when the target element is missing.",
       "correct": false
     },
     {
       "id": 1712,
       "type": "boolean",
-      "text": "append on one [][]int row can detach it from another row if cap is exhausted.",
+      "text": "Appending to one inner slice of [][]int can detach it from another if its capacity is exceeded.",
       "correct": true
     },
     {
       "id": 1713,
       "type": "boolean",
-      "text": "append([]byte, string...) is allowed and appends bytes.",
+      "text": "append(b, s...), where b is []byte and s is string, is valid and appends the string’s bytes.",
       "correct": true
     },
     {
       "id": 1714,
       "type": "boolean",
-      "text": "slices.Grow immediately increases len by n.",
+      "text": "slices.Grow(s, n) immediately increases len(s) by n.",
       "correct": false
     },
     {
       "id": 1715,
       "type": "boolean",
-      "text": "append on a[i:j] without a third index can overwrite a’s tail if cap remains.",
+      "text": "Calling append on a[i:j] without a third index can overwrite the tail of array a if spare capacity remains.",
       "correct": true
     },
     {
       "id": 1716,
       "type": "boolean",
-      "text": "slices.Index returns -1 when the element is missing.",
+      "text": "slices.Index returns -1 when the element is not found.",
       "correct": true
     },
     {
       "id": 1717,
       "type": "boolean",
-      "text": "slices.Sort does not mutate the original slice.",
+      "text": "slices.Sort returns a sorted copy and does not modify the original slice.",
       "correct": false
     },
     {
       "id": 1718,
       "type": "boolean",
-      "text": "s[0:0:0] then append writes the original s[0].",
+      "text": "Calling append on u := s[0:0:0] overwrites the original s[0].",
       "correct": false
     },
     {
       "id": 1719,
       "type": "boolean",
-      "text": "slices.Replace can grow length if more elements are put in than were cut.",
+      "text": "slices.Replace can increase a slice’s length if more elements are provided than removed.",
       "correct": true
     },
     {
       "id": 1720,
       "type": "boolean",
-      "text": "[]byte(string) copies bytes; writing the slice does not change the string.",
+      "text": "Converting []byte(str) copies the bytes, so modifying the resulting slice does not affect the string.",
       "correct": true
     },
     {
       "id": 1721,
       "type": "recall",
-      "text": "Why can small := big[i:j] keep all of big alive?",
-      "answer": "The header pointer refers to the same array; GC does not trim the array to the small slice’s cap."
+      "text": "Why can small := big[i:j] keep the entire big array in memory?",
+      "answer": "The header of small points to the same backing array, and the GC cannot free only part of a single array allocation."
     },
     {
       "id": 1722,
       "type": "recall",
-      "text": "Does []byte(string) copy the data?",
-      "answer": "Yes. A string is immutable; the slice gets its own array."
+      "text": "Does converting []byte(str) copy the string’s bytes?",
+      "answer": "Yes. Strings are immutable, so the slice gets its own backing array with a copy of the bytes."
     },
     {
       "id": 1723,
       "type": "recall",
-      "text": "What does json.Marshal write for a nil slice and for []T{}?",
-      "answer": "null and [] respectively."
+      "text": "How does json.Marshal encode a nil slice and an empty []T{} slice?",
+      "answer": "null for a nil slice, and [] for []T{}."
     },
     {
       "id": 1724,
       "type": "recall",
-      "text": "Does slices.Delete zero the tail past the new len?",
-      "answer": "Yes, so references are not kept. The plain append trick does not."
+      "text": "Does slices.Delete zero out the vacated tail elements past the new len (Go 1.22+)?",
+      "answer": "Yes, so references are not kept alive for GC. The plain append(s[:i], s[j:]...) idiom does not."
     },
     {
       "id": 1725,
       "type": "recall",
-      "text": "What does unmarshaling JSON null into *[]T do?",
-      "answer": "It assigns nil."
+      "text": "What does json.Unmarshal do when decoding JSON null into *[]T?",
+      "answer": "It sets the slice to nil."
     },
     {
       "id": 1726,
       "type": "recall",
-      "text": "Why does ranging over pointers mutate the structs?",
-      "answer": "The pointer is copied; the object behind it is the same."
+      "text": "Why does modifying v.Field in a range loop over []*T mutate the original structs?",
+      "answer": "The pointer itself is copied, but both copies point to the same struct."
     },
     {
       "id": 1727,
       "type": "recall",
-      "text": "How do you avoid keeping a large array alive with a small slice?",
-      "answer": "Copy the elements into a new slice, or clip cap (Clip / full slice) and drop the old header."
+      "text": "How do you avoid keeping a large backing array alive with a small subslice?",
+      "answer": "Copy the needed elements into a new slice (using slices.Clone or make + copy) and drop references to the original slice. Clipping cap (Clip / s[i:j:j]) alone is not enough."
     },
     {
       "id": 1728,
       "type": "recall",
-      "text": "What does slices.Compare return when a < b?",
+      "text": "What does slices.Compare(a, b) return when a is less than b?",
       "answer": "-1."
     },
     {
       "id": 1729,
       "type": "recall",
-      "text": "What does slices.Compact collapse?",
+      "text": "Which duplicates does slices.Compact remove?",
       "answer": "Only consecutive equal elements."
     },
     {
       "id": 1730,
       "type": "recall",
-      "text": "Is slices.Reverse in-place?",
-      "answer": "Yes, it rearranges elements of the same array."
+      "text": "Does slices.Reverse modify the slice in place?",
+      "answer": "Yes, it rearranges elements within the same backing array."
     },
     {
       "id": 1731,
       "type": "recall",
-      "text": "What does BinarySearch return when the element is missing?",
-      "answer": "The insertion index and false."
+      "text": "What does slices.BinarySearch return when the target element is not found?",
+      "answer": "The insertion index where the element would belong to maintain order, and false."
     },
     {
       "id": 1732,
       "type": "recall",
-      "text": "When do two [][]int rows stop sharing an inner array?",
-      "answer": "When append on one row exceeds its cap and allocates a new array."
+      "text": "When do two inner slices in [][]int that shared an array stop sharing it?",
+      "answer": "When append on one of them exceeds its capacity and allocates a new backing array."
     },
     {
       "id": 1733,
       "type": "recall",
       "text": "What does append(b, s...) do for []byte b and string s?",
-      "answer": "It appends the string’s bytes onto b."
+      "answer": "It appends the bytes of string s to the end of slice b."
     },
     {
       "id": 1734,
       "type": "recall",
-      "text": "Does slices.Grow change len?",
-      "answer": "No, it prepares cap for later appends."
+      "text": "Does slices.Grow change the slice’s length?",
+      "answer": "No, it only grows capacity (cap) if needed for future appends."
     },
     {
       "id": 1735,
       "type": "recall",
-      "text": "What happens to array a after append on a[i:j] with no third index, if cap allows?",
-      "answer": "The array tail is overwritten by the new element."
+      "text": "What happens to array a after calling append on a[i:j] without a third index, if capacity allows?",
+      "answer": "The new element overwrites a[j] in the tail of the original array."
     },
     {
       "id": 1736,
       "type": "recall",
-      "text": "What does slices.Index return when the element is missing?",
+      "text": "What does slices.Index return when the element is not found?",
       "answer": "-1."
     },
     {
       "id": 1737,
       "type": "recall",
-      "text": "Does slices.Sort sort in place?",
-      "answer": "Yes."
+      "text": "Does slices.Sort sort the slice in place?",
+      "answer": "Yes, within the same backing array."
     },
     {
       "id": 1738,
       "type": "recall",
-      "text": "Why does append after s[:0:0] not write the old array?",
-      "answer": "Capacity is 0, so a new array is required."
+      "text": "Why does appending to s[:0:0] not overwrite the original array?",
+      "answer": "Because its capacity is 0, so append must allocate a new backing array."
     },
     {
       "id": 1739,
       "type": "recall",
-      "text": "Can slices.Replace increase len?",
-      "answer": "Yes, if more elements are inserted than were cut."
+      "text": "Can slices.Replace increase a slice’s length?",
+      "answer": "Yes, if more new elements are provided than removed from the range [i:j]."
     },
     {
       "id": 1740,
       "type": "recall",
-      "text": "Does writing a []byte taken from a string change that string?",
-      "answer": "No. The bytes were copied."
+      "text": "Does writing to a []byte converted from a string modify the original string?",
+      "answer": "No: the conversion copies the bytes into a separate array."
     }
   ]
 }

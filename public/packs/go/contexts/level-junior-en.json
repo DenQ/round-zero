@@ -319,290 +319,290 @@
     {
       "id": 2125,
       "type": "text",
-      "text": "What does ctx.Done() return after cancel?",
+      "text": "What does ctx.Done() return after the context is canceled?",
       "options": [
-        "A closed channel you can receive from",
-        "A nil channel",
-        "A channel that carries Err",
-        "A new Context"
+        "A closed channel that immediately yields the zero value without blocking",
+        "A nil channel on which receives block forever",
+        "A buffered channel carrying the ctx.Err() error value",
+        "A new child Context with the cancellation error set"
       ],
       "correctIndex": 0
     },
     {
       "id": 2126,
       "type": "text",
-      "text": "When does context.Background() become canceled?",
+      "text": "When does the context returned by context.Background() become canceled?",
       "options": [
-        "After the first WithCancel",
-        "Never: it is a root context with no cancel",
-        "When the process gets SIGINT",
-        "After Done is called"
+        "Right after the first context.WithCancel call derived from it",
+        "Never: it is a root context with no deadline and no cancellation",
+        "Automatically when the process receives SIGINT or SIGTERM",
+        "After the first call to its Done() or Err() method"
       ],
       "correctIndex": 1
     },
     {
       "id": 2127,
       "type": "text",
-      "text": "Why is Context the first function argument?",
+      "text": "Why is context.Context conventionally passed as the first function argument in Go?",
       "options": [
-        "The compiler requires it",
-        "To hide it from the linter",
-        "Convention: cancellation and deadline are passed explicitly",
-        "To replace error"
+        "The Go compiler enforces it for every function importing package context",
+        "So the runtime can automatically abort the function when an error is returned",
+        "It is a Go convention that makes cancellation, deadline, and request metadata flow explicit",
+        "To use the context as a replacement for returning an error value"
       ],
       "correctIndex": 2
     },
     {
       "id": 2128,
       "type": "text",
-      "text": "Does canceling a child cancel its parent?",
+      "text": "Does canceling a child context also cancel its parent context?",
       "options": [
-        "Yes, always",
-        "Yes, if the parent came from WithTimeout",
-        "Only with WithValue",
-        "No. Cancel propagates down the tree, not up"
+        "Yes: cancellation always propagates in both directions through the context tree",
+        "Yes, but only when the parent context was created with WithTimeout",
+        "Yes, but only when the child context is wrapped with WithValue",
+        "No: cancellation propagates only downward from parent to descendants"
       ],
       "correctIndex": 3
     },
     {
       "id": 2129,
       "type": "text",
-      "text": "What is context.TODO() for?",
+      "text": "What is context.TODO() intended for?",
       "options": [
-        "A placeholder when it is unclear which context to pass",
-        "Cancel with a 0 timeout",
-        "Background for http.Server",
-        "A context that must have a Cause"
+        "As an explicit placeholder when it is unclear which context to use or the function does not accept one yet",
+        "To create a context that cancels immediately with a zero timeout",
+        "As the required root context specifically for http.Server",
+        "To create a context that requires an explicit cancellation Cause"
       ],
       "correctIndex": 0
     },
     {
       "id": 2130,
       "type": "text",
-      "text": "Which error does a context with an expired deadline have?",
+      "text": "Which error does ctx.Err() return when a context's deadline expires?",
       "options": [
-        "context.Canceled",
-        "context.DeadlineExceeded",
-        "io.EOF",
-        "nil"
+        "context.Canceled, the same error as calling cancel() manually",
+        "context.DeadlineExceeded, the standard deadline expiration error",
+        "io.EOF, signaling that the timed operation has ended",
+        "nil, because a deadline only closes Done() without setting an error"
       ],
       "correctIndex": 1
     },
     {
       "id": 2131,
       "type": "text",
-      "text": "May you pass nil instead of a Context?",
+      "text": "Is it acceptable to pass nil instead of a context.Context to a function?",
       "options": [
-        "Yes, it is the same as Background",
-        "Yes, if the function never reads Done",
-        "No. Pass Background or TODO",
-        "Yes, Go inserts TODO for you"
+        "Yes, nil is completely equivalent to passing context.Background()",
+        "Yes, as long as the function does not read Done() or check deadlines",
+        "No: pass context.Background() or context.TODO() instead of nil",
+        "Yes, the Go runtime automatically substitutes context.TODO() for nil"
       ],
       "correctIndex": 2
     },
     {
       "id": 2132,
       "type": "text",
-      "text": "What does cancel() do to the Done channel?",
+      "text": "What happens to the channel returned by ctx.Done() when cancel() is called?",
       "options": [
-        "Sends Err on it",
-        "Sets it to nil",
-        "Blocks every receive forever",
-        "Closes it"
+        "The ctx.Err() error value is sent into the channel",
+        "The channel is replaced with nil so select stops picking it",
+        "All subsequent receives from the channel block forever",
+        "The channel is closed, unblocking all goroutines waiting on <-ctx.Done()"
       ],
       "correctIndex": 3
     },
     {
       "id": 2133,
       "type": "text",
-      "text": "What is WithValue for, and what is it not for?",
+      "text": "What is context.WithValue intended for, and what is it not for?",
       "options": [
-        "For request-scoped data, not optional API parameters",
-        "For any function arguments",
-        "Only for deadlines",
-        "To replace the first Context argument"
+        "For request-scoped metadata (such as trace IDs), not for optional API parameters",
+        "For passing any function arguments to keep function signatures short",
+        "Only for passing deadlines and timeouts across application layers",
+        "For passing configuration and dependencies instead of struct fields"
       ],
       "correctIndex": 0
     },
     {
       "id": 2134,
       "type": "text",
-      "text": "How does WithTimeout differ from WithDeadline?",
+      "text": "How does context.WithTimeout differ from context.WithDeadline?",
       "options": [
-        "A timeout cannot be canceled",
-        "Timeout takes a duration, Deadline an absolute time",
-        "Deadline does not set Err",
-        "There is no difference"
+        "A context from WithTimeout cannot be canceled early via cancel()",
+        "WithTimeout takes a relative duration (time.Duration), while WithDeadline takes an absolute time (time.Time)",
+        "WithDeadline closes Done() but leaves ctx.Err() equal to nil",
+        "There is no difference: both functions share the same signature and take time.Duration"
       ],
       "correctIndex": 1
     },
     {
       "id": 2135,
       "type": "text",
-      "text": "Why call cancel even after the work is done?",
+      "text": "Why should you call cancel() even if the work has already finished successfully?",
       "options": [
-        "Otherwise the parent Done never closes",
-        "Otherwise WithValue drops the key",
-        "To release the timer and related resources",
-        "defer syntax requires it"
+        "Otherwise the parent context's Done() channel can never close",
+        "Otherwise values stored via WithValue are never garbage-collected",
+        "To immediately release timers and internal resources without waiting for parent cancellation or deadline expiry",
+        "Because the compiler refuses to build code that does not defer cancel()"
       ],
       "correctIndex": 2
     },
     {
       "id": 2136,
       "type": "text",
-      "text": "What does canceling a parent do to children?",
+      "text": "What happens to child contexts when their parent context is canceled?",
       "options": [
-        "Nothing until children call cancel themselves",
-        "Cancels only WithValue children",
-        "Moves their Err onto the parent",
-        "Cancels all descendants"
+        "They remain active until each child calls its own cancel()",
+        "Only children created with WithValue are canceled",
+        "Their Err() values are copied onto the parent context",
+        "All derived child contexts (and their descendants) are automatically canceled as well"
       ],
       "correctIndex": 3
     },
     {
       "id": 2137,
       "type": "boolean",
-      "text": "context.Background() itself is never canceled.",
+      "text": "The context returned by context.Background() is never canceled on its own.",
       "correct": true
     },
     {
       "id": 2138,
       "type": "boolean",
-      "text": "Canceling a parent cancels derived child contexts.",
+      "text": "Canceling a parent context automatically cancels all derived child contexts.",
       "correct": true
     },
     {
       "id": 2139,
       "type": "boolean",
-      "text": "Canceling a child cancels the parent.",
+      "text": "Canceling a child context also cancels its parent context.",
       "correct": false
     },
     {
       "id": 2140,
       "type": "boolean",
-      "text": "A public API may take nil as a Context.",
+      "text": "Passing nil as a context.Context to a public API is idiomatic when no context is needed.",
       "correct": false
     },
     {
       "id": 2141,
       "type": "boolean",
-      "text": "After cancel, the Done channel is closed.",
+      "text": "After cancel() is called, the channel returned by ctx.Done() is closed.",
       "correct": true
     },
     {
       "id": 2142,
       "type": "boolean",
-      "text": "Before cancel, a WithCancel context has Err() == nil.",
+      "text": "Before cancel() is called, a context created with context.WithCancel has Err() == nil.",
       "correct": true
     },
     {
       "id": 2143,
       "type": "boolean",
-      "text": "Calling cancel a second time panics.",
+      "text": "Calling cancel() a second time causes a runtime panic.",
       "correct": false
     },
     {
       "id": 2144,
       "type": "boolean",
-      "text": "An expired timeout yields context.DeadlineExceeded, not Canceled.",
+      "text": "When a timeout expires, ctx.Err() returns context.DeadlineExceeded rather than context.Canceled.",
       "correct": true
     },
     {
       "id": 2145,
       "type": "boolean",
-      "text": "The compiler requires Context to be the first argument.",
+      "text": "The Go compiler requires a context.Context parameter to always be the first argument of a function.",
       "correct": false
     },
     {
       "id": 2146,
       "type": "boolean",
-      "text": "Receiving from Done before cancel may block.",
+      "text": "Receiving from <-ctx.Done() before cancellation blocks until the channel is closed.",
       "correct": true
     },
     {
       "id": 2147,
       "type": "boolean",
-      "text": "A child from WithCancel can see the parent’s Value.",
+      "text": "A child context created with context.WithCancel can read values stored on its parent via Value.",
       "correct": true
     },
     {
       "id": 2148,
       "type": "boolean",
-      "text": "context.Background() always has a deadline set.",
+      "text": "context.Background() always has a default deadline set.",
       "correct": false
     },
     {
       "id": 2149,
       "type": "recall",
-      "text": "Which method reports why the context ended?",
+      "text": "Which method on a context reports why it ended (or nil if it is still active)?",
       "answer": "Err()."
     },
     {
       "id": 2150,
       "type": "recall",
-      "text": "Which channel signals cancellation?",
+      "text": "Which method returns the channel whose closure signals that the context is done?",
       "answer": "Done()."
     },
     {
       "id": 2151,
       "type": "recall",
-      "text": "Which empty root context do you use from main?",
+      "text": "Which empty root context is conventionally used in main and at the top level of a program?",
       "answer": "context.Background()."
     },
     {
       "id": 2152,
       "type": "recall",
-      "text": "Which error follows cancel() with no deadline?",
+      "text": "Which error does ctx.Err() return after a manual cancel() before any deadline?",
       "answer": "context.Canceled."
     },
     {
       "id": 2153,
       "type": "recall",
-      "text": "Which error follows an expired timeout?",
+      "text": "Which error does ctx.Err() return after a timeout or deadline expires?",
       "answer": "context.DeadlineExceeded."
     },
     {
       "id": 2154,
       "type": "recall",
-      "text": "What is the conventional type of the first argument?",
+      "text": "What is the conventional type for the first parameter of functions accepting a context?",
       "answer": "context.Context."
     },
     {
       "id": 2155,
       "type": "recall",
-      "text": "Which function derives a cancelable child context?",
+      "text": "Which function derives a child context that can be canceled manually?",
       "answer": "context.WithCancel."
     },
     {
       "id": 2156,
       "type": "recall",
-      "text": "How do you usually release cancel?",
+      "text": "What is the idiomatic way to ensure cancel releases resources after creating a context?",
       "answer": "defer cancel()."
     },
     {
       "id": 2157,
       "type": "recall",
-      "text": "Which placeholder context if the parent is still unknown?",
+      "text": "Which placeholder context do you use when it is still unclear which parent context to pass?",
       "answer": "context.TODO()."
     },
     {
       "id": 2158,
       "type": "recall",
-      "text": "How do you store a request-scoped value?",
+      "text": "Which function attaches a request-scoped key-value pair to a context?",
       "answer": "context.WithValue."
     },
     {
       "id": 2159,
       "type": "recall",
-      "text": "What do you pass instead of a nil context?",
-      "answer": "Background or TODO."
+      "text": "What should you pass instead of a nil context when no parent context is available?",
+      "answer": "context.Background() or context.TODO()."
     },
     {
       "id": 2160,
       "type": "recall",
-      "text": "Does a child’s Done close when the parent is canceled?",
-      "answer": "Yes."
+      "text": "Does a child context's Done() channel close when its parent context is canceled?",
+      "answer": "Yes, canceling a parent automatically closes Done() on all its descendants."
     }
   ]
 }

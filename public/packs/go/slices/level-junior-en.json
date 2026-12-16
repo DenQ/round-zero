@@ -321,34 +321,34 @@
       "type": "text",
       "text": "What three fields make up a slice header?",
       "options": [
-        "A pointer to an array, length, and capacity",
-        "Only length and capacity",
-        "The elements themselves and a length",
-        "A pointer and a hash of the elements"
+        "Pointer to the backing array, length, and capacity",
+        "Pointer to the array, length, and element size",
+        "Start index, end index, and length",
+        "The array of elements, length, and capacity"
       ],
       "correctIndex": 0
     },
     {
       "id": 1526,
       "type": "text",
-      "text": "Where do a slice’s elements live?",
+      "text": "Where are a slice’s elements stored?",
       "options": [
-        "Inside the header, next to len and cap",
-        "In a backing array. The header holds a pointer to it",
-        "In a separate table per index",
-        "Only on the call stack, with no array"
+        "Directly inside the slice header, next to len and cap",
+        "In a backing array referenced by the slice header",
+        "In a hash table indexed by element position",
+        "Always on the function stack, with no backing array"
       ],
       "correctIndex": 1
     },
     {
       "id": 1527,
       "type": "text",
-      "text": "When do two slices see a write to the same element?",
+      "text": "When does writing to an element in one slice become visible in another?",
       "options": [
-        "Always. Every slice in the process shares one array",
-        "Only if they came from copy",
-        "When their windows overlap on the same backing array",
-        "Never. A write copies the array at once"
+        "Always, as long as both slices have the same element type",
+        "Only when the second slice was created with copy",
+        "When both slices reference overlapping parts of the same backing array",
+        "Never: writing to an element always copies the array"
       ],
       "correctIndex": 2
     },
@@ -357,53 +357,53 @@
       "type": "text",
       "text": "When does append allocate a new backing array?",
       "options": [
-        "On every call",
-        "Only if the slice was nil",
-        "Only if the length is already zero",
-        "When the new length is greater than the current capacity"
+        "On every call, regardless of capacity",
+        "Only when the original slice is nil",
+        "Only when the slice length is zero",
+        "When the new length exceeds the current capacity"
       ],
       "correctIndex": 3
     },
     {
       "id": 1529,
       "type": "text",
-      "text": "How does a nil slice differ from []int{}?",
+      "text": "How does var s []int differ from s := []int{}?",
       "options": [
-        "Both have len and cap 0, but only nil compares equal to nil",
-        "[]int{} has length 1",
-        "You cannot pass nil to len",
-        "They have different zero values for elements"
+        "Both have len and cap 0, but s == nil is true only for var s []int",
+        "[]int{} has length 1, while var s []int has length 0",
+        "You cannot add elements to var s []int with append",
+        "Calling len(s) on var s []int causes a panic"
       ],
       "correctIndex": 0
     },
     {
       "id": 1530,
       "type": "text",
-      "text": "What does make([]int, n) put in the new elements?",
+      "text": "How does make([]int, n) initialize the elements of the new slice?",
       "options": [
-        "Random numbers",
-        "Zeros, the type’s zero value",
-        "Nothing: indexes below n are unusable until append",
-        "A copy of n from another slice"
+        "Leaves arbitrary values in memory",
+        "With zeros — the zero value of int",
+        "With nothing: elements cannot be indexed until append is called",
+        "With consecutive integers from 0 to n - 1"
       ],
       "correctIndex": 1
     },
     {
       "id": 1531,
       "type": "text",
-      "text": "How many elements does copy transfer, and what happens to len(dst)?",
+      "text": "How many elements does copy(dst, src) copy, and what happens to len(dst)?",
       "options": [
-        "Always len(src); len(dst) becomes that number",
-        "Always len(dst); leftover src elements are appended",
-        "min(len(dst), len(src)); dst length does not grow",
-        "cap(dst); the unused tail of dst is trimmed"
+        "Always len(src); len(dst) grows to match it",
+        "Always len(dst); remaining elements of src are appended",
+        "min(len(dst), len(src)); len(dst) does not change",
+        "cap(dst); the unfilled tail of dst is trimmed"
       ],
       "correctIndex": 2
     },
     {
       "id": 1532,
       "type": "text",
-      "text": "What are len and cap of t := s[i:j]?",
+      "text": "What are len and cap of the slice t := s[i:j]?",
       "options": [
         "len = j, cap = i",
         "len = j - i, cap = len(s)",
@@ -415,67 +415,67 @@
     {
       "id": 1533,
       "type": "text",
-      "text": "How far can you extend a slice with s[:k] without a panic?",
+      "text": "Up to what value of k can you reslice s[:k] without panicking?",
       "options": [
-        "k may be up to cap(s) inclusive",
-        "k cannot be greater than len(s)",
-        "k may be any positive number",
-        "k must be strictly less than len(s)"
+        "Up to cap(s) inclusive",
+        "No greater than len(s)",
+        "Any non-negative integer",
+        "Strictly less than len(s)"
       ],
       "correctIndex": 0
     },
     {
       "id": 1534,
       "type": "text",
-      "text": "What happens to the old variable if you ignore append’s return value?",
+      "text": "What happens to slice s after t := append(s, 1)?",
       "options": [
-        "Its len still grows in place",
-        "The header in that variable does not change: len stays the same",
-        "The variable becomes nil",
-        "It is a compile error"
+        "The length of s increases by 1 along with t",
+        "The header of s does not change: its len and cap stay the same",
+        "The variable s becomes nil",
+        "s automatically copies its elements into a new array"
       ],
       "correctIndex": 1
     },
     {
       "id": 1535,
       "type": "text",
-      "text": "What happens to an array if you write an element through a slice taken as a[:]?",
+      "text": "What happens to array a if you modify an element through the slice s := a[:]?",
       "options": [
-        "The array does not change: the slice copies every element at once",
-        "Only a heap copy changes; the stack array stays the same",
-        "The array element changes: the slice looks at that same array",
-        "The array becomes a slice and loses its fixed length"
+        "The array does not change: creating the slice copies all elements",
+        "Only a heap copy changes; the original array stays intact",
+        "The corresponding element of a changes: the slice references the same array",
+        "Array a turns into a slice and loses its fixed length"
       ],
       "correctIndex": 2
     },
     {
       "id": 1536,
       "type": "text",
-      "text": "What does a function receive when you pass it a slice?",
+      "text": "What does a function receive when you pass a slice as an argument?",
       "options": [
-        "A pointer to the header, with no copy",
-        "A full copy of the backing array",
-        "A copy of the length only, with no pointer",
-        "A copy of the header. The array behind the pointer is the same until append allocates a new one"
+        "A pointer to the slice header without copying it",
+        "A full copy of both the backing array and the header",
+        "Only a copy of len and cap, with no access to the array",
+        "A copy of the header pointing to the same backing array"
       ],
       "correctIndex": 3
     },
     {
       "id": 1537,
       "type": "boolean",
-      "text": "A var s []int has both length and capacity 0.",
+      "text": "A slice declared as var s []int has both length and capacity 0.",
       "correct": true
     },
     {
       "id": 1538,
       "type": "boolean",
-      "text": "The expression []int{} == nil is true.",
+      "text": "The expression []int{} == nil evaluates to true.",
       "correct": false
     },
     {
       "id": 1539,
       "type": "boolean",
-      "text": "make([]int, 3) has capacity 3.",
+      "text": "A slice created with make([]int, 3) has capacity 3.",
       "correct": true
     },
     {
@@ -487,56 +487,56 @@
     {
       "id": 1541,
       "type": "boolean",
-      "text": "copy grows len(dst) when src is longer than dst.",
+      "text": "copy increases len(dst) when src is longer than dst.",
       "correct": false
     },
     {
       "id": 1542,
       "type": "boolean",
-      "text": "Two slices that share an array and overlap see each other’s element writes.",
+      "text": "If two slices reference overlapping parts of the same backing array, writing an element through one slice is visible through the other.",
       "correct": true
     },
     {
       "id": 1543,
       "type": "boolean",
-      "text": "For any slice s with len(s) >= 1, cap(s[1:]) == cap(s)-1.",
+      "text": "For any slice s with len(s) >= 1, cap(s[1:]) == cap(s) - 1.",
       "correct": true
     },
     {
       "id": 1544,
       "type": "boolean",
-      "text": "For a non-empty slice, s[len(s)] is valid and yields the last element.",
+      "text": "For a non-empty slice, s[len(s)] is valid and returns the last element.",
       "correct": false
     },
     {
       "id": 1545,
       "type": "boolean",
-      "text": "make([]int, 2, 8) has length 2.",
+      "text": "A slice created with make([]int, 2, 8) has length 2.",
       "correct": true
     },
     {
       "id": 1546,
       "type": "boolean",
-      "text": "Passing a slice to a function copies the header, not the whole array.",
+      "text": "Passing a slice to a function copies its header, not the entire backing array.",
       "correct": true
     },
     {
       "id": 1547,
       "type": "boolean",
-      "text": "Calling append(s, x) without using the result still increases that variable’s len.",
+      "text": "After t := append(s, x), the length of the original variable s increases by 1.",
       "correct": false
     },
     {
       "id": 1548,
       "type": "boolean",
-      "text": "A slice header stores the elements themselves inside its three fields, with no array.",
+      "text": "A slice header stores the elements directly inside itself, without a backing array.",
       "correct": false
     },
     {
       "id": 1549,
       "type": "recall",
-      "text": "What three fields does a slice header have?",
-      "answer": "A pointer to the backing array, length, and capacity."
+      "text": "What three fields does a slice header contain?",
+      "answer": "A pointer to the backing array, length (len), and capacity (cap)."
     },
     {
       "id": 1550,
@@ -553,20 +553,20 @@
     {
       "id": 1552,
       "type": "recall",
-      "text": "How many elements does copy(dst, src) transfer?",
-      "answer": "min(len(dst), len(src)). dst length does not grow."
+      "text": "How many elements does copy(dst, src) copy?",
+      "answer": "min(len(dst), len(src)). len(dst) does not change."
     },
     {
       "id": 1553,
       "type": "recall",
-      "text": "When can append keep the same backing array?",
-      "answer": "When the new length is not greater than the current capacity."
+      "text": "When does append reuse the existing backing array without allocating a new one?",
+      "answer": "When the new length does not exceed the current capacity (cap)."
     },
     {
       "id": 1554,
       "type": "recall",
-      "text": "What are the elements of make([]int, n) before any write?",
-      "answer": "Zeros — the int zero value."
+      "text": "What are the element values of make([]int, n) right after creation?",
+      "answer": "Zeros — the zero value of int."
     },
     {
       "id": 1555,
@@ -583,26 +583,26 @@
     {
       "id": 1557,
       "type": "recall",
-      "text": "Is []int{} equal to nil?",
-      "answer": "No. Both have length 0, but the empty literal does not compare equal to nil."
+      "text": "Is []int{} == nil true?",
+      "answer": "No, it evaluates to false. The empty literal has length and capacity 0, but it is not nil."
     },
     {
       "id": 1558,
       "type": "recall",
-      "text": "What must you do with append’s result?",
-      "answer": "Assign it: it returns a (possibly new) slice header."
+      "text": "Why do you need to assign the return value of append?",
+      "answer": "append returns an updated slice header (with the new length and possibly a new backing array) without modifying the original variable."
     },
     {
       "id": 1559,
       "type": "recall",
-      "text": "What happens to an array when you write through a slice taken as a[:]?",
-      "answer": "The array’s own element changes: the slice looks at that array."
+      "text": "What happens to array a when you write an element through the slice a[:]?",
+      "answer": "The corresponding element of array a changes, because the slice references that array."
     },
     {
       "id": 1560,
       "type": "recall",
       "text": "What is copied when you pass a slice to a function?",
-      "answer": "Only the header. The backing array is the same until append allocates a new one."
+      "answer": "Only the slice header. The backing array stays the same until append allocates a new one."
     }
   ]
 }

@@ -215,12 +215,12 @@
     {
       "id": 1837,
       "type": "text",
-      "text": "In the GMP model, what are G, M, and P?",
+      "text": "What do G, M, and P stand for in the Go scheduler’s GMP model?",
       "options": [
-        "G goroutine, M OS thread, P logical processor (queue/quota)",
-        "G GC, M mutex, P panic",
-        "Three kinds of goroutines",
-        "G global heap, M malloc, P page"
+        "G — goroutine, M — OS thread, P — logical processor (execution context and local run queue)",
+        "G — garbage collector, M — mutex, P — memory pool",
+        "G — main goroutine, M — child goroutine, P — background process",
+        "G — global heap, M — memory allocator, P — memory page"
       ],
       "correctIndex": 0
     },
@@ -229,180 +229,180 @@
       "type": "text",
       "text": "Why does the Go scheduler use work stealing?",
       "options": [
-        "To kill extra goroutines",
-        "An idle P takes goroutines from another P’s queue",
-        "So every goroutine lives on one M",
-        "It is only for cgo"
+        "To forcefully terminate excess idle goroutines",
+        "So an idle P can take runnable goroutines from another P’s queue",
+        "To migrate all goroutines onto a single dedicated OS thread (M)",
+        "To distribute cgo calls evenly across idle CPU cores"
       ],
       "correctIndex": 1
     },
     {
       "id": 1839,
       "type": "text",
-      "text": "What is async preemption in Go (since 1.14)?",
+      "text": "What is asynchronous preemption (introduced in Go 1.14)?",
       "options": [
-        "A goroutine is preempted only at a function call",
-        "The scheduler waits for an explicit Gosched",
-        "A goroutine can be preempted even in a tight loop, not only at call/syscall",
-        "It disables GC"
+        "Switching goroutines exclusively at function call boundaries",
+        "Preempting a goroutine only after an explicit runtime.Gosched() call",
+        "The ability to preempt a goroutine even inside a tight loop with no function calls or syscalls",
+        "Temporarily disabling garbage collection during long-running loops"
       ],
       "correctIndex": 2
     },
     {
       "id": 1840,
       "type": "text",
-      "text": "What does runtime.LockOSThread do?",
+      "text": "What does runtime.LockOSThread() do?",
       "options": [
-        "Forbids creating goroutines",
-        "Holds the scheduler mutex until main ends",
-        "Sets GOMAXPROCS to 1",
-        "Binds the current goroutine to this OS thread until UnlockOSThread"
+        "Prevents creating new goroutines until UnlockOSThread() is called",
+        "Locks the global scheduler mutex until the program exits",
+        "Temporarily sets GOMAXPROCS to 1",
+        "Pins the current goroutine to its current OS thread until UnlockOSThread() is called"
       ],
       "correctIndex": 3
     },
     {
       "id": 1841,
       "type": "text",
-      "text": "Does a goroutine have a stable id in the language?",
+      "text": "Does a goroutine have a public, stable ID in Go’s standard API?",
       "options": [
-        "No public id: the language does not give one (only debug tricks)",
-        "Yes, runtime.GoroutineID()",
-        "Yes, it is the OS thread number",
-        "Yes, the GOMAXPROCS index"
+        "No: the language intentionally does not expose a public goroutine ID",
+        "Yes: it is returned by runtime.GoroutineID()",
+        "Yes: it is the underlying OS thread ID",
+        "Yes: it is the index of the current logical processor P"
       ],
       "correctIndex": 0
     },
     {
       "id": 1842,
       "type": "text",
-      "text": "Why are thousands of goroutines usually cheaper than thousands of OS threads?",
+      "text": "Why are thousands of goroutines usually much cheaper than thousands of OS threads?",
       "options": [
-        "Goroutines have no stack",
-        "Small growable stacks and a user scheduler, not a full kernel context each",
-        "They always sleep",
-        "One thread runs them forever"
+        "Goroutines do not have a call stack at all",
+        "Goroutines use small growable stacks and a user-space scheduler without kernel context-switch overhead",
+        "Goroutines cannot run in parallel and require no synchronization",
+        "All goroutines are interpreted without allocating system memory"
       ],
       "correctIndex": 1
     },
     {
       "id": 1843,
       "type": "text",
-      "text": "Why does the runtime have a sysmon thread?",
+      "text": "What is the role of the runtime’s background sysmon thread?",
       "options": [
-        "It is the only thread that runs main",
-        "It compiles packages",
-        "Background monitoring: long syscalls, preemption, timers",
-        "It stores every goroutine stack"
+        "It is the sole OS thread that executes the main function",
+        "It handles lazy compilation of packages at runtime",
+        "It monitors long syscalls, triggers preemption, polls the netpoller, and initiates periodic GC",
+        "It stores and frees the stacks of all completed goroutines"
       ],
       "correctIndex": 2
     },
     {
       "id": 1844,
       "type": "text",
-      "text": "Why is a cgo call often more expensive than ordinary goroutine work?",
+      "text": "Why is calling a C function via cgo usually more expensive than a regular Go function call?",
       "options": [
-        "cgo is forbidden together with go",
-        "cgo disables GC forever",
-        "The compiler rejects mixing C and Go",
-        "It must enter a thread that can call C, which breaks cheap G switching"
+        "cgo calls are forbidden inside goroutines started with go",
+        "Every cgo call completely pauses the garbage collector until it returns",
+        "The runtime spawns a new OS process for each cgo call",
+        "It must switch from the Go stack to the OS thread’s C stack and exit Go scheduler management"
       ],
       "correctIndex": 3
     },
     {
       "id": 1845,
       "type": "boolean",
-      "text": "The language spec gives a goroutine a stable numeric id.",
+      "text": "The Go specification and standard library provide a stable numeric goroutine ID.",
       "correct": false
     },
     {
       "id": 1846,
       "type": "boolean",
-      "text": "Work stealing lets an idle P take work from another P’s queue.",
+      "text": "Work stealing allows an idle P to take runnable goroutines from another P’s queue.",
       "correct": true
     },
     {
       "id": 1847,
       "type": "boolean",
-      "text": "Since Go 1.14 a tight loop with no calls need not spin forever without preemption.",
+      "text": "Starting with Go 1.14, a tight loop with no function calls can be preempted by the scheduler.",
       "correct": true
     },
     {
       "id": 1848,
       "type": "boolean",
-      "text": "LockOSThread pins the goroutine to the current OS thread.",
+      "text": "runtime.LockOSThread() pins the current goroutine to its current OS thread.",
       "correct": true
     },
     {
       "id": 1849,
       "type": "boolean",
-      "text": "P in GMP is an operating-system thread.",
+      "text": "In the GMP model, P represents an operating-system thread.",
       "correct": false
     },
     {
       "id": 1850,
       "type": "boolean",
-      "text": "Creating a goroutine is usually more expensive than creating an OS thread.",
+      "text": "Creating a goroutine is usually more expensive in memory and time than creating an OS thread.",
       "correct": false
     },
     {
       "id": 1851,
       "type": "boolean",
-      "text": "M in GMP is an OS thread that can run Go code.",
+      "text": "In the GMP model, M represents an OS thread that can execute Go code.",
       "correct": true
     },
     {
       "id": 1852,
       "type": "boolean",
-      "text": "The Go scheduler guarantees fairness: every goroutine gets CPU in a fixed quantum.",
+      "text": "The Go scheduler guarantees strict fairness: every goroutine is guaranteed CPU time within a fixed time slice.",
       "correct": false
     },
     {
       "id": 1853,
       "type": "recall",
-      "text": "What are G, M, and P in the Go scheduler?",
-      "answer": "G goroutine, M OS thread, P the resource/queue for running Go code."
+      "text": "What do G, M, and P represent in the Go scheduler?",
+      "answer": "G — goroutine, M — OS thread, P — logical processor (execution context and local run queue)."
     },
     {
       "id": 1854,
       "type": "recall",
-      "text": "What is scheduler work stealing?",
-      "answer": "An idle P takes goroutines from another P’s queue (or the global one)."
+      "text": "What is work stealing in the Go scheduler?",
+      "answer": "A mechanism where an idle P takes runnable goroutines from another P’s queue (or from the global run queue)."
     },
     {
       "id": 1855,
       "type": "recall",
-      "text": "What did async preemption (Go 1.14) change?",
-      "answer": "A goroutine can be preempted without a function call, including in a tight loop."
+      "text": "What did asynchronous preemption (Go 1.14) change?",
+      "answer": "It allowed the scheduler to preempt goroutines even in tight loops without function calls or syscalls."
     },
     {
       "id": 1856,
       "type": "recall",
-      "text": "What does runtime.LockOSThread do?",
-      "answer": "Pins the current goroutine to the current OS thread until UnlockOSThread."
+      "text": "What does runtime.LockOSThread() do?",
+      "answer": "Pins the current goroutine to the current OS thread until UnlockOSThread() is called (or the goroutine exits)."
     },
     {
       "id": 1857,
       "type": "recall",
-      "text": "Does a goroutine have an id in the language?",
-      "answer": "No stable public identifier."
+      "text": "Does a goroutine have a public ID in Go’s standard API?",
+      "answer": "No: Go intentionally does not expose a public goroutine ID."
     },
     {
       "id": 1858,
       "type": "recall",
       "text": "Why are goroutines cheaper than OS threads?",
-      "answer": "Small growable stacks and a user-space scheduler, not a full kernel context each."
+      "answer": "Small dynamically growable stacks and user-space scheduling without costly kernel context switches."
     },
     {
       "id": 1859,
       "type": "recall",
-      "text": "Why does the runtime have sysmon?",
-      "answer": "Background: long syscalls, preemption, timers, and scheduler health."
+      "text": "Why does the Go runtime have a background sysmon thread?",
+      "answer": "For background monitoring (without a P): retaking P from long syscalls, triggering preemption, polling the netpoller, and initiating periodic GC."
     },
     {
       "id": 1860,
       "type": "recall",
-      "text": "Why is cgo more expensive than ordinary goroutine switching?",
-      "answer": "A thread that can call C is required; cheap G switching breaks down there."
+      "text": "Why is a cgo call more expensive than a regular Go function call?",
+      "answer": "It requires switching from the Go stack to the OS thread’s C stack and leaving Go scheduler control, adding transition overhead."
     }
   ]
 }

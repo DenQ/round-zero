@@ -527,482 +527,482 @@
     {
       "id": 2281,
       "type": "text",
-      "text": "Should you store Context as a long-lived struct field?",
+      "text": "Should you store a context.Context as a long-lived struct field?",
       "options": [
-        "No. Pass it as an argument on each call",
-        "Yes, it simplifies DI",
-        "Yes, if it is *http.Server",
-        "Yes, instead of Background"
+        "No: pass the context explicitly as an argument to each method or function that needs it",
+        "Yes, it simplifies dependency injection and avoids an extra parameter",
+        "Yes, it is required for all HTTP handlers and *http.Server instances",
+        "Yes, so you do not have to call context.Background() in every struct method"
       ],
       "correctIndex": 0
     },
     {
       "id": 2282,
       "type": "text",
-      "text": "When is an HTTP server Request.Context() canceled?",
+      "text": "When is Request.Context() canceled by Go's standard HTTP server?",
       "options": [
-        "Only on WriteTimeout",
-        "When the client disconnects or the request ends",
-        "Never",
-        "On every Write"
+        "Only when the http.Server WriteTimeout expires",
+        "When the client disconnects, the request is canceled, or ServeHTTP returns",
+        "Never: server Request.Context() is only canceled manually inside the handler",
+        "After every ResponseWriter.Write call while streaming the response body"
       ],
       "correctIndex": 1
     },
     {
       "id": 2283,
       "type": "text",
-      "text": "When do you take context.TODO() instead of Background()?",
+      "text": "When should you use context.TODO() instead of context.Background()?",
       "options": [
-        "In every HTTP handler",
-        "Instead of Err()",
-        "When the parent context is not clear yet",
-        "For signal cancel"
+        "In every HTTP handler as the root context for the request",
+        "Instead of checking ctx.Err() before starting a long-running operation",
+        "When it is not yet clear which parent context to thread through (for example, during refactoring)",
+        "To create a context that automatically cancels on OS signals"
       ],
       "correctIndex": 2
     },
     {
       "id": 2284,
       "type": "text",
-      "text": "How do you detach background work from request cancel?",
+      "text": "How do you properly detach background work from an incoming HTTP request's cancellation?",
       "options": [
-        "Pass nil",
-        "Call Done() twice",
-        "Copy the Context struct",
-        "context.WithoutCancel or a new Background"
+        "Pass nil instead of a context to the spawned goroutine",
+        "Call ctx.Done() twice to reset the cancellation state",
+        "Copy the context struct by value before passing it to the goroutine",
+        "Use context.WithoutCancel(ctx) (to keep values) or start from a fresh context.Background()"
       ],
       "correctIndex": 3
     },
     {
       "id": 2285,
       "type": "text",
-      "text": "Should you write your own type that implements Context?",
+      "text": "Do you normally need to write your own custom type implementing context.Context?",
       "options": [
-        "Usually no: the context package functions are enough",
-        "Yes, in every service",
-        "Yes, otherwise Value does not work",
-        "Yes, for http.Request"
+        "Usually no: the standard constructors in package context cover almost all use cases",
+        "Yes, every service is expected to define its own Context type for business logic",
+        "Yes, otherwise custom values cannot be passed through Value",
+        "Yes, otherwise a context cannot be attached to an http.Request"
       ],
       "correctIndex": 0
     },
     {
       "id": 2286,
       "type": "text",
-      "text": "What should you do if ctx.Err() is already set before new work?",
+      "text": "What should you do if ctx.Err() is already non-nil before starting a new operation?",
       "options": [
-        "Ignore it and continue",
-        "Do not start the work; return that error",
-        "Call Background()",
-        "Clear Err with WithValue"
+        "Ignore the error, execute the operation, and check the context afterward",
+        "Do not start the work and return ctx.Err() (or context.Cause(ctx)) immediately",
+        "Replace the context with context.Background() and continue execution",
+        "Clear the cancellation error by wrapping the context with context.WithValue"
       ],
       "correctIndex": 1
     },
     {
       "id": 2287,
       "type": "text",
-      "text": "Why prefer AfterFunc over a goroutine on <-ctx.Done() for a short callback?",
+      "text": "Why is context.AfterFunc preferable to spawning a goroutine waiting on <-ctx.Done() for a short cleanup callback?",
       "options": [
-        "AfterFunc is synchronous",
-        "AfterFunc cancels the parent",
-        "You can stop it before start and avoid managing an extra goroutine yourself",
-        "It changes Err to Cause"
+        "AfterFunc executes the callback synchronously in the goroutine that calls cancel()",
+        "AfterFunc automatically cancels the parent context if the callback fails",
+        "You can unregister the callback with stop() before it runs and avoid manually managing an extra waiting goroutine",
+        "AfterFunc automatically replaces ctx.Err() with context.Cause(ctx)"
       ],
       "correctIndex": 2
     },
     {
       "id": 2288,
       "type": "text",
-      "text": "How does errgroup relate to Context?",
+      "text": "How does golang.org/x/sync/errgroup integrate with context.Context?",
       "options": [
-        "errgroup forbids Context",
-        "Each Go ignores ctx",
-        "Wait never cancels ctx",
-        "WithContext cancels the rest on the first error"
+        "errgroup forbids passing context.Context into launched tasks",
+        "Each function passed to g.Go receives an isolated context.Background()",
+        "The context from errgroup.WithContext stays active even after g.Wait() returns",
+        "errgroup.WithContext returns a derived context that is canceled on the first non-nil task error (or when Wait returns)"
       ],
       "correctIndex": 3
     },
     {
       "id": 2289,
       "type": "text",
-      "text": "What does Request.Clone(ctx) do?",
+      "text": "What does (*http.Request).Clone(ctx) do?",
       "options": [
-        "A copy of the request with that context",
-        "Cancels the original request",
-        "Changes the URL",
-        "Nothing if ctx is already canceled"
+        "Returns a deep copy of the request with its context set to ctx",
+        "Cancels the original request's context and reuses its internal buffers",
+        "Mutates the original request's URL and headers in place",
+        "Skips copying and returns nil if the given ctx is already canceled"
       ],
       "correctIndex": 0
     },
     {
       "id": 2290,
       "type": "text",
-      "text": "Why are two *int pointers different WithValue keys?",
+      "text": "Why are two distinct *int pointers (for example, from separate new(int) calls) different keys in context.WithValue?",
       "options": [
-        "The ints are compared by value",
-        "Pointer identity is compared",
-        "WithValue forbids pointers",
-        "They always collide"
+        "Because WithValue dereferences pointers and compares only stack addresses",
+        "Because pointer keys are compared by pointer identity (address), not by the pointed-to value",
+        "Because WithValue forbids using pointer types as keys",
+        "Because each WithValue call allocates a new random address for the key"
       ],
       "correctIndex": 1
     },
     {
       "id": 2291,
       "type": "text",
-      "text": "If the parent is already DeadlineExceeded, what Err does a WithCancel child have?",
+      "text": "If a parent context has already ended with context.DeadlineExceeded, what does Err() return on a child created with WithCancel?",
       "options": [
-        "nil",
-        "Canceled",
-        "DeadlineExceeded",
-        "panic"
+        "nil, until the child's own cancel() function is called",
+        "context.Canceled, because the child was created via WithCancel",
+        "context.DeadlineExceeded, inheriting the parent's termination error",
+        "It panics because WithCancel cannot be called on an expired context"
       ],
       "correctIndex": 2
     },
     {
       "id": 2292,
       "type": "text",
-      "text": "Can you still read Value after cancel?",
+      "text": "Can you still read values via ctx.Value(key) after a context has been canceled?",
       "options": [
-        "No, Value becomes nil",
-        "Only until Done closes",
-        "Only through Cause",
-        "Yes. Values are independent of cancel"
+        "No: once canceled, all Value() calls immediately return nil",
+        "Only until the Done() channel finishes closing",
+        "Only indirectly by extracting them from context.Cause(ctx)",
+        "Yes: stored values remain readable independently of cancellation"
       ],
       "correctIndex": 3
     },
     {
       "id": 2293,
       "type": "text",
-      "text": "Why is starting work after Done is already closed risky?",
+      "text": "Why is it harmful to start expensive work without checking whether ctx.Done() is already closed?",
       "options": [
-        "The work keeps using time after the request was canceled",
-        "Go inserts a panic",
-        "Err becomes nil",
-        "The select spec forbids it"
+        "The work wastes CPU, memory, and I/O even though the caller has already canceled the request",
+        "The Go runtime panics whenever network I/O is attempted with a canceled context",
+        "ctx.Err() automatically resets to nil once new work begins",
+        "The Go specification forbids calling functions when Done() is already closed"
       ],
       "correctIndex": 0
     },
     {
       "id": 2294,
       "type": "text",
-      "text": "Do you need a custom Context to add a Value?",
+      "text": "Do you need to implement a custom context.Context type just to attach a value?",
       "options": [
-        "Yes, always",
-        "No. WithValue is enough",
-        "Yes, if the key is a struct",
-        "Yes, for HTTP"
+        "Yes, each new key requires its own type implementing Context",
+        "No: the standard context.WithValue function is sufficient",
+        "Yes, whenever the key is a struct type",
+        "Yes, whenever the context is used with net/http"
       ],
       "correctIndex": 1
     },
     {
       "id": 2295,
       "type": "text",
-      "text": "What happens to Cause if the parent timeout fires first, then the child cancel runs?",
+      "text": "What does context.Cause(child) return if the parent's timeout expired first and the child's cancel(err) was called afterward?",
       "options": [
-        "The child cause always wins",
-        "Err becomes nil",
-        "The first recorded reason wins (the parent timeout)",
-        "Both errors are Join’d"
+        "The error passed to the child's cancel(err), because it is more specific",
+        "nil, because two different causes conflict with each other",
+        "The first recorded cause (the parent's timeout); later cancellations do not overwrite it",
+        "A combined error produced with errors.Join"
       ],
       "correctIndex": 2
     },
     {
       "id": 2296,
       "type": "text",
-      "text": "Request.WithContext does not mutate the original request. What does it do?",
+      "text": "(*http.Request).WithContext does not mutate the original request. What does it return?",
       "options": [
-        "It panics",
-        "It writes a Header",
-        "It cancels the old ctx",
-        "It returns a shallow copy with the new context"
+        "It panics if the original request already has a context attached",
+        "It writes the context metadata into the original request's HTTP headers",
+        "It cancels the original request's previous context and returns nil",
+        "It returns a shallow copy of *http.Request with the new context"
       ],
       "correctIndex": 3
     },
     {
       "id": 2297,
       "type": "text",
-      "text": "For an outgoing HTTP client call, which context goes to NewRequestWithContext?",
+      "text": "Which context should you pass to http.NewRequestWithContext for an outgoing HTTP client call?",
       "options": [
-        "The caller context, so the request can be canceled",
-        "Always TODO",
-        "nil",
-        "Another Request’s context without Clone"
+        "The caller's context (or a derived timeout context), so the request can be canceled from outside",
+        "Always context.TODO(), to stay independent of incoming timeouts",
+        "nil, because http.Client automatically creates an internal context",
+        "Another *http.Request's context without cloning or considering its lifetime"
       ],
       "correctIndex": 0
     },
     {
       "id": 2298,
       "type": "text",
-      "text": "Are Canceled and DeadlineExceeded distinct values under ==?",
+      "text": "Are context.Canceled and context.DeadlineExceeded distinct values when compared with ==?",
       "options": [
-        "No, they are one sentinel",
-        "Yes. They are different sentinel errors",
-        "Only through Cause",
-        "Only in tests"
+        "No: they are aliases for the exact same sentinel error value",
+        "Yes: they are two distinct sentinel errors distinguishable with == and errors.Is",
+        "They can only be distinguished via context.Cause, not via ctx.Err()",
+        "They are distinct only when running with the -race detector"
       ],
       "correctIndex": 1
     },
     {
       "id": 2299,
       "type": "text",
-      "text": "Why must fire-and-forget work after a handler not use Request.Context()?",
+      "text": "Why must a fire-and-forget background goroutine launched from an HTTP handler not use Request.Context()?",
       "options": [
-        "Context cannot be passed into a goroutine",
-        "Values disappear",
-        "The request context is canceled when the handler returns",
-        "http.Request forbids goroutines"
+        "Because context.Context is not safe to pass across goroutines",
+        "Because WithValue entries disappear as soon as a new goroutine starts",
+        "Because the server cancels Request.Context() as soon as the handler returns",
+        "Because net/http forbids spawning goroutines inside ServeHTTP"
       ],
       "correctIndex": 2
     },
     {
       "id": 2300,
       "type": "text",
-      "text": "What about a second AfterFunc stop after a successful first?",
+      "text": "What does a second call to stop() from context.AfterFunc return after the first call already returned true?",
       "options": [
-        "panic",
-        "true again",
-        "It blocks",
-        "false: the callback is no longer pending"
+        "It panics because the same callback is being unregistered twice",
+        "It returns true again to confirm the callback did not run",
+        "It blocks forever waiting for the context to finish",
+        "It returns false because the callback was already unregistered and is no longer pending"
       ],
       "correctIndex": 3
     },
     {
       "id": 2301,
       "type": "boolean",
-      "text": "Storing Context as a long-lived struct field is an anti-pattern.",
+      "text": "Storing a context.Context as a long-lived struct field is considered an anti-pattern in Go.",
       "correct": true
     },
     {
       "id": 2302,
       "type": "boolean",
-      "text": "Request.Context() stays live long after the HTTP handler returns.",
+      "text": "After an HTTP handler returns, Request.Context() remains active for a long time.",
       "correct": false
     },
     {
       "id": 2303,
       "type": "boolean",
-      "text": "WithoutCancel is a way to detach work from request cancellation.",
+      "text": "context.WithoutCancel is a clean way to detach background work from request cancellation while keeping WithValue entries.",
       "correct": true
     },
     {
       "id": 2304,
       "type": "boolean",
-      "text": "A custom Context type is usually unnecessary.",
+      "text": "Implementing a custom type that satisfies context.Context is usually unnecessary in practice.",
       "correct": true
     },
     {
       "id": 2305,
       "type": "boolean",
-      "text": "You may start new work even if ctx.Err() is already set.",
+      "text": "Before starting expensive work, it is fine to ignore a non-nil ctx.Err() and proceed anyway.",
       "correct": false
     },
     {
       "id": 2306,
       "type": "boolean",
-      "text": "Value remains readable after cancel.",
+      "text": "Values stored with context.WithValue remain readable even after the context has been canceled.",
       "correct": true
     },
     {
       "id": 2307,
       "type": "boolean",
-      "text": "Clone attaches the new context to the copy, not the original request.",
+      "text": "(*http.Request).Clone(ctx) attaches the new context to the returned copy without modifying the original *http.Request.",
       "correct": true
     },
     {
       "id": 2308,
       "type": "boolean",
-      "text": "errgroup.WithContext cancels the group on the first error.",
+      "text": "The context returned by errgroup.WithContext is canceled on the first non-nil error returned by a goroutine in the group.",
       "correct": true
     },
     {
       "id": 2309,
       "type": "boolean",
-      "text": "Background() is a normal root in main when there is no incoming ctx.",
+      "text": "Using context.Background() in main as the root context when there is no incoming context is idiomatic.",
       "correct": true
     },
     {
       "id": 2310,
       "type": "boolean",
-      "text": "TODO() and Background() are interchangeable with no meaning difference for readers.",
+      "text": "context.TODO() and context.Background() convey the exact same intent to human readers and static analyzers.",
       "correct": false
     },
     {
       "id": 2311,
       "type": "boolean",
-      "text": "Two pointer keys from different new(int) do not collide.",
+      "text": "Two pointer keys allocated by separate new(int) calls do not collide in context.WithValue.",
       "correct": true
     },
     {
       "id": 2312,
       "type": "boolean",
-      "text": "A WithCancel child of an already expired parent gets Canceled, not DeadlineExceeded.",
+      "text": "A WithCancel child of an already-expired parent gets context.Canceled rather than context.DeadlineExceeded.",
       "correct": false
     },
     {
       "id": 2313,
       "type": "boolean",
-      "text": "An AfterFunc callback can be stopped before it starts running.",
+      "text": "A callback registered via context.AfterFunc can be prevented from running by calling stop() before it starts.",
       "correct": true
     },
     {
       "id": 2314,
       "type": "boolean",
-      "text": "http.Request.WithContext mutates the receiver in place.",
+      "text": "(*http.Request).WithContext mutates the receiver request's context in place.",
       "correct": false
     },
     {
       "id": 2315,
       "type": "boolean",
-      "text": "An outgoing client context should be able to cancel RoundTrip.",
+      "text": "The context attached to an outgoing HTTP request allows canceling an in-flight RoundTrip on cancel or timeout.",
       "correct": true
     },
     {
       "id": 2316,
       "type": "boolean",
-      "text": "Canceled and DeadlineExceeded are the same sentinel.",
+      "text": "context.Canceled and context.DeadlineExceeded are the same sentinel error.",
       "correct": false
     },
     {
       "id": 2317,
       "type": "boolean",
-      "text": "The first recorded Cause is not overwritten by a later child cancel.",
+      "text": "The first recorded cancellation Cause is not overwritten by a later child cancel(err).",
       "correct": true
     },
     {
       "id": 2318,
       "type": "boolean",
-      "text": "A timeout of 0 yields DeadlineExceeded immediately.",
+      "text": "Creating a context with context.WithTimeout(parent, 0) immediately yields an expired context with context.DeadlineExceeded.",
       "correct": true
     },
     {
       "id": 2319,
       "type": "boolean",
-      "text": "You must implement Context yourself to use WithValue.",
+      "text": "You must implement your own context.Context type in order to use context.WithValue.",
       "correct": false
     },
     {
       "id": 2320,
       "type": "boolean",
-      "text": "Done can be received from again: the channel is already closed.",
+      "text": "You can receive from an already-closed ctx.Done() channel as many times as needed; each receive immediately returns the zero value.",
       "correct": true
     },
     {
       "id": 2321,
       "type": "recall",
-      "text": "Where does Context belong: a long-lived field or an argument?",
-      "answer": "As an argument of each call."
+      "text": "How should context.Context be passed in Go: stored as a long-lived struct field or passed as an argument?",
+      "answer": "Passed as the first argument to each call."
     },
     {
       "id": 2322,
       "type": "recall",
-      "text": "When does the server cancel Request.Context()?",
-      "answer": "When the client disconnects or the request finishes."
+      "text": "When does Go's standard HTTP server cancel Request.Context()?",
+      "answer": "When the client disconnects, the request is canceled, or ServeHTTP returns."
     },
     {
       "id": 2323,
       "type": "recall",
-      "text": "How do you detach work from an incoming ctx cancel?",
-      "answer": "WithoutCancel or a new Background."
+      "text": "How can you detach background work from an incoming context's cancellation?",
+      "answer": "With context.WithoutCancel(ctx) or a fresh context.Background()."
     },
     {
       "id": 2324,
       "type": "recall",
-      "text": "Should you implement your own Context?",
-      "answer": "Usually no."
+      "text": "Do typical Go projects need a custom implementation of context.Context?",
+      "answer": "Usually no: the standard functions in package context are enough."
     },
     {
       "id": 2325,
       "type": "recall",
-      "text": "What if ctx.Err() != nil before starting work?",
-      "answer": "Do not start; return the error."
+      "text": "What should you do if ctx.Err() is already non-nil before starting an operation?",
+      "answer": "Do not start the operation and return the context error immediately."
     },
     {
       "id": 2326,
       "type": "recall",
-      "text": "Which context for outgoing NewRequestWithContext?",
-      "answer": "The caller’s context, to cancel the request."
+      "text": "Which context should be passed to http.NewRequestWithContext for an outgoing HTTP request?",
+      "answer": "The caller's context (optionally with a timeout), so the request can be canceled."
     },
     {
       "id": 2327,
       "type": "recall",
-      "text": "What does errgroup.WithContext cancel on error?",
-      "answer": "The group context and the remaining goroutines."
+      "text": "What does errgroup.WithContext cancel when one goroutine returns an error?",
+      "answer": "The group's derived context, signaling the remaining goroutines to stop."
     },
     {
       "id": 2328,
       "type": "recall",
-      "text": "When TODO instead of Background?",
-      "answer": "When the parent ctx is not clear yet."
+      "text": "When should you use context.TODO() instead of context.Background()?",
+      "answer": "When it is not yet clear which parent context to pass, or during incremental refactoring."
     },
     {
       "id": 2329,
       "type": "recall",
-      "text": "Does Value survive cancel?",
-      "answer": "Yes."
+      "text": "Do context.WithValue entries remain accessible after the context is canceled?",
+      "answer": "Yes, values live independently of cancellation."
     },
     {
       "id": 2330,
       "type": "recall",
-      "text": "Does WithContext mutate the original *Request?",
-      "answer": "No. It returns a copy."
+      "text": "Does (*http.Request).WithContext mutate the original *http.Request?",
+      "answer": "No, it returns a shallow copy of the request with the new context."
     },
     {
       "id": 2331,
       "type": "recall",
-      "text": "What Err does a child have if the parent is already DeadlineExceeded?",
-      "answer": "DeadlineExceeded."
+      "text": "What does Err() return on a WithCancel child if its parent has already ended with DeadlineExceeded?",
+      "answer": "context.DeadlineExceeded."
     },
     {
       "id": 2332,
       "type": "recall",
-      "text": "Why not give a background goroutine Request.Context() after the handler?",
-      "answer": "The request context is canceled when the handler returns."
+      "text": "Why shouldn't a background goroutine that outlives an HTTP handler receive Request.Context()?",
+      "answer": "Because Request.Context() is canceled as soon as the handler returns."
     },
     {
       "id": 2333,
       "type": "recall",
-      "text": "What does a second AfterFunc stop return after a successful first?",
+      "text": "What does a second call to stop() from context.AfterFunc return after the first call already canceled the callback?",
       "answer": "false."
     },
     {
       "id": 2334,
       "type": "recall",
-      "text": "How does Clone relate to context?",
-      "answer": "The request copy carries the given ctx."
+      "text": "How does (*http.Request).Clone(ctx) handle the provided context?",
+      "answer": "It returns a deep copy of the request with its context set to ctx."
     },
     {
       "id": 2335,
       "type": "recall",
-      "text": "Are Canceled and DeadlineExceeded one sentinel?",
-      "answer": "No. They are different."
+      "text": "Are context.Canceled and context.DeadlineExceeded the same sentinel error?",
+      "answer": "No, they are two distinct sentinel errors."
     },
     {
       "id": 2336,
       "type": "recall",
-      "text": "How do you register a done callback without your own goroutine?",
+      "text": "Which function registers a callback on context completion without manually running a waiting goroutine?",
       "answer": "context.AfterFunc."
     },
     {
       "id": 2337,
       "type": "recall",
-      "text": "Who wins in Cause: a later child cancel or an already expired parent?",
-      "answer": "The parent’s already recorded reason."
+      "text": "Which cause wins in context.Cause: a later child cancel(err) or an already-expired parent timeout?",
+      "answer": "The parent's already-recorded cause (the first cause wins)."
     },
     {
       "id": 2338,
       "type": "recall",
-      "text": "Which error does a 0 timeout produce at once?",
-      "answer": "DeadlineExceeded."
+      "text": "Which error does context.WithTimeout with a 0 timeout produce immediately?",
+      "answer": "context.DeadlineExceeded."
     },
     {
       "id": 2339,
       "type": "recall",
-      "text": "How are pointer keys compared in Value?",
-      "answer": "By pointer identity."
+      "text": "How are pointer keys compared in context.WithValue?",
+      "answer": "By pointer identity (address), not by the value pointed to."
     },
     {
       "id": 2340,
       "type": "recall",
-      "text": "Can you receive again from an already closed Done?",
-      "answer": "Yes."
+      "text": "Can you receive again from an already-closed ctx.Done() channel?",
+      "answer": "Yes, receiving from a closed channel always returns the zero value immediately."
     }
   ]
 }

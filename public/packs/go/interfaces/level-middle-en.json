@@ -215,194 +215,194 @@
     {
       "id": 2877,
       "type": "text",
-      "text": "What does a type switch choose a case by?",
+      "text": "What does a type switch in Go use to select a matching case branch?",
       "options": [
-        "By the dynamic type of the value",
-        "By the dynamic value, like an ordinary switch",
-        "By the type package name",
-        "By the method count of the static type"
+        "The dynamic type stored in the interface value",
+        "The dynamic value itself, just like an ordinary expression switch",
+        "The import path of the package where the concrete type is declared",
+        "The number of methods in the interface's static type"
       ],
       "correctIndex": 0
     },
     {
       "id": 2878,
       "type": "text",
-      "text": "Which type-switch case matches a nil interface?",
+      "text": "Which case in a type switch matches a nil interface value?",
       "options": [
-        "case any",
-        "case nil",
-        "case interface{}",
-        "The first case with a concrete type"
+        "case any, since any matches every value including nil",
+        "case nil (or default if no case nil is present)",
+        "case interface{}, because it accepts any empty interface",
+        "The first case listing a concrete pointer type"
       ],
       "correctIndex": 1
     },
     {
       "id": 2879,
       "type": "text",
-      "text": "What does an interface gain by embedding other interfaces?",
+      "text": "What does an interface gain when it embeds other interfaces?",
       "options": [
-        "Fields of embedded structs",
-        "Only the name of the first interface",
-        "The union of their method sets",
-        "A shared dynamic type"
+        "All exported fields from structs implementing those interfaces",
+        "Only the name and package identity of the first embedded interface",
+        "The union of the method sets of all embedded interfaces",
+        "A shared dynamic type descriptor across all implementations"
       ],
       "correctIndex": 2
     },
     {
       "id": 2880,
       "type": "text",
-      "text": "When does == of two interface values panic?",
+      "text": "When does comparing two interface values with == trigger a runtime panic?",
       "options": [
-        "When the dynamic types differ",
-        "When both values are nil",
-        "When both static types are empty",
-        "When the dynamic types are identical and that type is not comparable"
+        "Whenever the two interface values hold different dynamic types",
+        "Whenever both interface values are nil",
+        "Whenever both variables have the empty interface as their static type",
+        "When both hold the same dynamic type and that type is not comparable"
       ],
       "correctIndex": 3
     },
     {
       "id": 2881,
       "type": "text",
-      "text": "What does assigning nil to an interface variable do?",
+      "text": "What happens when you assign nil directly to an interface variable?",
       "options": [
-        "It clears both the dynamic type and the value",
-        "It stores the integer 0",
-        "It changes only the value; the type stays",
-        "The compiler rejects it"
+        "Both its dynamic type and its dynamic value are cleared to nil",
+        "The runtime stores the zero integer value 0 inside the interface",
+        "Only its dynamic value is cleared while the previous dynamic type remains",
+        "The compiler rejects the assignment unless nil is cast to a concrete pointer"
       ],
       "correctIndex": 0
     },
     {
       "id": 2882,
       "type": "text",
-      "text": "What does fmt do with a value whose dynamic type has String() string?",
+      "text": "How does package fmt format a value whose dynamic type implements String() string?",
       "options": [
-        "Prints the type name",
-        "Calls that method for the default format",
-        "Ignores the method when the value is stored in any",
-        "Requires the static type to be fmt.Stringer"
+        "It prints only the reflect type name instead of the struct fields",
+        "It invokes the String() method for default formatting verbs such as %v and %s",
+        "It ignores String() whenever the value is passed through an any parameter",
+        "It calls String() only if the caller's static type is explicitly fmt.Stringer"
       ],
       "correctIndex": 1
     },
     {
       "id": 2883,
       "type": "text",
-      "text": "What matches a type-switch case whose type is itself an interface?",
+      "text": "What values match a type-switch case whose listed type is itself an interface?",
       "options": [
-        "Only a value whose dynamic type is that exact interface",
-        "Only nil",
-        "Any dynamic type that implements it",
-        "Any type with the same number of fields"
+        "Only a value whose static type was originally that exact interface",
+        "Only a nil interface value without a concrete type",
+        "Any non-nil value whose dynamic type implements that interface",
+        "Any struct type with the same number of exported fields"
       ],
       "correctIndex": 2
     },
     {
       "id": 2884,
       "type": "text",
-      "text": "Does a type assert from a defined type to its underlying type succeed?",
+      "text": "Does a type assertion from a defined type (e.g. type MyInt int) to its underlying type (int) succeed?",
       "options": [
-        "Yes, the underlying type always matches",
-        "Yes, when the underlying type is int",
-        "Yes, after a conversion through any",
-        "No. A defined type and its underlying type are different types"
+        "Yes: a type assertion always matches the underlying type",
+        "Yes, whenever the underlying type is a predeclared numeric type like int",
+        "Yes, as long as the value was first boxed into any",
+        "No: a defined type and its underlying type are distinct types in Go"
       ],
       "correctIndex": 3
     },
     {
       "id": 2885,
       "type": "boolean",
-      "text": "fallthrough is allowed in a type switch.",
+      "text": "The fallthrough statement is allowed inside a type switch in Go.",
       "correct": false
     },
     {
       "id": 2886,
       "type": "boolean",
-      "text": "One type-switch case can list several types.",
+      "text": "A single case clause in a type switch can list multiple comma-separated types.",
       "correct": true
     },
     {
       "id": 2887,
       "type": "boolean",
-      "text": "In the default branch, the variable from switch v := x.(type) has the type of x.",
+      "text": "In the default branch of switch v := x.(type), the variable v has the same static type as x.",
       "correct": true
     },
     {
       "id": 2888,
       "type": "boolean",
-      "text": "Identical structs made of comparable fields compare equal through an interface.",
+      "text": "Two identical structs whose fields are all comparable compare equal with == even when stored in interfaces.",
       "correct": true
     },
     {
       "id": 2889,
       "type": "boolean",
-      "text": "Assigning an interface to any sets the dynamic type to that interface type.",
+      "text": "Assigning a non-nil interface value to an any variable sets the dynamic type to the source interface type.",
       "correct": false
     },
     {
       "id": 2890,
       "type": "boolean",
-      "text": "A type with Error() string can be stored in an error variable.",
+      "text": "Any concrete type implementing Error() string satisfies the built-in error interface.",
       "correct": true
     },
     {
       "id": 2891,
       "type": "boolean",
-      "text": "With no case nil, a nil interface in a type switch hits default.",
+      "text": "If a type switch has no case nil, a nil interface value enters the default branch (if present).",
       "correct": true
     },
     {
       "id": 2892,
       "type": "boolean",
-      "text": "In a single-type case, the type-switch short variable has that case type.",
+      "text": "In a type-switch case listing a single type T, the short variable v from switch v := x.(type) has type T.",
       "correct": true
     },
     {
       "id": 2893,
       "type": "recall",
-      "text": "What form does a type-switch expression use?",
+      "text": "What expression syntax introduces a type switch in Go?",
       "answer": "x.(type)."
     },
     {
       "id": 2894,
       "type": "recall",
-      "text": "What type does the short variable have in a case that lists several types?",
-      "answer": "The type of the switch expression, not one of the listed types."
+      "text": "What type does the short variable v have in a type-switch case that lists multiple types?",
+      "answer": "The static type of the switched expression x, not any single listed type."
     },
     {
       "id": 2895,
       "type": "recall",
-      "text": "What method does the error interface require?",
+      "text": "What method signature does the built-in error interface require?",
       "answer": "Error() string."
     },
     {
       "id": 2896,
       "type": "recall",
-      "text": "When does s.(Big) succeed if the static type of s has fewer methods than Big?",
-      "answer": "When the dynamic type implements Big."
+      "text": "When does the type assertion s.(Big) succeed if s's static interface type has fewer methods than Big?",
+      "answer": "When the dynamic type stored in s implements all methods of Big."
     },
     {
       "id": 2897,
       "type": "recall",
-      "text": "What besides methods does embedding an interface add to the outer interface?",
-      "answer": "Nothing. An interface has no fields."
+      "text": "Besides methods, what does embedding an interface add to the enclosing interface?",
+      "answer": "Nothing; interfaces have no fields (only method sets and, in constraints, type sets)."
     },
     {
       "id": 2898,
       "type": "recall",
-      "text": "If the dynamic type matches several type-switch cases, which one runs?",
-      "answer": "The first match."
+      "text": "If a value's dynamic type matches multiple cases in a type switch, which case executes?",
+      "answer": "The first matching case in source order."
     },
     {
       "id": 2899,
       "type": "recall",
-      "text": "Can you assign one interface to another with the same method set without a type assert?",
-      "answer": "Yes. The method set decides, not the type name."
+      "text": "Can you assign one interface value to another interface type with the same method set without a type assertion?",
+      "answer": "Yes; assignability between interfaces depends on method sets, not type names."
     },
     {
       "id": 2900,
       "type": "recall",
-      "text": "Does == of interfaces panic for different dynamic types when both types are incomparable?",
-      "answer": "No. It panics only when both have the same incomparable dynamic type."
+      "text": "Does == on two interfaces panic if they hold different incomparable dynamic types (e.g. []int and map[string]int)?",
+      "answer": "No; it returns false. It panics only when both hold the same incomparable dynamic type."
     }
   ]
 }

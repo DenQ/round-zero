@@ -177,7 +177,7 @@
       "id": 1934,
       "type": "code",
       "language": "go",
-      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tch := make(chan int)\n\tgo func() {\n\t\tfmt.Println(<-ch)\n\t}()\n\tch <- 12\n}\n",
+      "text": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tch := make(chan int)\n\tdone := make(chan struct{})\n\tgo func() {\n\t\tfmt.Println(<-ch)\n\t\tclose(done)\n\t}()\n\tch <- 12\n\t<-done\n}\n",
       "options": [
         "0",
         "12",
@@ -423,386 +423,386 @@
     {
       "id": 1953,
       "type": "text",
-      "text": "What does a default branch in select do?",
+      "text": "What does the default branch in a select statement do?",
       "options": [
-        "Runs if no case is ready, without blocking",
-        "Waits for every case",
-        "Closes every channel",
-        "Always panics"
+        "Runs immediately without blocking if none of the cases are ready",
+        "Waits until all listed cases become ready at the same time",
+        "Automatically closes every channel referenced in the select",
+        "Always runs first, even when another case is ready"
       ],
       "correctIndex": 0
     },
     {
       "id": 1954,
       "type": "text",
-      "text": "Why does send into a full buffer with select default not block?",
+      "text": "Why does sending into a full buffered channel inside a select with default not block?",
       "options": [
-        "The buffer grows by itself",
-        "default runs at once; the send is not taken",
-        "Send into a full buffer never blocks",
-        "default closes the channel"
+        "Inside select, the channel buffer automatically grows by one slot",
+        "Because the send case is not ready, so select immediately takes the default branch",
+        "Because sending into a full buffered channel never blocks in Go",
+        "Because the default branch frees one slot in the buffer before sending"
       ],
       "correctIndex": 1
     },
     {
       "id": 1955,
       "type": "text",
-      "text": "Can you still receive values after close if they remain buffered?",
+      "text": "Can you still receive values from a buffered channel after close(ch) if the buffer is not empty?",
       "options": [
-        "No, close wipes them",
-        "Only via cap",
-        "Yes: the buffer first, then zeros with ok false",
-        "Only if the channel is nil"
+        "No: calling close(ch) immediately clears the channel buffer",
+        "Yes, but only by looping up to cap(ch), not with regular receives",
+        "Yes: remaining buffered values are received first, and only then zero values with ok == false",
+        "No: any receive after close(ch) immediately returns the zero value and ok == false"
       ],
       "correctIndex": 2
     },
     {
       "id": 1956,
       "type": "text",
-      "text": "What happens on a second close(ch)?",
+      "text": "What happens if you call close(ch) a second time on an already closed channel?",
       "options": [
-        "Nothing",
-        "The channel becomes nil",
-        "ok becomes true",
-        "A panic"
+        "The second call is silently ignored with no effect",
+        "The variable ch is automatically set to nil",
+        "The channel reopens and accepts new sends",
+        "A runtime panic occurs"
       ],
       "correctIndex": 3
     },
     {
       "id": 1957,
       "type": "text",
-      "text": "Why pass chan<- T into a function?",
+      "text": "Why declare a function parameter with the type chan<- T?",
       "options": [
-        "So the function can only send, not receive",
-        "To forbid close",
-        "It is faster",
-        "Otherwise the channel will not compile"
+        "To let the compiler restrict the function to sending only and forbid receiving",
+        "To prevent the function from calling close on that channel",
+        "To speed up value transfer by disabling synchronization",
+        "To make the function automatically allocate a new buffered channel"
       ],
       "correctIndex": 0
     },
     {
       "id": 1958,
       "type": "text",
-      "text": "select without default, if no case is ready — what happens?",
+      "text": "What happens in a select without a default branch if no case is ready?",
       "options": [
-        "Return with ok false",
-        "Block until some case becomes ready",
-        "A panic",
-        "Pick the first case in source order"
+        "The select statement exits immediately without running any case",
+        "The goroutine blocks until at least one case becomes ready",
+        "The runtime immediately panics",
+        "The first case in source order is executed"
       ],
       "correctIndex": 1
     },
     {
       "id": 1959,
       "type": "text",
-      "text": "How is a nil channel useful in select?",
+      "text": "Why is a nil channel useful inside a select statement?",
       "options": [
-        "It is always ready",
-        "It equals a closed channel",
-        "Its case is never chosen — you can disable that branch",
-        "It closes the others"
+        "A case on a nil channel is always ready and acts like default",
+        "A case on a nil channel behaves like a closed channel and yields ok == false",
+        "A case on a nil channel is never selected, letting you dynamically disable that branch",
+        "Setting a channel to nil automatically closes the other channels in select"
       ],
       "correctIndex": 2
     },
     {
       "id": 1960,
       "type": "text",
-      "text": "Unbuffered send and receive also synchronize. Why?",
+      "text": "Why do send and receive on an unbuffered channel also act as synchronization?",
       "options": [
-        "Because cap is always 1",
-        "Because close is required",
-        "Because GC waits",
-        "The handoff happens only when both sides meet"
+        "Because an unbuffered channel actually has a hidden buffer of size 1",
+        "Because every unbuffered channel operation requires an explicit close",
+        "Because the garbage collector pauses all other goroutines during the transfer",
+        "Because the value is transferred only when sender and receiver meet at the same time"
       ],
       "correctIndex": 3
     },
     {
       "id": 1961,
       "type": "text",
-      "text": "What does receive return from a closed channel that still has buffered values?",
+      "text": "What does v, ok := <-ch return when reading from a closed channel that still has buffered values?",
       "options": [
-        "The value and ok true until the buffer is empty",
-        "Always ok false",
-        "A panic",
-        "A block"
+        "The next buffered value and ok == true, until the buffer is empty",
+        "The next buffered value, but ok == false because the channel is closed",
+        "A runtime panic due to reading from a closed channel",
+        "The type’s zero value and ok == false, skipping the remaining buffer"
       ],
       "correctIndex": 0
     },
     {
       "id": 1962,
       "type": "text",
-      "text": "Why can range without close hang?",
+      "text": "Why can a for range loop over a channel hang if the channel is never closed?",
       "options": [
-        "range is forbidden",
-        "It waits for the next value or a close",
-        "range reads cap times and then still waits",
-        "It is a compiler bug"
+        "Because for range over an open channel is forbidden by the language spec",
+        "Because after each value, the loop waits for either another value or a close",
+        "Because for range reads cap(ch) items and then waits indefinitely",
+        "Because without close the compiler does not emit a loop exit condition"
       ],
       "correctIndex": 1
     },
     {
       "id": 1963,
       "type": "text",
-      "text": "Can you close a receive-only channel (<-chan T) from that side?",
+      "text": "Can you call close(ch) on a receive-only channel (<-chan T)?",
       "options": [
-        "Yes, always",
-        "Yes, after range",
-        "No: close needs a bidirectional (or send) view; on <-chan it does not compile",
-        "Yes if the channel is nil"
+        "Yes: close can be called on any channel regardless of its direction",
+        "Yes, as long as all values have been drained from the channel first",
+        "No: calling close on a <-chan T is forbidden and fails to compile",
+        "Yes, provided the channel is checked to be non-nil"
       ],
       "correctIndex": 2
     },
     {
       "id": 1964,
       "type": "text",
-      "text": "What is the unbuffered channel “handshake”?",
+      "text": "What is commonly meant by the unbuffered channel “handshake”?",
       "options": [
-        "Two closes in a row",
-        "select default",
-        "len == cap",
-        "Send and receive happen together as one transfer"
+        "Calling close twice to ensure all receivers exit",
+        "Using select with a default branch to probe readiness",
+        "The state when len(ch) becomes equal to cap(ch)",
+        "The synchronous meeting of sender and receiver to transfer a value directly"
       ],
       "correctIndex": 3
     },
     {
       "id": 1965,
       "type": "text",
-      "text": "Buffer is full. A plain send (not select) — what happens?",
+      "text": "What happens on a regular send (outside select) to a buffered channel whose buffer is full?",
       "options": [
-        "The goroutine blocks until someone receives",
-        "The value overwrites the first",
-        "A panic",
-        "ok false"
+        "The goroutine blocks until another goroutine receives a value and frees a slot",
+        "The new value overwrites the oldest value in the buffer",
+        "A runtime panic occurs due to buffer overflow",
+        "The send returns immediately with ok == false"
       ],
       "correctIndex": 0
     },
     {
       "id": 1966,
       "type": "text",
-      "text": "Is a receive case on a closed channel ready in select?",
+      "text": "Is a receive case on a closed channel considered ready inside select?",
       "options": [
-        "No, select waits forever",
-        "Yes, the case is ready: zero and ok false if the buffer is empty",
-        "Only with default",
-        "Only for buffered channels"
+        "No: a closed channel is ignored in select just like a nil channel",
+        "Yes: the case is ready and yields a buffered value, or zero and ok == false if empty",
+        "Only if the select statement also has a default branch",
+        "Only for buffered channels, not for unbuffered channels"
       ],
       "correctIndex": 1
     },
     {
       "id": 1967,
       "type": "text",
-      "text": "cap after send and receive on a buffered channel:",
+      "text": "How does cap(ch) of a buffered channel change after send and receive operations?",
       "options": [
-        "Grows",
-        "Drops to len",
-        "Does not change: it is the buffer size",
-        "Becomes 0 after close"
+        "It grows whenever the buffer becomes full",
+        "It shrinks to match len(ch) after each receive",
+        "It does not change: cap(ch) always equals the original buffer capacity",
+        "It becomes 0 once close(ch) is called"
       ],
       "correctIndex": 2
     },
     {
       "id": 1968,
       "type": "text",
-      "text": "The zero value of var ch chan int is what?",
+      "text": "What is the zero value of var ch chan int and how does it behave?",
       "options": [
-        "An open unbuffered channel",
-        "A closed channel",
-        "A channel of buffer 0, already made",
-        "nil; send/recv without default block"
+        "An open unbuffered channel ready for sends and receives",
+        "An already closed channel that immediately returns 0 and ok == false",
+        "A buffered channel with capacity 0, equivalent to make(chan int)",
+        "nil; sends and receives outside a select with default block forever"
       ],
       "correctIndex": 3
     },
     {
       "id": 1969,
       "type": "boolean",
-      "text": "select with default does not block if no case is ready.",
+      "text": "A select statement with a default branch does not block when no case is ready.",
       "correct": true
     },
     {
       "id": 1970,
       "type": "boolean",
-      "text": "A second close of the same channel is fine.",
+      "text": "Calling close a second time on the same channel is a valid, safe operation.",
       "correct": false
     },
     {
       "id": 1971,
       "type": "boolean",
-      "text": "After close, buffered values are still read with ok true.",
+      "text": "After calling close(ch), values remaining in the buffer are still received with ok == true.",
       "correct": true
     },
     {
       "id": 1972,
       "type": "boolean",
-      "text": "A case on a nil channel in select may be chosen.",
+      "text": "A case on a nil channel in a select statement can be selected at runtime.",
       "correct": false
     },
     {
       "id": 1973,
       "type": "boolean",
-      "text": "Unbuffered send synchronizes sender and receiver.",
+      "text": "Sending on an unbuffered channel synchronizes the sender and the receiver.",
       "correct": true
     },
     {
       "id": 1974,
       "type": "boolean",
-      "text": "close sets cap to zero.",
+      "text": "Calling close(ch) resets cap(ch) to zero.",
       "correct": false
     },
     {
       "id": 1975,
       "type": "boolean",
-      "text": "You cannot close a <-chan T.",
+      "text": "You cannot call close on a receive-only channel (<-chan T).",
       "correct": true
     },
     {
       "id": 1976,
       "type": "boolean",
-      "text": "select without default and with no ready case returns at once.",
+      "text": "A select statement without default returns immediately if no case is ready.",
       "correct": false
     },
     {
       "id": 1977,
       "type": "boolean",
-      "text": "A full buffer: a plain send waits.",
+      "text": "A regular send to a full buffered channel blocks the goroutine until space is freed.",
       "correct": true
     },
     {
       "id": 1978,
       "type": "boolean",
-      "text": "Receive from a closed empty channel is not ready in select.",
+      "text": "Receiving from a closed empty channel is never considered ready in select.",
       "correct": false
     },
     {
       "id": 1979,
       "type": "boolean",
-      "text": "Passing chan<- T forbids receive in that function.",
+      "text": "Passing a channel as a chan<- T parameter forbids receiving from it inside that function.",
       "correct": true
     },
     {
       "id": 1980,
       "type": "boolean",
-      "text": "len of a nil channel panics.",
+      "text": "Calling len(ch) on a nil channel causes a runtime panic.",
       "correct": false
     },
     {
       "id": 1981,
       "type": "boolean",
-      "text": "range over a channel without close may never finish.",
+      "text": "A for range loop over a channel that is never closed can hang forever.",
       "correct": true
     },
     {
       "id": 1982,
       "type": "boolean",
-      "text": "make(chan T, 0) is a zero buffer, same as unbuffered.",
+      "text": "make(chan T, 0) creates an unbuffered channel, equivalent to make(chan T).",
       "correct": true
     },
     {
       "id": 1983,
       "type": "boolean",
-      "text": "ok false means a zero arrived from an open channel.",
+      "text": "Receiving ok == false means a zero value was sent over an open channel.",
       "correct": false
     },
     {
       "id": 1984,
       "type": "boolean",
-      "text": "A closed channel stays closed forever.",
+      "text": "A closed channel remains closed forever and cannot be reopened.",
       "correct": true
     },
     {
       "id": 1985,
       "type": "recall",
-      "text": "What does default do in select?",
-      "answer": "A non-blocking fallback if no case is ready."
+      "text": "What role does the default branch play in a select statement?",
+      "answer": "It runs without blocking when none of the cases are ready."
     },
     {
       "id": 1986,
       "type": "recall",
-      "text": "What happens on a second close?",
-      "answer": "A panic."
+      "text": "What happens if you call close(ch) a second time on an already closed channel?",
+      "answer": "A runtime panic occurs."
     },
     {
       "id": 1987,
       "type": "recall",
-      "text": "How do you disable a select branch?",
-      "answer": "Set the channel to nil."
+      "text": "How do you dynamically disable a case branch in a select loop?",
+      "answer": "Assign nil to that channel variable."
     },
     {
       "id": 1988,
       "type": "recall",
-      "text": "Is receive from a closed empty channel ready?",
-      "answer": "Yes: immediate zero and ok false."
+      "text": "Is a receive from a closed empty channel ready in select?",
+      "answer": "Yes: it immediately yields the zero value and ok == false."
     },
     {
       "id": 1989,
       "type": "recall",
-      "text": "Does cap change from send/recv?",
-      "answer": "No, it is the buffer size."
+      "text": "Does cap(ch) change after send and receive operations?",
+      "answer": "No, cap(ch) always remains the original buffer capacity."
     },
     {
       "id": 1990,
       "type": "recall",
-      "text": "What is a channel’s zero value?",
+      "text": "What is the zero value of a channel type in Go?",
       "answer": "nil."
     },
     {
       "id": 1991,
       "type": "recall",
-      "text": "Why is unbuffered a barrier?",
-      "answer": "Send and receive meet and only then transfer the value."
+      "text": "Why does an unbuffered channel act as a synchronization point?",
+      "answer": "Sender and receiver must meet simultaneously for the value transfer to happen."
     },
     {
       "id": 1992,
       "type": "recall",
-      "text": "Can you close a <-chan T?",
+      "text": "Can you call close on a channel of type <-chan T?",
       "answer": "No, it does not compile."
     },
     {
       "id": 1993,
       "type": "recall",
-      "text": "What if range never sees a close?",
-      "answer": "It hangs waiting for a value or close."
+      "text": "What happens if a for range loop over a channel never sees a close?",
+      "answer": "The goroutine hangs waiting for another value or for the channel to close."
     },
     {
       "id": 1994,
       "type": "recall",
-      "text": "What does chan<- T in a parameter mean?",
-      "answer": "The function may only send."
+      "text": "What does a chan<- T function parameter enforce?",
+      "answer": "The function can only send values to the channel (and close it), not receive from it."
     },
     {
       "id": 1995,
       "type": "recall",
-      "text": "Full buffer and send without select?",
-      "answer": "Block until a receive."
+      "text": "What happens on a regular send (outside select) to a full buffered channel?",
+      "answer": "The goroutine blocks until another goroutine receives from the channel."
     },
     {
       "id": 1996,
       "type": "recall",
-      "text": "Does the buffer remain after close?",
-      "answer": "Yes, it can still be drained."
+      "text": "Do buffered values remain readable after close(ch)?",
+      "answer": "Yes, they can still be drained in FIFO order."
     },
     {
       "id": 1997,
       "type": "recall",
-      "text": "len and cap of a nil channel?",
-      "answer": "Both 0."
+      "text": "What do len(ch) and cap(ch) return for a nil channel?",
+      "answer": "Both return 0 (without panicking)."
     },
     {
       "id": 1998,
       "type": "recall",
-      "text": "select without default, all cases asleep?",
-      "answer": "Waits until one wakes."
+      "text": "What does a select without default do when no case is ready?",
+      "answer": "It blocks the goroutine until one of the cases becomes ready."
     },
     {
       "id": 1999,
       "type": "recall",
-      "text": "ok true after close?",
-      "answer": "Yes, while buffered values remain."
+      "text": "Can v, ok := <-ch return ok == true after close(ch) has been called?",
+      "answer": "Yes, as long as unread values remain in the channel’s buffer."
     },
     {
       "id": 2000,
       "type": "recall",
-      "text": "What kind of channel is make(chan T, 0)?",
-      "answer": "Unbuffered, cap 0."
+      "text": "What kind of channel does make(chan T, 0) create?",
+      "answer": "An unbuffered channel with cap(ch) == 0."
     }
   ]
 }

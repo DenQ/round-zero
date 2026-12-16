@@ -527,482 +527,482 @@
     {
       "id": 2041,
       "type": "text",
-      "text": "If several select cases are ready, which one runs?",
+      "text": "Which branch runs in a select statement if multiple cases are ready at the same time?",
       "options": [
-        "A pseudorandom ready one, not necessarily the first in source",
-        "Always the topmost in the source",
-        "All of them",
-        "default"
+        "One of the ready cases is chosen pseudorandomly, regardless of source order",
+        "Always the topmost ready case in the source file",
+        "All ready cases execute sequentially from top to bottom",
+        "The default branch runs to avoid ambiguity"
       ],
       "correctIndex": 0
     },
     {
       "id": 2042,
       "type": "text",
-      "text": "Why is close often used as a “no more work” signal?",
+      "text": "Why is closing a channel with close often used as a broadcast stop signal?",
       "options": [
-        "close copies every value into main",
-        "All waiting receives wake and see the close; range ends",
-        "close kills goroutines",
-        "close sets GOMAXPROCS to 0"
+        "Because close automatically copies the last sent value to every active goroutine",
+        "Because all goroutines waiting to receive on that channel wake up immediately, and for range loops exit",
+        "Because close forcibly terminates all goroutines holding a reference to that channel",
+        "Because close sends a special system signal to the Go scheduler"
       ],
       "correctIndex": 1
     },
     {
       "id": 2043,
       "type": "text",
-      "text": "How does receive from nil differ from receive from a closed empty channel?",
+      "text": "How does receiving from a nil channel differ from receiving from a closed empty channel?",
       "options": [
-        "Both panic",
-        "Both yield ok false at once",
-        "nil blocks; closed yields zero and ok false at once",
-        "nil yields ok false; closed blocks"
+        "Both operations cause a runtime panic",
+        "Both operations immediately return the zero value and ok == false",
+        "Receiving from a nil channel blocks forever, whereas a closed empty channel immediately yields the zero value and ok == false",
+        "Receiving from a nil channel immediately returns ok == false, whereas a closed empty channel blocks"
       ],
       "correctIndex": 2
     },
     {
       "id": 2044,
       "type": "text",
-      "text": "Can you reopen a closed channel?",
+      "text": "Can you reopen a channel that has already been closed?",
       "options": [
-        "Yes, another make on the same variable — that is a different channel",
-        "Yes, close in reverse",
-        "Yes, by sending nil",
-        "No: that channel stays closed; only a new make is a new channel"
+        "Yes: calling make again on the same variable reopens the existing channel",
+        "Yes: by calling the built-in reopen(ch) or calling close(ch) a second time",
+        "Yes: by sending a special zero value into the channel",
+        "No: a closed channel stays closed forever; a new make creates a different channel"
       ],
       "correctIndex": 3
     },
     {
       "id": 2045,
       "type": "text",
-      "text": "Why is send-only useful in a sender’s API?",
+      "text": "Why is it useful to restrict a sender function’s parameter to chan<- T?",
       "options": [
-        "The compiler will not let it receive and accidentally drain the channel",
-        "It is faster at runtime",
-        "That forbids close everywhere",
-        "Then the channel cannot be nil"
+        "The compiler forbids receiving from the channel inside that function, preventing accidental draining",
+        "The runtime optimizes directional channels by removing internal locking",
+        "That type prevents calling close on the channel anywhere in the program",
+        "That type guarantees at compile time that the passed channel is non-nil"
       ],
       "correctIndex": 0
     },
     {
       "id": 2046,
       "type": "text",
-      "text": "What is wrong with “guessing” the order of two ready cases without default?",
+      "text": "Why can’t you rely on a fixed execution order when two cases in a select without default are both ready?",
       "options": [
-        "The order is always source order",
-        "The choice among ready cases is not deterministic — a one-log code question would race",
-        "select forbids two cases",
-        "Go sorts by channel name"
+        "Because execution order depends on the alphabetical order of channel names",
+        "Because select intentionally chooses among ready cases non-deterministically",
+        "Because having two ready cases at once causes a runtime panic",
+        "Because the compiler randomly reorders cases at build time"
       ],
       "correctIndex": 1
     },
     {
       "id": 2047,
       "type": "text",
-      "text": "What does close(nil) do?",
+      "text": "What happens if you call close(ch) when ch is nil?",
       "options": [
-        "Nothing",
-        "Makes an empty open channel",
-        "A panic",
-        "A block"
+        "The call is safely ignored as a no-op",
+        "The runtime allocates an empty closed channel",
+        "A runtime panic occurs",
+        "The current goroutine blocks forever"
       ],
       "correctIndex": 2
     },
     {
       "id": 2048,
       "type": "text",
-      "text": "Can one goroutine both send and receive on one unbuffered channel with no other side?",
+      "text": "Can a single goroutine sequentially send and receive on the same unbuffered channel with no other goroutines?",
       "options": [
-        "Yes, if send is first",
-        "Yes, if receive is first",
-        "Yes, in one expression",
-        "No: unbuffered send waits for another goroutine — deadlock"
+        "Yes, if the send comes first and the receive is on the next line",
+        "Yes, if the receive comes first and the send follows",
+        "Yes, if both operations are written in a single compound expression",
+        "No: the first operation blocks waiting for another goroutine, causing a deadlock"
       ],
       "correctIndex": 3
     },
     {
       "id": 2049,
       "type": "text",
-      "text": "Buffer as a sliding window between producer and consumer: cap is what?",
+      "text": "When viewing a buffered channel as a buffer between producer and consumer, what does cap(ch) limit?",
       "options": [
-        "How many values can sit without send/recv meeting at the same moment",
-        "The number of goroutines",
-        "The close counter",
-        "Stack depth"
+        "The maximum number of values the producer can send without a simultaneous receive by the consumer",
+        "The maximum number of goroutines that can access the channel concurrently",
+        "The number of close calls allowed on that channel",
+        "The maximum size in bytes of a single element sent over the channel"
       ],
       "correctIndex": 0
     },
     {
       "id": 2050,
       "type": "text",
-      "text": "Why is a signal channel often chan struct{}?",
+      "text": "Why is chan struct{} commonly used for signaling channels in Go?",
       "options": [
-        "struct{} cannot be closed",
-        "The empty value carries nothing; the send/close is the signal",
-        "It is faster than int",
-        "The spec requires it"
+        "Because a chan struct{} cannot accidentally be closed twice",
+        "Because an empty struct occupies 0 bytes and makes clear that only the event or close matters, not a payload",
+        "Because chan struct{} requires no synchronization between goroutines",
+        "Because the Go spec only allows struct{} channels inside select"
       ],
       "correctIndex": 1
     },
     {
       "id": 2051,
       "type": "text",
-      "text": "After close, another receive (empty buffer) — does it block?",
+      "text": "Does repeated receiving from a closed empty channel block?",
       "options": [
-        "Yes, always",
-        "Yes until a new send",
-        "No: immediate zero and ok false, no matter how many times",
-        "Panic on the second time"
+        "Yes: starting from the second receive, the goroutine blocks forever",
+        "Yes: the goroutine waits until a new value is sent",
+        "No: any number of receives immediately return the zero value and ok == false",
+        "No, but the second receive from a closed channel panics"
       ],
       "correctIndex": 2
     },
     {
       "id": 2052,
       "type": "text",
-      "text": "Is channel direction a property of the value or of the variable?",
+      "text": "Is channel direction (chan<- T or <-chan T) a property of the channel value in memory or of the variable’s type?",
       "options": [
-        "Only a runtime flag inside the channel",
-        "It changes after close",
-        "It lives on the heap next to the buffer",
-        "It is the variable/parameter type: the same channel can be seen as chan, chan<-, or <-chan"
+        "It is an immutable flag stored inside the channel structure at runtime",
+        "It is a dynamic property that changes after close is called",
+        "It is a property of the heap buffer allocated by make",
+        "It is a property of the variable or parameter’s static type: the same channel can be viewed as chan, chan<-, or <-chan"
       ],
       "correctIndex": 3
     },
     {
       "id": 2053,
       "type": "text",
-      "text": "Can you close through a send-only (chan<-) variable?",
+      "text": "Can you call close(ch) on a variable of send-only channel type (chan<- T)?",
       "options": [
-        "No, close takes only bidirectional chan T",
-        "Yes, close(chan<- T) compiles; you cannot close a <-chan T",
-        "Yes, but only after cap sends",
-        "Only for struct{}"
+        "No: close accepts only a bidirectional chan T",
+        "Yes: close on chan<- T compiles; only closing a <-chan T is disallowed",
+        "Yes, but only after exactly cap(ch) values have been sent",
+        "Only when the channel’s element type is struct{}"
       ],
       "correctIndex": 1
     },
     {
       "id": 2054,
       "type": "text",
-      "text": "Select fairness: does the runtime round-robin each case on a quantum?",
+      "text": "Does select guarantee strict round-robin fairness across its case branches?",
       "options": [
-        "Yes, strictly case by case",
-        "Only a random choice among the ready; not round-robin for sleeping cases",
-        "Always default if present, else round-robin",
-        "By hash of the channel pointer"
+        "Yes: the runtime strictly cycles through every case in order",
+        "No: it only guarantees a pseudorandom uniform choice among currently ready cases",
+        "Yes, whenever the select statement has no default branch",
+        "No: priority is always given to the channel with the largest buffer"
       ],
       "correctIndex": 1
     },
     {
       "id": 2055,
       "type": "text",
-      "text": "Why set `ch = nil` after handling a case in a select loop?",
+      "text": "Why is a channel variable often set to nil (ch = nil) inside a select loop after that channel closes?",
       "options": [
-        "To free the buffer",
-        "To close",
-        "So that branch is never chosen again",
-        "So len becomes -1"
+        "To free the channel’s buffer immediately before garbage collection runs",
+        "To close the channel again and notify any remaining goroutines",
+        "To disable that select branch so it does not spin receiving zero values from the closed channel",
+        "To make len(ch) negative so the enclosing loop exits automatically"
       ],
       "correctIndex": 2
     },
     {
       "id": 2056,
       "type": "text",
-      "text": "Does passing a channel by value copy the buffer?",
+      "text": "Does passing a channel to a function by value copy its internal buffer?",
       "options": [
-        "Yes, like a slice before 2.0",
-        "Yes, a deep copy",
-        "Only the pointer is copied; there is one buffer",
-        "Channels cannot be passed"
+        "Yes, the entire buffer is copied whenever its capacity is greater than 1",
+        "Yes, a deep independent copy of the channel and its wait queues is created",
+        "No: only the pointer to the underlying hchan structure is copied; the buffer is shared",
+        "No, because Go channels can only be passed to functions as *chan T pointers"
       ],
       "correctIndex": 2
     },
     {
       "id": 2057,
       "type": "text",
-      "text": "Can close wake several waiting receives?",
+      "text": "Can a single close(ch) call wake up multiple goroutines waiting to receive from that channel?",
       "options": [
-        "No, only one",
-        "Only if the buffer is > 1",
-        "Only main",
-        "Yes, every receive waiting on that channel sees the close"
+        "No: closing wakes only the first goroutine in the receive queue",
+        "Only if the channel’s buffer capacity is greater than 1",
+        "Only the main goroutine; all other goroutines remain blocked",
+        "Yes: every goroutine waiting to receive on that channel wakes up and observes the close"
       ],
       "correctIndex": 3
     },
     {
       "id": 2058,
       "type": "text",
-      "text": "Send on closed and close(nil) — what do they share?",
+      "text": "What do sending to a closed channel and calling close(nil) have in common?",
       "options": [
-        "Both panic",
-        "Both block",
-        "Both yield ok false",
-        "Both succeed"
+        "Both operations cause a runtime panic",
+        "Both operations block the current goroutine forever",
+        "Both operations finish without error and yield ok == false",
+        "Both operations are safely ignored by the runtime"
       ],
       "correctIndex": 0
     },
     {
       "id": 2059,
       "type": "text",
-      "text": "Why can’t you “guess” output if two goroutines both send into a buffer of 2 with no wait order?",
+      "text": "Why is the order of values in a channel undefined when two goroutines concurrently send into a buffer of size 2 without extra synchronization?",
       "options": [
-        "A buffer of 2 is forbidden",
-        "Send order is not fixed — a question needs happens-before",
-        "Print from a channel always sorts",
-        "It is always a deadlock"
+        "Because buffered channels do not preserve FIFO ordering",
+        "Because there is no happens-before relationship between the two sends, so the scheduler may run them in either order",
+        "Because receiving from a buffered channel automatically sorts the values",
+        "Because two goroutines cannot send to the same channel concurrently — it always deadlocks"
       ],
       "correctIndex": 1
     },
     {
       "id": 2060,
       "type": "text",
-      "text": "Does an empty struct{} in a channel occupy a buffer slot?",
+      "text": "Does sending an empty struct{} occupy a slot in a buffered channel?",
       "options": [
-        "No, cap is ignored for struct{}",
-        "No, such sends do not count",
-        "Yes, each send takes one len slot even if the value is empty",
-        "Only after close"
+        "No: because struct{} has size 0 bytes, the channel buffer never fills up",
+        "No: sending struct{} does not change len(ch)",
+        "Yes: each send takes one buffer slot and increments len(ch) by 1 despite the zero-sized value",
+        "Only after close(ch) has been called"
       ],
       "correctIndex": 2
     },
     {
       "id": 2061,
       "type": "boolean",
-      "text": "If several select cases are ready, one of them is chosen pseudorandomly.",
+      "text": "If multiple cases in a select statement are ready, one of them is chosen pseudorandomly.",
       "correct": true
     },
     {
       "id": 2062,
       "type": "boolean",
-      "text": "A closed channel can be opened with the same close.",
+      "text": "A closed channel can be reopened by calling close on it a second time.",
       "correct": false
     },
     {
       "id": 2063,
       "type": "boolean",
-      "text": "Receive from nil blocks; from a closed empty channel it does not.",
+      "text": "Receiving from a nil channel blocks forever, whereas receiving from a closed empty channel returns immediately.",
       "correct": true
     },
     {
       "id": 2064,
       "type": "boolean",
-      "text": "close(nil) is safe.",
+      "text": "Calling close(nil) is safe and acts as a no-op.",
       "correct": false
     },
     {
       "id": 2065,
       "type": "boolean",
-      "text": "The same channel can be passed as chan<- and as <-chan.",
+      "text": "The same bidirectional channel can be passed to one function as chan<- T and to another as <-chan T.",
       "correct": true
     },
     {
       "id": 2066,
       "type": "boolean",
-      "text": "Unbuffered send and receive in one goroutine without select are always safe.",
+      "text": "Sequentially sending and receiving on an unbuffered channel in a single goroutine (with no other goroutines and no select) is always safe.",
       "correct": false
     },
     {
       "id": 2067,
       "type": "boolean",
-      "text": "close wakes everyone waiting to receive on that channel.",
+      "text": "A single call to close(ch) wakes all goroutines waiting to receive from that channel.",
       "correct": true
     },
     {
       "id": 2068,
       "type": "boolean",
-      "text": "Passing a channel copies the whole buffer.",
+      "text": "Passing a channel to a function by value copies its entire internal buffer.",
       "correct": false
     },
     {
       "id": 2069,
       "type": "boolean",
-      "text": "After closing an empty channel, receive never blocks again.",
+      "text": "After an empty channel is closed, receiving from it never blocks again.",
       "correct": true
     },
     {
       "id": 2070,
       "type": "boolean",
-      "text": "select always takes the first ready case from the top of the file.",
+      "text": "A select statement always picks the first ready case from top to bottom in source order.",
       "correct": false
     },
     {
       "id": 2071,
       "type": "boolean",
-      "text": "Assigning ch = nil disables the case that uses that ch in select.",
+      "text": "Assigning ch = nil disables the select case that uses ch.",
       "correct": true
     },
     {
       "id": 2072,
       "type": "boolean",
-      "text": "close on chan<- T compiles; on <-chan T it does not.",
+      "text": "Calling close on a chan<- T compiles, while calling close on a <-chan T causes a compile error.",
       "correct": true
     },
     {
       "id": 2073,
       "type": "boolean",
-      "text": "chan struct{} is handy when the event matters, not a payload.",
+      "text": "chan struct{} is idiomatic for signaling channels when only the event matters, not a data payload.",
       "correct": true
     },
     {
       "id": 2074,
       "type": "boolean",
-      "text": "cap depends on whether the channel is closed.",
+      "text": "The value of cap(ch) changes depending on whether the channel is open or closed.",
       "correct": false
     },
     {
       "id": 2075,
       "type": "boolean",
-      "text": "Another receive from a closed empty channel again yields zero and ok false.",
+      "text": "Receiving again from a closed empty channel continues to return the zero value and ok == false.",
       "correct": true
     },
     {
       "id": 2076,
       "type": "boolean",
-      "text": "Two ready sends in select without default give a stable log order.",
+      "text": "When two send cases in a select without default are ready, the runtime always picks them in the same predictable order.",
       "correct": false
     },
     {
       "id": 2077,
       "type": "boolean",
-      "text": "len counts occupied buffer slots, even for struct{}.",
+      "text": "len(ch) counts every occupied buffer slot, even when the element type is struct{}.",
       "correct": true
     },
     {
       "id": 2078,
       "type": "boolean",
-      "text": "Send on a closed channel is ok false, not a panic.",
+      "text": "Sending to a closed channel does not panic; it simply returns ok == false.",
       "correct": false
     },
     {
       "id": 2079,
       "type": "boolean",
-      "text": "A new make on the same variable is a different channel.",
+      "text": "Calling make again and assigning to the same variable creates a new channel rather than reopening the old one.",
       "correct": true
     },
     {
       "id": 2080,
       "type": "boolean",
-      "text": "Nil and a closed channel behave the same on receive.",
+      "text": "A nil channel and a closed empty channel behave identically on receive.",
       "correct": false
     },
     {
       "id": 2081,
       "type": "recall",
-      "text": "How does select choose among several ready cases?",
-      "answer": "Pseudorandomly one of the ready ones."
+      "text": "How does select pick a branch when multiple cases are ready simultaneously?",
+      "answer": "It chooses one of the ready cases pseudorandomly."
     },
     {
       "id": 2082,
       "type": "recall",
-      "text": "close as a signal — what is the idea?",
-      "answer": "All waiting receives see the end of the stream; range returns."
+      "text": "Why is closing a channel (close) useful as a broadcast stop signal?",
+      "answer": "All goroutines waiting to receive on it wake up and see the close immediately, and for range loops exit."
     },
     {
       "id": 2083,
       "type": "recall",
-      "text": "nil vs closed empty on receive?",
-      "answer": "nil blocks; closed is immediate zero and ok false."
+      "text": "How does receiving from a nil channel differ from receiving from a closed empty channel?",
+      "answer": "Receiving from nil blocks forever; receiving from a closed empty channel immediately returns the zero value and ok == false."
     },
     {
       "id": 2084,
       "type": "recall",
-      "text": "What does close(nil) do?",
-      "answer": "It panics."
+      "text": "What happens when you call close(nil)?",
+      "answer": "A runtime panic occurs."
     },
     {
       "id": 2085,
       "type": "recall",
-      "text": "Can you reopen a closed channel?",
-      "answer": "No. Only a new make is a new channel."
+      "text": "Can a closed channel be reopened?",
+      "answer": "No. A closed channel stays closed forever; make can only create a new channel."
     },
     {
       "id": 2086,
       "type": "recall",
-      "text": "Where does direction live?",
-      "answer": "In the variable’s type, not inside the buffer."
+      "text": "Where does channel direction (chan<- T / <-chan T) live — in the channel value or in the variable’s type?",
+      "answer": "In the static type of the variable or parameter, not inside the channel’s runtime structure."
     },
     {
       "id": 2087,
       "type": "recall",
-      "text": "Why ch = nil in a select loop?",
-      "answer": "To disable that branch."
+      "text": "Why set a channel variable to nil inside a select loop after it closes?",
+      "answer": "To disable that case so the loop does not spin reading zero values from the closed channel."
     },
     {
       "id": 2088,
       "type": "recall",
-      "text": "Is the buffer copied when assigning a channel?",
-      "answer": "No, a reference to the same channel is copied."
+      "text": "Is a channel’s buffer copied when assigning it to another variable or passing it to a function?",
+      "answer": "No: only the reference (pointer to hchan) is copied, so both variables share the same channel and buffer."
     },
     {
       "id": 2089,
       "type": "recall",
-      "text": "close and several waiting receives?",
-      "answer": "They all wake."
+      "text": "How many goroutines waiting to receive wake up when close(ch) is called?",
+      "answer": "All waiting receivers wake up."
     },
     {
       "id": 2090,
       "type": "recall",
-      "text": "Unbuffered send and recv in one goroutine?",
-      "answer": "Deadlock: nobody to meet."
+      "text": "What happens if a single goroutine sequentially sends and receives on an unbuffered channel?",
+      "answer": "Deadlock: there is no other goroutine to meet on the opposite side."
     },
     {
       "id": 2091,
       "type": "recall",
-      "text": "Why chan struct{} for a signal?",
-      "answer": "No payload; the event/close is what matters."
+      "text": "Why is chan struct{} commonly used for signaling channels?",
+      "answer": "An empty struct takes 0 bytes and clearly communicates that only the event or close matters, not a payload."
     },
     {
       "id": 2092,
       "type": "recall",
-      "text": "Is the order of two ready cases stable?",
-      "answer": "No."
+      "text": "Is the choice between two simultaneously ready cases in select deterministic?",
+      "answer": "No, it is pseudorandom."
     },
     {
       "id": 2093,
       "type": "recall",
-      "text": "Receive after close of empty — a block?",
-      "answer": "No, always zero and ok false."
+      "text": "Does receiving from an already closed empty channel block?",
+      "answer": "No: it always returns the type’s zero value and ok == false immediately."
     },
     {
       "id": 2094,
       "type": "recall",
-      "text": "close(chan<- T)?",
-      "answer": "It compiles. You cannot close a <-chan T."
+      "text": "Is close allowed on chan<- T and on <-chan T?",
+      "answer": "It compiles on chan<- T, and is a compile-time error on <-chan T."
     },
     {
       "id": 2095,
       "type": "recall",
-      "text": "Send on closed?",
-      "answer": "Panic."
+      "text": "What happens when you send a value to a closed channel?",
+      "answer": "A runtime panic occurs."
     },
     {
       "id": 2096,
       "type": "recall",
-      "text": "What does a new make on the same variable give?",
-      "answer": "A different channel; the old one is not “reopened”."
+      "text": "Does calling make again on the same variable reopen a previously closed channel?",
+      "answer": "No: it allocates a brand-new channel while the old one remains closed."
     },
     {
       "id": 2097,
       "type": "recall",
-      "text": "len for struct{} in the buffer?",
-      "answer": "Each send occupies a slot."
+      "text": "Does sending struct{} increment len(ch) on a buffered channel?",
+      "answer": "Yes: each send occupies one slot in the buffer."
     },
     {
       "id": 2098,
       "type": "recall",
-      "text": "Does select guarantee round-robin for sleeping cases?",
-      "answer": "No, only a random choice among those already ready."
+      "text": "Does select guarantee strict round-robin ordering across cases?",
+      "answer": "No, only a pseudorandom choice among currently ready cases."
     },
     {
       "id": 2099,
       "type": "recall",
-      "text": "How to disable a case without deleting code?",
-      "answer": "Store nil in that variable."
+      "text": "How can you disable a single case in select at runtime without changing the code structure?",
+      "answer": "Assign nil to that channel variable."
     },
     {
       "id": 2100,
       "type": "recall",
-      "text": "One channel, two views?",
-      "answer": "Yes: chan T, chan<- T, <-chan T — one object."
+      "text": "Can variables of types chan T, chan<- T, and <-chan T refer to the same channel?",
+      "answer": "Yes: they are different static views of the same underlying channel object."
     }
   ]
 }

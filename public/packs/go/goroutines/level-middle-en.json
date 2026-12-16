@@ -215,194 +215,194 @@
     {
       "id": 1797,
       "type": "text",
-      "text": "What does runtime.Goexit do in a goroutine?",
+      "text": "What does calling runtime.Goexit() inside a goroutine do?",
       "options": [
-        "Ends the goroutine after its defers; it is not a panic",
-        "Ends the whole process",
-        "The same as return from main",
-        "Unwinds only the current defer"
+        "Runs all deferred calls in that goroutine and terminates it; it is not a panic",
+        "Immediately terminates the entire process, like os.Exit",
+        "Triggers a panic that can be caught with recover",
+        "Exits only the current function while continuing its caller"
       ],
       "correctIndex": 0
     },
     {
       "id": 1798,
       "type": "text",
-      "text": "Since Go 1.22, what happens to the loop variable in go func(){ ... i }?",
+      "text": "Since Go 1.22, how does a for-loop variable behave when captured by go func() { ... i }()?",
       "options": [
-        "All goroutines see one i after the loop",
-        "Each iteration has its own variable",
-        "i is copied only when GOMAXPROCS > 1",
-        "The compiler forbids capturing i"
+        "All goroutines share a single variable i across the entire loop",
+        "Each loop iteration creates its own separate variable i",
+        "A separate variable is created only when GOMAXPROCS > 1",
+        "The compiler forbids capturing a loop variable inside a goroutine"
       ],
       "correctIndex": 1
     },
     {
       "id": 1799,
       "type": "text",
-      "text": "What does GOMAXPROCS(1) mean for goroutines?",
+      "text": "What does runtime.GOMAXPROCS(1) mean for goroutines?",
       "options": [
-        "Only one goroutine is allowed",
-        "go becomes a sequential call",
-        "At most one Go thread runs at a time; goroutines still interleave",
-        "The scheduler is disabled"
+        "At most one goroutine can exist in the program",
+        "The go statement turns into a synchronous function call",
+        "At most one logical processor (P) runs Go code at a time, while goroutines still interleave",
+        "The Go scheduler is disabled and goroutines only switch manually"
       ],
       "correctIndex": 2
     },
     {
       "id": 1800,
       "type": "text",
-      "text": "Why is a goroutine spinning on for {} that nobody waits for a leak?",
+      "text": "Why is a goroutine running an endless for {} loop with no exit condition considered a leak?",
       "options": [
-        "It occupies a separate OS process",
-        "for {} is forbidden by the language",
-        "It panics at once",
-        "It will not finish on its own and keeps stack and state until process exit"
+        "It permanently occupies a separate operating-system process",
+        "An infinite for {} loop without break is forbidden inside goroutines",
+        "It panics after a few seconds due to stack overflow",
+        "It never terminates on its own and holds its stack and resources until the process exits"
       ],
       "correctIndex": 3
     },
     {
       "id": 1801,
       "type": "text",
-      "text": "What does runtime.Gosched do?",
+      "text": "What does runtime.Gosched() do?",
       "options": [
-        "Hints the scheduler to yield the CPU to another goroutine",
-        "Kills the current goroutine",
-        "Waits until all goroutines finish",
-        "Sets GOMAXPROCS to 0"
+        "Yields the processor, allowing the scheduler to run other goroutines",
+        "Forcefully terminates the current goroutine without running defers",
+        "Blocks the current goroutine until all other goroutines finish",
+        "Sets GOMAXPROCS to 1"
       ],
       "correctIndex": 0
     },
     {
       "id": 1802,
       "type": "text",
-      "text": "Two goroutines write one variable with no synchronization. What is that?",
+      "text": "Two goroutines concurrently write to the same variable without synchronization. What is this?",
       "options": [
-        "A defined order: main first",
-        "A data race: the result is undefined",
-        "The compiler inserts a lock by itself",
-        "Fine if the type is int"
+        "Well-defined behavior where main always takes priority",
+        "A data race with undefined behavior",
+        "A safe operation: the compiler automatically inserts a mutex",
+        "A safe operation as long as the variable has a primitive type like int"
       ],
       "correctIndex": 1
     },
     {
       "id": 1803,
       "type": "text",
-      "text": "How does a goroutine’s stack behave?",
+      "text": "How does a goroutine’s stack work in Go?",
       "options": [
-        "A fixed 8 MiB, like an OS thread",
-        "Always one byte",
-        "Starts small and grows as needed (and may shrink)",
-        "One stack shared by all goroutines"
+        "It is preallocated at a fixed size (e.g., 8 MiB), like an OS thread",
+        "Goroutines have no stack: all local variables always live on the heap",
+        "It starts small and dynamically grows (and can shrink) as needed",
+        "All goroutines share a single fixed-size stack"
       ],
       "correctIndex": 2
     },
     {
       "id": 1804,
       "type": "text",
-      "text": "A local whose address is sent to a goroutine, after the creating function returns:",
+      "text": "What happens to a local variable whose address is passed to a goroutine after its creating function returns?",
       "options": [
-        "Is always a dangling pointer",
-        "Lives only if GOMAXPROCS > 1",
-        "Forbidden: a compiler error",
-        "The compiler moves it to the heap; the pointer stays valid"
+        "The pointer becomes dangling and reading through it causes memory corruption",
+        "The variable stays valid only when GOMAXPROCS(1) is set",
+        "The compiler forbids passing the address of a local variable to a goroutine",
+        "Escape analysis moves the variable to the heap, so the pointer remains valid"
       ],
       "correctIndex": 3
     },
     {
       "id": 1805,
       "type": "boolean",
-      "text": "runtime.Goexit is a panic, so recover catches it.",
+      "text": "runtime.Goexit() triggers a panic that can be caught by recover().",
       "correct": false
     },
     {
       "id": 1806,
       "type": "boolean",
-      "text": "Defers in a goroutine still run on Goexit.",
+      "text": "Deferred functions in a goroutine still run when runtime.Goexit() is called.",
       "correct": true
     },
     {
       "id": 1807,
       "type": "boolean",
-      "text": "GOMAXPROCS(1) forbids more than one goroutine.",
+      "text": "runtime.GOMAXPROCS(1) prevents creating more than one goroutine in a program.",
       "correct": false
     },
     {
       "id": 1808,
       "type": "boolean",
-      "text": "Since Go 1.22 each for iteration has its own loop variable.",
+      "text": "Starting with Go 1.22, each iteration of a for loop gets its own loop variable.",
       "correct": true
     },
     {
       "id": 1809,
       "type": "boolean",
-      "text": "Unsynchronized writes to one variable from two goroutines are a data race.",
+      "text": "Concurrent writes to the same variable from two goroutines without synchronization are a data race.",
       "correct": true
     },
     {
       "id": 1810,
       "type": "boolean",
-      "text": "A goroutine’s stack starts as large as an OS thread stack.",
+      "text": "A goroutine’s stack is allocated with the same fixed size as an OS thread stack.",
       "correct": false
     },
     {
       "id": 1811,
       "type": "boolean",
-      "text": "Gosched ends the current goroutine forever.",
+      "text": "Calling runtime.Gosched() permanently terminates the current goroutine.",
       "correct": false
     },
     {
       "id": 1812,
       "type": "boolean",
-      "text": "A goroutine in an endless for {} with no exit lives until process end.",
+      "text": "A goroutine stuck in an endless for {} loop with no exit stays alive until the process ends.",
       "correct": true
     },
     {
       "id": 1813,
       "type": "recall",
-      "text": "What does runtime.Goexit do?",
-      "answer": "Ends the current goroutine after running defers. It is not a panic."
+      "text": "What does runtime.Goexit() do?",
+      "answer": "Runs all defers in the current goroutine and terminates it. It is not a panic (recover returns nil)."
     },
     {
       "id": 1814,
       "type": "recall",
-      "text": "Since Go 1.22, how does a for loop variable work when a goroutine captures it?",
-      "answer": "Each iteration has its own variable, not one for the whole loop."
+      "text": "Since Go 1.22, how does a for-loop variable behave when captured by a goroutine?",
+      "answer": "Each iteration gets its own separate variable instead of sharing one across the entire loop."
     },
     {
       "id": 1815,
       "type": "recall",
       "text": "What does GOMAXPROCS limit?",
-      "answer": "How many threads run Go code at once, not how many goroutines exist."
+      "answer": "The maximum number of OS threads (logical processors P) executing Go code simultaneously, not the total number of goroutines."
     },
     {
       "id": 1816,
       "type": "recall",
       "text": "What is a data race between goroutines?",
-      "answer": "Concurrent memory access with no synchronization; the result is undefined."
+      "answer": "Concurrent access to the same memory location without synchronization where at least one access is a write; the result is undefined."
     },
     {
       "id": 1817,
       "type": "recall",
-      "text": "What does runtime.Gosched do?",
-      "answer": "Yields: the current goroutine may be taken off the thread."
+      "text": "What does runtime.Gosched() do?",
+      "answer": "Yields the processor so the scheduler can run other ready goroutines; the current goroutine will resume later."
     },
     {
       "id": 1818,
       "type": "recall",
-      "text": "How does a goroutine stack grow?",
-      "answer": "From a small size, as needed; not a fixed OS-thread megabyte stack."
+      "text": "How does a goroutine’s stack size change?",
+      "answer": "It starts small (a few kilobytes) and dynamically grows or shrinks as needed."
     },
     {
       "id": 1819,
       "type": "recall",
-      "text": "Why is a forgotten goroutine in for {} a leak?",
-      "answer": "It never exits and holds resources until the process ends."
+      "text": "Why is a forgotten goroutine running for {} a leak?",
+      "answer": "It never exits on its own and holds its stack and referenced resources until the process ends."
     },
     {
       "id": 1820,
       "type": "recall",
-      "text": "Where does a local go if another goroutine reads its address?",
-      "answer": "It is moved to the heap; the pointer stays live."
+      "text": "What does the compiler do to a local variable if a pointer to it is passed to another goroutine?",
+      "answer": "Escape analysis moves it to the heap so the pointer remains valid after the function returns."
     }
   ]
 }

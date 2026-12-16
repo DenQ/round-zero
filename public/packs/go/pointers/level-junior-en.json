@@ -319,290 +319,290 @@
     {
       "id": 2365,
       "type": "text",
-      "text": "What is the zero value of *T?",
+      "text": "What is the zero value of a pointer type *T in Go?",
       "options": [
-        "nil",
-        "A pointer to a zero T",
-        "Address 0 in memory",
-        "new(T)"
+        "nil — an empty pointer referencing no object",
+        "A valid pointer to a freshly allocated zero value of type T",
+        "Memory address 0, which can be safely dereferenced to obtain zero",
+        "The result of calling new(T), created automatically upon declaration"
       ],
       "correctIndex": 0
     },
     {
       "id": 2366,
       "type": "text",
-      "text": "What does *p do when p has type *int?",
+      "text": "What does the expression *p do when p has type *int?",
       "options": [
-        "Takes the address of p",
-        "Reads or writes the int at the address in p",
-        "Copies the pointer",
-        "Always returns 0"
+        "Returns the memory address of the pointer variable p itself",
+        "Dereferences p, allowing you to read or write the int stored at the address in p",
+        "Creates an independent copy of the pointer p at a new address",
+        "Always returns 0 if the value at the address has not been modified yet"
       ],
       "correctIndex": 1
     },
     {
       "id": 2367,
       "type": "text",
-      "text": "What does &x return?",
+      "text": "What does the unary address-of operator &x return?",
       "options": [
-        "A copy of x",
-        "nil if x is a zero value",
-        "A pointer to the variable x",
-        "The heap index of x"
+        "A full copy of the variable x placed on the stack",
+        "nil whenever the variable x holds the zero value of its type",
+        "A pointer of type *T holding the memory address of variable x",
+        "The ordinal index of variable x inside the runtime heap table"
       ],
       "correctIndex": 2
     },
     {
       "id": 2368,
       "type": "text",
-      "text": "What does new(T) return?",
+      "text": "What does the built-in function new(T) return?",
       "options": [
-        "nil",
-        "A T, not a pointer",
-        "A *T to a random value",
-        "A non-nil *T to a zero T"
+        "A typed nil pointer (*T)(nil) without allocating memory",
+        "A value of type T itself rather than a pointer to it",
+        "A *T pointing to uninitialized memory with random contents",
+        "A non-nil *T pointing to a newly allocated zero value of type T"
       ],
       "correctIndex": 3
     },
     {
       "id": 2369,
       "type": "text",
-      "text": "Why take *T if a function must change a struct for the caller?",
+      "text": "Why should a function accept *T when it needs to modify a caller's struct?",
       "options": [
-        "T is copied; *T points at the same struct",
-        "Otherwise the compiler forbids fields",
-        "*T copies the struct twice",
-        "The garbage collector requires it"
+        "A T parameter is passed by copy, whereas *T lets the function mutate the original struct",
+        "Otherwise the compiler forbids modifying struct fields inside the function",
+        "Passing *T lets the compiler automatically sync copies of the struct",
+        "The garbage collector frees value-passed structs before the function returns"
       ],
       "correctIndex": 0
     },
     {
       "id": 2370,
       "type": "text",
-      "text": "When is p == q for two *T values?",
+      "text": "When is p == q true for two pointers of the same type *T?",
       "options": [
-        "When *p == *q",
-        "When they hold the same address, including both nil",
-        "When both came from new",
-        "Never: pointers are incomparable"
+        "Whenever the pointed-to values are equal (*p == *q), even at different addresses",
+        "When both pointers hold the same memory address, or when both are nil",
+        "Whenever both pointers were allocated using the built-in new(T)",
+        "Never: the == operator is not defined for pointer types in Go"
       ],
       "correctIndex": 1
     },
     {
       "id": 2371,
       "type": "text",
-      "text": "What happens if you dereference a nil pointer?",
+      "text": "What happens when you attempt to dereference a nil pointer (*p)?",
       "options": [
-        "The type’s zero value",
-        "A compile error",
-        "A panic",
-        "nil"
+        "The expression evaluates to the zero value of the base type",
+        "A compile-time error occurs during program build",
+        "A runtime panic occurs",
+        "The expression safely evaluates to nil without crashing"
       ],
       "correctIndex": 2
     },
     {
       "id": 2372,
       "type": "text",
-      "text": "Why can you write p.Field when p is *Struct?",
+      "text": "Why can you access a struct field using p.Field when p has type *Struct?",
       "options": [
-        "The pointer stores the fields inside itself",
-        "Field is copied onto the stack first",
-        "It works only for exported fields",
-        "The compiler rewrites it to (*p).Field"
+        "Because a *Struct pointer stores copies of all struct fields inside itself",
+        "Because Field is copied onto the stack when the pointer is created",
+        "Because this shorthand works only for exported struct fields",
+        "Because the compiler automatically dereferences p, rewriting p.Field as (*p).Field"
       ],
       "correctIndex": 3
     },
     {
       "id": 2373,
       "type": "text",
-      "text": "Can you take the address of a slice element with &s[i]?",
+      "text": "Can you take the address of a slice element with &s[i] in Go?",
       "options": [
-        "Yes. It is the address of that cell in the backing array",
-        "No. Slice elements are not addressable",
-        "Yes, but only if cap equals len",
-        "Only for a make slice, not a literal"
+        "Yes: slice elements are addressable, and &s[i] yields the address of that slot in the backing array",
+        "No: slice elements are not addressable, just like map elements",
+        "Yes, but only when cap(s) == len(s)",
+        "Yes, but only for slices created with make, not composite literals"
       ],
       "correctIndex": 0
     },
     {
       "id": 2374,
       "type": "text",
-      "text": "Why is &m[k] illegal for a map?",
+      "text": "Why is taking the address of a map element (&m[k]) illegal in Go?",
       "options": [
-        "Map keys are never comparable",
-        "A map element is not addressable: the table may move",
-        "A map value is always a copy of the key",
-        "The compiler forbids pointers as map values"
+        "Because map keys are not comparable types",
+        "Because map elements are not addressable: growing the map may move buckets to new memory",
+        "Because a map value is always a computed copy of its key",
+        "Because the compiler forbids using pointers together with maps"
       ],
       "correctIndex": 1
     },
     {
       "id": 2375,
       "type": "text",
-      "text": "What is copied in q := p when p has type *T?",
+      "text": "What is copied in the assignment q := p when p has type *T?",
       "options": [
-        "The whole T",
-        "Only the first field of T",
-        "The address. Both point at the same T",
-        "Nothing: q becomes nil"
+        "The entire T object that p points to",
+        "Only the first field of struct T along with its header",
+        "Only the address value itself: afterward both p and q point to the same T object",
+        "Nothing: q stays nil until it is dereferenced"
       ],
       "correctIndex": 2
     },
     {
       "id": 2376,
       "type": "text",
-      "text": "How does &T{...} differ from new(T)?",
+      "text": "How does a composite literal &T{...} differ from calling new(T)?",
       "options": [
-        "&T{...} returns T, new returns *T",
-        "new cannot be used on structs",
-        "&T{...} is nil until you set fields",
-        "Both yield *T; the literal can set fields, new is always zero"
+        "&T{...} returns a value of type T, whereas new(T) returns a pointer *T",
+        "new(T) works only on built-in numeric types, not on structs",
+        "&T{...} remains nil until every field of the struct is initialized",
+        "Both return *T, but &T{...} can initialize fields directly while new(T) always yields a zero value"
       ],
       "correctIndex": 3
     },
     {
       "id": 2377,
       "type": "boolean",
-      "text": "The zero value of var p *int is nil.",
+      "text": "The zero value of a declared pointer var p *int is nil.",
       "correct": true
     },
     {
       "id": 2378,
       "type": "boolean",
-      "text": "new(int) returns nil.",
+      "text": "The built-in function new(int) returns a nil pointer.",
       "correct": false
     },
     {
       "id": 2379,
       "type": "boolean",
-      "text": "Assigning *p = 1 changes x when p == &x.",
+      "text": "If p == &x, assigning *p = 1 modifies the value of variable x.",
       "correct": true
     },
     {
       "id": 2380,
       "type": "boolean",
-      "text": "Two independent new(int) values compare equal as p == q.",
+      "text": "Two independent calls to new(int) return pointers p and q for which p == q is true.",
       "correct": false
     },
     {
       "id": 2381,
       "type": "boolean",
-      "text": "Dereferencing a nil pointer panics.",
+      "text": "Dereferencing a nil pointer causes a runtime panic.",
       "correct": true
     },
     {
       "id": 2382,
       "type": "boolean",
-      "text": "In safe Go you may write p+1 for a *int.",
+      "text": "In safe Go (without package unsafe), you can perform pointer arithmetic such as p + 1 on a *int.",
       "correct": false
     },
     {
       "id": 2383,
       "type": "boolean",
-      "text": "For a *Struct you may read a field as p.Field.",
+      "text": "For a pointer p of type *Struct, you can access a field as p.Field without writing (*p).Field.",
       "correct": true
     },
     {
       "id": 2384,
       "type": "boolean",
-      "text": "&m[k] is a valid expression.",
+      "text": "Taking the address of a map element with &m[k] is a valid expression in Go.",
       "correct": false
     },
     {
       "id": 2385,
       "type": "boolean",
-      "text": "&s[i] is valid for a slice.",
+      "text": "Taking the address of a slice element with &s[i] is valid in Go.",
       "correct": true
     },
     {
       "id": 2386,
       "type": "boolean",
-      "text": "Passing a T into a function gives that function the same struct, not a copy.",
+      "text": "Passing a struct T by value to a function gives that function a reference to the original struct rather than a copy.",
       "correct": false
     },
     {
       "id": 2387,
       "type": "boolean",
-      "text": "new(T) fills the allocated T with the type’s zero value.",
+      "text": "new(T) initializes the allocated memory with the zero value of type T.",
       "correct": true
     },
     {
       "id": 2388,
       "type": "boolean",
-      "text": "Pointer comparison compares the pointed-to values, not the addresses.",
+      "text": "Comparing two pointers with == compares the pointed-to values rather than the addresses themselves.",
       "correct": false
     },
     {
       "id": 2389,
       "type": "recall",
-      "text": "What is a pointer’s zero value?",
+      "text": "What is the zero value of any pointer type *T?",
       "answer": "nil."
     },
     {
       "id": 2390,
       "type": "recall",
-      "text": "What does new(T) return?",
-      "answer": "A non-nil *T to a zero T."
+      "text": "What does the built-in function new(T) return?",
+      "answer": "A non-nil pointer *T to a newly allocated zero value of type T."
     },
     {
       "id": 2391,
       "type": "recall",
-      "text": "When are two pointers equal?",
-      "answer": "When they hold the same address, or both are nil."
+      "text": "When are two pointers of the same type equal under ==?",
+      "answer": "When they hold the same memory address or both are nil."
     },
     {
       "id": 2392,
       "type": "recall",
-      "text": "What happens on *p if p == nil?",
-      "answer": "A panic."
+      "text": "What happens when evaluating *p if p == nil?",
+      "answer": "A runtime panic occurs."
     },
     {
       "id": 2393,
       "type": "recall",
-      "text": "What is copied when you pass a *T into a function?",
-      "answer": "The address. The object behind it is the same."
+      "text": "What is copied when you pass a pointer *T to a function?",
+      "answer": "Only the address (the pointer itself); the underlying object remains the same."
     },
     {
       "id": 2394,
       "type": "recall",
-      "text": "What does the & operator do?",
-      "answer": "Takes the address of an addressable value."
+      "text": "What does the unary & operator do?",
+      "answer": "Returns a pointer (memory address) to an addressable value."
     },
     {
       "id": 2395,
       "type": "recall",
-      "text": "How does the compiler read p.Field on a *Struct?",
+      "text": "How does the Go compiler interpret p.Field when p has type *Struct?",
       "answer": "As (*p).Field."
     },
     {
       "id": 2396,
       "type": "recall",
-      "text": "Why can you not take &m[k]?",
-      "answer": "A map element is not addressable."
+      "text": "Why can you not take the address of a map element with &m[k]?",
+      "answer": "Map elements are not addressable because map growth may relocate buckets in memory."
     },
     {
       "id": 2397,
       "type": "recall",
-      "text": "What does &s[i] point at?",
-      "answer": "The slice’s backing-array element."
+      "text": "What does the pointer returned by &s[i] point to for a slice s?",
+      "answer": "The corresponding element in the slice's backing array."
     },
     {
       "id": 2398,
       "type": "recall",
-      "text": "What is copied in q := p for a *T?",
-      "answer": "The address, not the T object."
+      "text": "What is copied in q := p when p has type *T?",
+      "answer": "Only the address (pointer value), not the T object."
     },
     {
       "id": 2399,
       "type": "recall",
-      "text": "How do new(T) and &T{} differ in field values?",
-      "answer": "new is always zero; the literal may set fields."
+      "text": "How do new(T) and &T{...} differ in terms of field initialization?",
+      "answer": "new(T) always yields a zero value, while &T{...} allows initializing fields directly."
     },
     {
       "id": 2400,
       "type": "recall",
-      "text": "Is there pointer arithmetic in safe Go?",
-      "answer": "No."
+      "text": "Is pointer arithmetic (such as p + 1) supported in safe Go?",
+      "answer": "No, safe Go does not support pointer arithmetic."
     }
   ]
 }

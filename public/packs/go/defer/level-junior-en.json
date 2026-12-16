@@ -215,194 +215,194 @@
     {
       "id": 2957,
       "type": "text",
-      "text": "When do a function’s deferred calls run?",
+      "text": "When do a function's deferred calls execute in Go?",
       "options": [
-        "When that function returns, before the caller continues",
-        "At the end of the block that contains defer",
-        "Immediately at the defer line",
-        "Only when the function ends by panic"
+        "When the surrounding function returns, before control returns to the caller",
+        "At the closing brace of the lexical block containing the defer statement",
+        "Immediately at the defer statement, before executing the next line",
+        "Only when the surrounding function terminates due to a runtime panic"
       ],
       "correctIndex": 0
     },
     {
       "id": 2958,
       "type": "text",
-      "text": "In what order do several deferred calls run?",
+      "text": "In what order do multiple deferred calls registered in the same function execute?",
       "options": [
-        "In source order",
-        "The last one registered runs first",
-        "By function name",
-        "In parallel"
+        "In FIFO order, matching the order in which the defer statements ran",
+        "In LIFO order, so the most recently deferred call executes first",
+        "Alphabetically, sorted by the deferred function's identifier name",
+        "Concurrently, with each deferred call launched in its own goroutine"
       ],
       "correctIndex": 1
     },
     {
       "id": 2959,
       "type": "text",
-      "text": "When are the arguments in defer f(x) evaluated?",
+      "text": "When are the argument expressions in defer f(x) evaluated?",
       "options": [
-        "When the deferred call finally runs",
-        "After return",
-        "When the defer statement runs",
-        "At compile time"
+        "When the deferred call finally executes during function return",
+        "After the surrounding function's return statement has finished",
+        "Immediately when the defer statement itself is executed",
+        "At compile time, before the program begins executing"
       ],
       "correctIndex": 2
     },
     {
       "id": 2960,
       "type": "text",
-      "text": "When does a closure in defer read a variable it captured?",
+      "text": "When does a deferred closure read the value of a variable it captured from the enclosing function?",
       "options": [
-        "When the defer statement runs",
-        "When the variable is declared",
-        "Only when the variable is a parameter",
-        "When the deferred call runs"
+        "Immediately when the defer statement registers the closure",
+        "At the moment the captured variable is first declared",
+        "At defer registration time, but only if the variable is a function parameter",
+        "When the deferred closure actually executes during function return"
       ],
       "correctIndex": 3
     },
     {
       "id": 2961,
       "type": "text",
-      "text": "What is defer tied to: the block or the function?",
+      "text": "What scope is a defer statement bound to in Go: a lexical block or the enclosing function?",
       "options": [
-        "The function. The block alone does not run the call",
-        "The block, as in Zig",
-        "The package",
-        "The whole goroutine, including the caller"
+        "The enclosing function: exiting an inner if or for block does not trigger defer",
+        "The enclosing lexical block: deferred calls run at the block's closing brace",
+        "The enclosing package: deferred calls run when the package unloads",
+        "The entire goroutine: deferred calls wait until the goroutine's root function exits"
       ],
       "correctIndex": 0
     },
     {
       "id": 2962,
       "type": "text",
-      "text": "What happens to the lines inside one deferred function?",
+      "text": "In what order do multiple statements inside a single deferred function body execute?",
       "options": [
-        "They run in reverse too",
-        "They run in source order",
-        "Only the last line runs",
-        "They run at the defer statement"
+        "In reverse order, because everything inside a defer runs LIFO",
+        "In normal top-to-bottom source order when that deferred function runs",
+        "Only the final statement executes; earlier statements are skipped",
+        "Immediately at the defer statement, leaving only the return deferred"
       ],
       "correctIndex": 1
     },
     {
       "id": 2963,
       "type": "text",
-      "text": "What does defer f() keep if f is later assigned another function?",
+      "text": "If defer f() is executed and variable f is later reassigned to another function, which function runs?",
       "options": [
-        "The function stored in f at the end",
-        "Both functions",
-        "The value of f at the defer statement",
-        "nil. The assignment cancels the defer"
+        "The new function stored in f when the enclosing function returns",
+        "Both functions: first the original value of f, then the reassigned one",
+        "The function value that f held at the moment the defer statement ran",
+        "Neither: reassigning f automatically cancels the previously deferred call"
       ],
       "correctIndex": 2
     },
     {
       "id": 2964,
       "type": "text",
-      "text": "A defer changes a local after an unnamed return. What does the caller see?",
+      "text": "A function with an unnamed return value executes return x, and a defer then modifies x. What does the caller receive?",
       "options": [
-        "The new value from the defer",
-        "Zero",
-        "A panic",
-        "The value the return already took"
+        "The modified value of x written by the deferred function",
+        "The zero value of the return type, because the return was invalidated",
+        "A runtime panic caused by mutating a returned local variable",
+        "The original value of x that the return statement already copied out"
       ],
       "correctIndex": 3
     },
     {
       "id": 2965,
       "type": "boolean",
-      "text": "defer runs at the end of the block rather than the function.",
+      "text": "A deferred call runs at the end of the enclosing lexical block rather than when the surrounding function returns.",
       "correct": false
     },
     {
       "id": 2966,
       "type": "boolean",
-      "text": "Several deferred calls run in reverse order of registration.",
+      "text": "Multiple deferred calls registered in a function execute in reverse (LIFO) order of registration.",
       "correct": true
     },
     {
       "id": 2967,
       "type": "boolean",
-      "text": "Arguments of a deferred call are evaluated immediately.",
+      "text": "The arguments to a deferred function call are evaluated immediately when the defer statement executes.",
       "correct": true
     },
     {
       "id": 2968,
       "type": "boolean",
-      "text": "A closure in defer reads captured variables at the defer statement.",
+      "text": "A deferred closure reads its captured variables at the time the defer statement is executed.",
       "correct": false
     },
     {
       "id": 2969,
       "type": "boolean",
-      "text": "A defer in a branch that did not run is still registered.",
+      "text": "A defer statement placed inside an if branch that is never taken is still registered for execution.",
       "correct": false
     },
     {
       "id": 2970,
       "type": "boolean",
-      "text": "return still runs that function’s deferred calls.",
+      "text": "An early return statement still triggers all deferred calls already registered in that function.",
       "correct": true
     },
     {
       "id": 2971,
       "type": "boolean",
-      "text": "Lines inside one deferred function run in reverse.",
+      "text": "Statements inside a single deferred anonymous function execute in reverse order.",
       "correct": false
     },
     {
       "id": 2972,
       "type": "boolean",
-      "text": "Each function call has its own defer list.",
+      "text": "Each invocation of a function maintains its own independent stack of deferred calls.",
       "correct": true
     },
     {
       "id": 2973,
       "type": "recall",
-      "text": "When does a deferred call run?",
-      "answer": "When the surrounding function returns, before the caller continues."
+      "text": "When does a deferred function call execute?",
+      "answer": "When the surrounding function returns (or panics), before control returns to the caller."
     },
     {
       "id": 2974,
       "type": "recall",
-      "text": "Which of several deferred calls runs first?",
-      "answer": "The one registered last."
+      "text": "Which of several deferred calls in a function executes first?",
+      "answer": "The one registered last (LIFO order)."
     },
     {
       "id": 2975,
       "type": "recall",
-      "text": "When is x evaluated in defer f(x)?",
-      "answer": "When the defer statement runs."
+      "text": "When is the argument expression x evaluated in defer f(x)?",
+      "answer": "Immediately when the defer statement executes."
     },
     {
       "id": 2976,
       "type": "recall",
-      "text": "When does a closure in defer see the variable?",
-      "answer": "When the deferred call runs."
+      "text": "When does a deferred closure observe the value of a captured variable?",
+      "answer": "When the deferred closure actually runs."
     },
     {
       "id": 2977,
       "type": "recall",
-      "text": "Is defer tied to the block or to the function?",
-      "answer": "To the function."
+      "text": "Is a defer statement scoped to its enclosing lexical block or to its enclosing function?",
+      "answer": "To the enclosing function."
     },
     {
       "id": 2978,
       "type": "recall",
-      "text": "Does the caller continue before the callee’s deferred calls?",
-      "answer": "No. The callee finishes its defers first."
+      "text": "Does the caller resume execution before the callee's deferred calls have finished?",
+      "answer": "No; the callee runs all of its deferred calls before returning control to the caller."
     },
     {
       "id": 2979,
       "type": "recall",
-      "text": "Can a defer change an unnamed result by writing the local after return?",
-      "answer": "No. The return already took the value."
+      "text": "Can a deferred function alter an unnamed return value by modifying a local variable after return?",
+      "answer": "No; the unnamed return value was already evaluated and saved before deferred calls ran."
     },
     {
       "id": 2980,
       "type": "recall",
-      "text": "What does a deferred value-receiver method keep?",
-      "answer": "A copy of the receiver at the defer statement."
+      "text": "What receiver value does a deferred call to a value-receiver method use?",
+      "answer": "A copy of the receiver evaluated at the moment the defer statement runs."
     }
   ]
 }

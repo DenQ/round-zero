@@ -321,288 +321,288 @@
       "type": "text",
       "text": "What is the difference between var m map[int]int and m := map[int]int{}?",
       "options": [
-        "var is nil; {} is empty and not nil. Both have len 0",
-        "Both are nil with length 0",
-        "{} has length 1",
-        "var already allows writes"
+        "var creates a nil map, while {} creates an empty non-nil map; both have len 0",
+        "Both variables are nil and have length 0 until the first write",
+        "The {} literal creates a map with length 1 and a zero key",
+        "var m already allows writes, while {} is read-only"
       ],
       "correctIndex": 0
     },
     {
       "id": 2606,
       "type": "text",
-      "text": "What does writing to a nil map do?",
+      "text": "What happens when you try to write a key into a nil map?",
       "options": [
-        "It is a compile error",
-        "It panics at runtime",
-        "It creates an empty map and stores the key",
-        "It is a no-op"
+        "A compile-time error occurs",
+        "A runtime panic occurs",
+        "The runtime automatically allocates an empty map and stores the pair",
+        "The operation is silently ignored without error"
       ],
       "correctIndex": 1
     },
     {
       "id": 2607,
       "type": "text",
-      "text": "Why use the comma-ok form v, ok := m[k]?",
+      "text": "Why use the comma-ok form v, ok := m[k] when reading from a map?",
       "options": [
-        "ok is the hash of the key",
-        "It is required to read any map",
-        "ok is false when the key is missing, even if the zero value was stored",
-        "ok is true only for string keys"
+        "To retrieve the computed hash of the key alongside the value",
+        "Because a plain read v := m[k] panics when the key is missing",
+        "To distinguish a missing key (ok == false) from a present key storing the zero value (ok == true)",
+        "To avoid copying the value when reading from the map"
       ],
       "correctIndex": 2
     },
     {
       "id": 2608,
       "type": "text",
-      "text": "Does range over a map visit keys in a fixed order?",
+      "text": "Does a for range loop over a map guarantee a fixed iteration order?",
       "options": [
-        "Yes: sorted by key",
-        "Yes: insertion order",
-        "Yes: reverse insertion order",
-        "No. The order is not specified and may change"
+        "Yes: keys are always visited in ascending order",
+        "Yes: keys are always visited in insertion order",
+        "Yes: keys are visited in reverse insertion order",
+        "No: iteration order is unspecified and may vary from run to run"
       ],
       "correctIndex": 3
     },
     {
       "id": 2609,
       "type": "text",
-      "text": "What is n in make(map[K]V, n)?",
+      "text": "What does the second argument n mean in make(map[K]V, n)?",
       "options": [
-        "A capacity hint for allocation, not a maximum length",
-        "A hard cap: the (n+1)th insert panics",
-        "The initial length, as in make([]T, n)",
-        "The number of buckets that can never grow"
+        "An initial capacity hint to preallocate space for roughly n entries, not a hard limit",
+        "The maximum number of keys allowed: the (n+1)th insert panics",
+        "The initial length filled with n zero entries, like make([]T, n)",
+        "A fixed number of buckets that cannot grow as the map fills"
       ],
       "correctIndex": 0
     },
     {
       "id": 2610,
       "type": "text",
-      "text": "What does a function receive when you pass a map?",
+      "text": "What does a function receive when a map is passed as an argument?",
       "options": [
-        "A copy of every key and value",
-        "A copy of the map header that still points at the same table",
-        "Nothing: maps are passed by name",
-        "A pointer to the caller’s map variable"
+        "A full deep copy of every key-value pair",
+        "A copy of the map header (pointer) referencing the same underlying hash table",
+        "A read-only view that prevents adding or deleting keys",
+        "A pointer to the caller’s variable that lets the function rebind it via m = nil"
       ],
       "correctIndex": 1
     },
     {
       "id": 2611,
       "type": "text",
-      "text": "Which types may be map keys?",
+      "text": "Which types are allowed as map keys in Go?",
       "options": [
-        "Any type, including slices",
-        "Only strings and integers",
-        "Comparable types: those that support ==",
-        "Only pointer types"
+        "Any Go type, including slices, functions, and other maps",
+        "Only built-in numeric types and strings",
+        "Only comparable types for which the == operator is defined",
+        "Only pointer types and flat structs without nested fields"
       ],
       "correctIndex": 2
     },
     {
       "id": 2612,
       "type": "text",
-      "text": "What does delete(m, k) do if k is not in m?",
+      "text": "What does the built-in delete(m, k) function do if key k is not in m?",
       "options": [
-        "It panics",
-        "It returns false",
-        "It inserts k with the zero value",
-        "It is a no-op"
+        "It panics at runtime",
+        "It returns false to indicate the key was absent",
+        "It inserts key k with the value type’s zero value",
+        "It does nothing and succeeds without error (no-op)"
       ],
       "correctIndex": 3
     },
     {
       "id": 2613,
       "type": "text",
-      "text": "What do you get when you read a missing key as v := m[k]?",
+      "text": "What does reading a missing key via v := m[k] return?",
       "options": [
-        "The zero value of the value type",
-        "A panic",
-        "nil always",
-        "A compile error unless you use comma-ok"
+        "The zero value of the map’s element type",
+        "A runtime panic",
+        "nil, regardless of the map’s value type",
+        "A compile-time error unless the comma-ok form v, ok := m[k] is used"
       ],
       "correctIndex": 0
     },
     {
       "id": 2614,
       "type": "text",
-      "text": "Are len, range, and delete safe on a nil map?",
+      "text": "Are len, for range, and delete safe to use on a nil map?",
       "options": [
-        "Only len is safe; range and delete panic",
-        "Yes. len is 0, range does nothing, delete is a no-op",
-        "All three panic",
-        "Only delete is safe"
+        "Only len is safe; for range and delete panic",
+        "Yes: len returns 0, for range performs 0 iterations, and delete is a no-op",
+        "No: all three operations panic on a nil map",
+        "Only delete is safe; len and for range panic"
       ],
       "correctIndex": 1
     },
     {
       "id": 2615,
       "type": "text",
-      "text": "What happens to len when you overwrite an existing key?",
+      "text": "How does len(m) change when overwriting the value of an existing key?",
       "options": [
-        "len grows by 1",
-        "len drops to 0",
-        "len stays the same",
-        "len grows by 2"
+        "It increases by 1 because a new value version is stored",
+        "It resets to 0 until the next read",
+        "It stays unchanged because the number of distinct keys is the same",
+        "It decreases by 1 if the zero value is written"
       ],
       "correctIndex": 2
     },
     {
       "id": 2616,
       "type": "text",
-      "text": "Can you compare two map values with m1 == m2?",
+      "text": "Can you compare two maps using the m1 == m2 operator?",
       "options": [
-        "Yes, by content",
-        "Yes, by header pointer",
-        "Yes if both are empty",
-        "No. A map is comparable only with nil"
+        "Yes: it compares all key-value pairs for equality",
+        "Yes: it checks whether m1 and m2 point to the same underlying table",
+        "Yes, but only if both maps are empty",
+        "No: it does not compile; a map can only be compared with nil using =="
       ],
       "correctIndex": 3
     },
     {
       "id": 2617,
       "type": "boolean",
-      "text": "var m map[int]int is nil.",
+      "text": "A variable declared as var m map[int]int is nil.",
       "correct": true
     },
     {
       "id": 2618,
       "type": "boolean",
-      "text": "m := map[int]int{} is nil.",
+      "text": "A variable initialized with m := map[int]int{} is nil.",
       "correct": false
     },
     {
       "id": 2619,
       "type": "boolean",
-      "text": "Assigning to a nil map panics.",
+      "text": "Assigning a key into a nil map causes a runtime panic.",
       "correct": true
     },
     {
       "id": 2620,
       "type": "boolean",
-      "text": "delete on a nil map panics.",
+      "text": "Calling delete(m, k) on a nil map causes a panic.",
       "correct": false
     },
     {
       "id": 2621,
       "type": "boolean",
-      "text": "for range over a nil map panics.",
+      "text": "Iterating over a nil map with for range causes a panic.",
       "correct": false
     },
     {
       "id": 2622,
       "type": "boolean",
-      "text": "make(map[int]int, 4) rejects a fifth insert.",
+      "text": "A map created with make(map[int]int, 4) rejects a fifth key insertion.",
       "correct": false
     },
     {
       "id": 2623,
       "type": "boolean",
-      "text": "range visits map keys in sorted order.",
+      "text": "A for range loop always visits map keys in sorted order.",
       "correct": false
     },
     {
       "id": 2624,
       "type": "boolean",
-      "text": "The comparison m == nil is allowed.",
+      "text": "Comparing a map with nil (m == nil) is allowed by the Go spec.",
       "correct": true
     },
     {
       "id": 2625,
       "type": "boolean",
-      "text": "A missing int key reads as 0.",
+      "text": "Reading a missing key from map[string]int returns 0.",
       "correct": true
     },
     {
       "id": 2626,
       "type": "boolean",
-      "text": "Passing a map copies every key/value pair.",
+      "text": "Passing a map to a function creates an independent copy of all its keys and values.",
       "correct": false
     },
     {
       "id": 2627,
       "type": "boolean",
-      "text": "Writing the same key again increases len.",
+      "text": "Writing a new value to an existing key increases len(m) by 1.",
       "correct": false
     },
     {
       "id": 2628,
       "type": "boolean",
-      "text": "The ok in v, ok := m[k] is false when the key is missing.",
+      "text": "In v, ok := m[k], ok is false when key k is not present in the map.",
       "correct": true
     },
     {
       "id": 2629,
       "type": "recall",
-      "text": "What is the zero value of a map type?",
-      "answer": "nil"
+      "text": "What is the zero value of a map type in Go?",
+      "answer": "nil."
     },
     {
       "id": 2630,
       "type": "recall",
-      "text": "How do you tell a stored zero value from a missing key?",
-      "answer": "Use the comma-ok form v, ok := m[k]."
+      "text": "How do you distinguish a stored zero value in a map from a missing key?",
+      "answer": "Use the comma-ok form v, ok := m[k] (ok is false when the key is absent)."
     },
     {
       "id": 2631,
       "type": "recall",
-      "text": "What happens if you assign into a nil map?",
-      "answer": "A runtime panic."
+      "text": "What happens when you try to write a value into a nil map?",
+      "answer": "A runtime panic occurs."
     },
     {
       "id": 2632,
       "type": "recall",
-      "text": "Is the iteration order of a map specified?",
-      "answer": "No."
+      "text": "Is the iteration order of a map in a for range loop specified?",
+      "answer": "No, iteration order is unspecified and randomized."
     },
     {
       "id": 2633,
       "type": "recall",
-      "text": "What does n mean in make(map[K]V, n)?",
-      "answer": "An allocation hint, not a length cap."
+      "text": "What does the argument n specify in make(map[K]V, n)?",
+      "answer": "An initial allocation hint for roughly n entries, not a maximum length."
     },
     {
       "id": 2634,
       "type": "recall",
       "text": "What is copied when you pass a map to a function?",
-      "answer": "The map header; the table is shared."
+      "answer": "Only the map header (pointer to the internal struct); the underlying hash table is shared."
     },
     {
       "id": 2635,
       "type": "recall",
-      "text": "What constraint do map keys have?",
-      "answer": "They must be comparable."
+      "text": "What constraint applies to map key types in Go?",
+      "answer": "Key types must be comparable, meaning they support the == operator."
     },
     {
       "id": 2636,
       "type": "recall",
-      "text": "What does delete do for a key that is not present?",
-      "answer": "Nothing."
+      "text": "What does delete(m, k) do when key k is not in the map?",
+      "answer": "Nothing (a safe no-op without panicking)."
     },
     {
       "id": 2637,
       "type": "recall",
-      "text": "What is len of a nil map?",
-      "answer": "0"
+      "text": "What is len(m) for a nil map?",
+      "answer": "0."
     },
     {
       "id": 2638,
       "type": "recall",
-      "text": "Name two ways to get an empty non-nil map.",
-      "answer": "make(map[K]V) or a composite literal map[K]V{}."
+      "text": "Name two ways to create an empty non-nil map.",
+      "answer": "Using make(map[K]V) or an empty composite literal map[K]V{}."
     },
     {
       "id": 2639,
       "type": "recall",
-      "text": "What does ok mean in v, ok := m[k]?",
-      "answer": "Whether k is present in the map."
+      "text": "What does ok indicate in v, ok := m[k]?",
+      "answer": "A boolean indicating whether key k is present in the map."
     },
     {
       "id": 2640,
       "type": "recall",
-      "text": "With what value may a map be compared using ==?",
-      "answer": "Only with nil."
+      "text": "What can a map variable be compared against using ==?",
+      "answer": "Only nil."
     }
   ]
 }
